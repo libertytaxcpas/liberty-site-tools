@@ -8,7 +8,8 @@ Passes only when:
      exactly what the pull request shows;
   2. the estimator arithmetic tests pass (tools/test_scorp.mjs);
   3. every IRS notice was checked against its sources within the last 400 days;
-  4. no page asks for or collects client data: no <form> posts anywhere, no external script.
+  4. no page asks for or collects client data: no <form> posts anywhere, no external script;
+  5. no page offers IRS representation while config "representation" is false (D237).
 """
 import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
 
@@ -49,6 +50,18 @@ for page in (ROOT / "site").rglob("*.html"):
     if re.search(r"<script[^>]+src=\"(https?:)?//", text, re.I):
         problems.append(f"{page.relative_to(ROOT)}: an external script")
 print("no data collection, no external scripts:", "yes" if not any("form" in p or "external" in p for p in problems) else "NO")
+
+# 5. IRS representation is offered only once it has a working intake (D237). Until
+#    config "representation" is true, no page may offer it.
+cfg = json.loads((ROOT / "src" / "config.json").read_text())
+if not cfg.get("representation", False):
+    offer = re.compile(r"2848|\bfor you\b|on your behalf|\brepresent", re.I)
+    for page in (ROOT / "site").rglob("*.html"):
+        visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page.read_text(), flags=re.S))
+        m = offer.search(visible)
+        if m:
+            problems.append(f"{page.relative_to(ROOT)}: offers IRS representation ({m.group(0)!r}); no intake exists yet (D237)")
+print("no IRS representation offer:", "yes" if not any("representation" in p for p in problems) else "NO")
 
 for p in problems:
     print("PROBLEM", p)

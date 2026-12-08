@@ -45,7 +45,7 @@ Until launch, `launched` is `false`: every page carries `noindex`, `robots.txt` 
 * Quote links carry `utm_content=site-tools-<page>`, which the quote tool records as "Our website: tools-<page>" (its `siteTag` rule). Never `utm_source`.
 * The estimator shows no Liberty fee. The quote tool is the only pricing source; the estimator links to it.
 * No dashes as punctuation in visible text (house style); `tools/check_site.py` enforces it.
-* IRS representation copy describes help with the client's Form 2848 authorization. Tax Court petitions are coordinated with a tax attorney.
+* No page offers IRS representation (dealing with the IRS for a client, Form 2848, payment plans set up on a client's behalf) until an IRS representation intake with a working engagement workflow is live (D237). Until then `representation` stays `false` in `src/config.json`, help copy offers a consultation (or return preparation, for CP59), and the gate fails on representation wording.
 
 ## Every December (with the fee schedule release)
 

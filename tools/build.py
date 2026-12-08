@@ -88,7 +88,7 @@ def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extr
 
 def cta_block(n):
     tag = n["slug"]
-    book = f'<a class="btn" href="{E(CFG["book"])}">Book a call</a>'
+    book = f'<a class="btn" href="{E(CFG["book"])}">Book a consultation</a>'
     call = f'<a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a>'
     quote = f'<a class="btn" href="{E(quote_link(tag))}">Get a quote</a>'
     btns = (quote + book + call) if n["cta"] == "quote" else (book + call)
@@ -142,8 +142,8 @@ def notices_index(ns):
             f'{" (" + E(n["alias"]) + ")" if n.get("alias") else ""}</span><span class="sm">{E(n["summary"])}</span></a></li>' for n in group)
         parts.append(f'<section class="group"><h2>{E(heading)}</h2><ul class="nlist">{items}</ul></section>')
     parts.append(f'<section class="card" style="margin-top:28px"><h2 style="margin-top:0">Not sure what your letter means?</h2>'
-                 f'<p>Bring it to us. We read it against your return and tell you what it needs and by when.</p>'
-                 f'<div class="btns"><a class="btn" href="{E(CFG["book"])}">Book a call</a><a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div>'
+                 f'<p>Bring it to us. In a consultation we read it against your return and tell you what it needs and by when.</p>'
+                 f'<div class="btns"><a class="btn" href="{E(CFG["book"])}">Book a consultation</a><a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div>'
                  f'<p class="fine" style="margin-top:14px">Please do not email a copy of your notice or any Social Security number. If we work together, documents go through our secure client portal.</p></section>')
     return page("/irs-notices/", "IRS notice lookup: what your letter means and what to do | Liberty Tax Advisors",
                 "Look up an IRS notice by its number: what it means, how urgent it is, and what to do next. From a Naples, Florida CPA firm.",
