@@ -1,0 +1,53 @@
+# Liberty client tools
+
+Free client tools for Liberty Tax Advisors LLC at **tools.libertytaxcpas.com**: the IRS notice lookup and the S corporation estimator. Private repository; the principal approves every release.
+
+This repository holds code and public content only. It never holds client data, SSNs, account numbers, credentials or tax documents. The pages collect nothing: no form sends data, no analytics, no cookies, no external scripts. The estimator runs entirely in the visitor's browser.
+
+## What is where
+
+| Path | What it is |
+|---|---|
+| `site/` | Exactly what is live. Built by `tools/build.py`; never edited by hand. |
+| `src/config.json` | Site address, firm contact lines, links, and `launched` (see Launch). |
+| `src/data/notices.json` | Every IRS notice page: plain English text, urgency, sources, and the date it was last checked. |
+| `src/data/scorp.json` | Every figure the estimator uses, for one tax year, with the source of each. |
+| `src/assets/` | Styles, logo, self hosted fonts (SIL Open Font License files included), and scripts: `scorp-calc.js` (the arithmetic), `scorp.js` (the form), `notices.js` (the finder). |
+| `tools/build.py` | Builds `site/` from `src/`. Deterministic. |
+| `tools/gate.py` | Deploy gate: `site/` is the build of `src/`, estimator tests pass, content dates are current, nothing collects data. |
+| `tools/test_scorp.mjs` | Estimator tests against hand-worked cases. |
+| `tools/check_site.py` | Every page in headless Chrome at phone and desktop widths: errors, security policy, layout, accessibility basics, the estimator and the finder. |
+
+## How a change goes live
+
+1. A branch and a pull request. Change `src/`, run `python3 tools/build.py`, commit `src/` and `site/` together.
+2. GitHub runs **Site tools checks** (`tools/gate.py`, then `tools/check_site.py`).
+3. The principal reviews the change and the checks and clicks **Merge**. That click is the release approval. Do not merge on red.
+4. Netlify runs the gate again and publishes `site/`. If the gate fails, nothing publishes and the current site stays live.
+
+Rollback: Netlify, Deploys, the last good deploy, Publish deploy. Then revert the pull request so main matches what is live.
+
+Nothing client facing changes from January 1 to April 15 (S6).
+
+## Launch (planned April 16, 2027)
+
+Until launch, `launched` is `false`: every page carries `noindex`, `robots.txt` disallows everything, and the headers add `X-Robots-Tag: noindex`. Launch is one pull request that sets it to `true`, after:
+
+1. Netlify: a new site from this repository (publish directory `site`, build command from `netlify.toml`), Git contributor access approved for libertytaxcpas.
+2. DNS: a CNAME record `tools` pointing at the Netlify site's address, at the DNS host for libertytaxcpas.com; then the custom domain and HTTPS in Netlify.
+3. The principal rereads every notice page against its IRS source and updates `reviewed` dates.
+4. Links from libertytaxcpas.com (menu, footer, Tax Prep page) to `/irs-notices/` and `/s-corporation-estimator/`.
+
+## Rules
+
+* Notice pages say only what the cited IRS or Tax Court source says. A new claim needs a source in the entry's `sources`, opened before it is relied on. The visitor's own notice controls; every page says so.
+* No page asks for a notice copy, an SSN, an amount or any other client data. Calls to action go to the booking page, the phone and the quote tool.
+* Quote links carry `utm_content=site-tools-<page>`, which the quote tool records as "Our website: tools-<page>" (its `siteTag` rule). Never `utm_source`.
+* The estimator shows no Liberty fee. The quote tool is the only pricing source; the estimator links to it.
+* No dashes as punctuation in visible text (house style); `tools/check_site.py` enforces it.
+* IRS representation copy describes help with the client's Form 2848 authorization. Tax Court petitions are coordinated with a tax attorney.
+
+## Every December (with the fee schedule release)
+
+* `src/data/scorp.json`: the new year, the Social Security wage base (SSA, October), the section 199A thresholds (the IRS inflation revenue procedure, October or November), and any change to the Florida reemployment tax new employer rate or FUTA. Update `asOf` and every source's `read` date. The gate fails from January 1 if the year is behind.
+* `src/data/notices.json`: reread each notice page against its source; update `reviewed`. The gate fails when any notice is more than 400 days past its check.

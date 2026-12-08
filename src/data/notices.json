@@ -1,0 +1,384 @@
+{
+  "reviewedBy": "Sabion Toska, CPA",
+  "notices": [
+    {
+      "slug": "cp3219a",
+      "code": "CP3219A",
+      "name": "Notice of deficiency",
+      "urgency": "deadline",
+      "summary": "The IRS has determined you owe more tax. This is the notice that sets your deadline to take the case to the US Tax Court.",
+      "isBill": "No. It is a legal notice proposing tax you owe.",
+      "deadline": "To petition the US Tax Court: the last date printed on the notice, generally 90 days after it was mailed (150 days if it was addressed to you outside the United States). It cannot be extended.",
+      "meaning": [
+        "A CP3219A is a statutory notice of deficiency. It usually concerns income that payers reported to the IRS and that does not match your return.",
+        "It is not a bill and not an audit, but it starts a deadline that neither the IRS nor the Tax Court can extend. Replying to the IRS does not stop that clock."
+      ],
+      "steps": [
+        "Find the last date to petition the Tax Court on the notice and put it on your calendar.",
+        "Compare each change with your records and your return.",
+        "If you agree, sign and return Form 5564, Notice of Deficiency Waiver, as the notice instructs. The amount on it may differ from an earlier notice.",
+        "If you disagree, reply right away with a signed statement and supporting documents for each item you dispute.",
+        "If a payer's form is wrong, ask the payer for a corrected form or a statement, tell the IRS you are waiting for it, and send it when it arrives.",
+        "To keep your right to have a judge decide, file a petition with the US Tax Court by the date on the notice. The filing fee is $60, and it can be waived if you cannot pay it."
+      ],
+      "ifNothing": "If no petition is filed in time and the matter is not settled, the IRS assesses the tax and sends a bill. Interest builds on the unpaid balance until it is paid, and penalties may apply.",
+      "help": "Call us the day it arrives. We review the changes, reply to the IRS for you with your Form 2848 authorization, and tell you in time whether a Tax Court petition makes sense, coordinating with a tax attorney when one is needed.",
+      "cta": "book",
+      "related": ["cp2000", "cp2501"],
+      "sources": [
+        { "title": "IRS, Understanding your CP3219A notice", "url": "https://www.irs.gov/individuals/understanding-your-cp3219a-notice", "updated": "2026-11-30" },
+        { "title": "US Tax Court, Guidance for Petitioners: Starting a Case", "url": "https://www.ustaxcourt.gov/petitioners_start.html", "updated": "" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "lt11-letter-1058",
+      "code": "LT11",
+      "alias": "Letter 1058",
+      "name": "Intent to levy and your right to a hearing",
+      "urgency": "deadline",
+      "summary": "The IRS intends to seize property for unpaid tax. You have 30 days from the date of the letter to ask for a Collection Due Process hearing.",
+      "isBill": "It follows bills that went unpaid. It warns of levy and gives you hearing rights.",
+      "deadline": "To request a Collection Due Process hearing: postmarked within 30 days of the date on the letter. An equivalent hearing can be requested up to one year after that date, with fewer protections.",
+      "meaning": [
+        "This letter means the IRS plans to levy, which means taking property or rights to property to pay overdue tax.",
+        "It also gives you the right to a Collection Due Process hearing with the IRS Independent Office of Appeals. A timely request generally stops the levy while the hearing is pending and keeps your right to take the outcome to the US Tax Court. A later request, made within one year, gets an equivalent hearing, which does not stop a levy and cannot go to the Tax Court."
+      ],
+      "steps": [
+        "Note the date printed on the letter. The 30 days run from that date, not from the day you opened it.",
+        "To dispute the levy or propose another way to resolve the balance, such as a payment plan or an offer in compromise, send Form 12153, Request for a Collection Due Process or Equivalent Hearing, to the address on the letter within the 30 days.",
+        "If you can, pay the balance in full, or pay what you can. Interest and penalties stop once the balance is paid in full.",
+        "If your returns are all filed, you may set up a payment plan. The IRS Online Payment Agreement tool is available if you owe less than $50,000.",
+        "If you already paid, or think a payment was not credited, send proof to the address at the top of the letter."
+      ],
+      "ifNothing": "The IRS can levy wages, bank accounts, business assets, personal assets including a car or home, state tax refunds and Social Security benefits, and it may file a Notice of Federal Tax Lien, which can affect your credit. Seriously delinquent tax debt can also restrict passport issuance or renewal.",
+      "help": "Call us before the 30 days run out. We look at the balance, the options for resolving it, and whether to request the hearing, and we can deal with the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp90", "cp504"],
+      "sources": [
+        { "title": "IRS, Understanding your LT11 notice or Letter 1058", "url": "https://www.irs.gov/individuals/understanding-your-lt11-notice-or-letter-1058", "updated": "2026-11-30" },
+        { "title": "IRS Publication 1660, Collection Appeal Rights (Rev. 1-2020)", "url": "https://www.irs.gov/pub/irs-pdf/p1660.pdf", "updated": "" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp90",
+      "code": "CP90",
+      "name": "Intent to levy and your right to a hearing",
+      "urgency": "deadline",
+      "summary": "The IRS intends to levy certain assets for unpaid tax and is telling you about your right to a Collection Due Process hearing.",
+      "isBill": "It follows bills that went unpaid. It warns of levy and gives you hearing rights.",
+      "deadline": "To request a Collection Due Process hearing: postmarked within 30 days of the date on the notice. An equivalent hearing can be requested up to one year after that date, with fewer protections.",
+      "meaning": [
+        "A CP90 means the IRS intends to levy, which means taking certain assets to pay overdue tax.",
+        "It also gives you the right to a Collection Due Process hearing. A request made in time generally stops the levy while the hearing is pending and keeps your right to take the outcome to the US Tax Court."
+      ],
+      "steps": [
+        "Note the date printed on the notice. The 30 days run from that date.",
+        "Pay what you owe if you can. If you cannot pay in full, ask for a payment plan, or look at whether an offer in compromise fits.",
+        "To dispute the levy, send Form 12153, Request for a Collection Due Process or Equivalent Hearing, within the 30 days, to the address on the notice or through the IRS document upload tool as the notice explains."
+      ],
+      "ifNothing": "The IRS can go ahead with the levy. Unpaid tax debt may also prevent you from getting or renewing a US passport.",
+      "help": "Call us before the 30 days run out. We look at the balance and your options and can deal with the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["lt11-letter-1058", "cp504"],
+      "sources": [
+        { "title": "IRS, Understanding your CP90 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp90-notice", "updated": "2026-11-30" },
+        { "title": "IRS Publication 1660, Collection Appeal Rights (Rev. 1-2020)", "url": "https://www.irs.gov/pub/irs-pdf/p1660.pdf", "updated": "" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp504",
+      "code": "CP504",
+      "name": "Notice of intent to levy",
+      "urgency": "act",
+      "summary": "The IRS intends to take your state tax refund for an unpaid balance and will look for other assets, such as wages and bank accounts.",
+      "isBill": "Yes. It shows the amount you owe and warns of levy.",
+      "deadline": "The IRS asks you to pay immediately or contact it as soon as possible. Check the notice for any date.",
+      "meaning": [
+        "A CP504 is the IRS's final reminder before levy action on an unpaid balance.",
+        "The IRS can levy your state income tax refund and then move to other property: wages, real estate commissions and other income, bank accounts, business and personal assets including a car and home, and Social Security benefits."
+      ],
+      "steps": [
+        "Pay the amount shown, online or by mail with the bottom part of the notice.",
+        "If you cannot pay in full, pay what you can and call the number on the notice to set up a payment plan. The IRS Online Payment Agreement tool is the fastest route.",
+        "If you already paid or already have a payment plan, call so your account reflects it.",
+        "If you disagree, call the number on the notice. You can also ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
+      ],
+      "ifNothing": "A Notice of Federal Tax Lien may be filed, which can make it hard to sell or borrow against property and may harm your credit. Levies can follow, and the IRS may then send a notice of your right to a hearing. Seriously delinquent tax debt can also restrict passport issuance or renewal.",
+      "help": "Call us now. We can confirm the balance, set up a payment plan or another resolution, and deal with the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp503", "lt11-letter-1058"],
+      "sources": [
+        { "title": "IRS, Understanding your CP504 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp504-notice", "updated": "2026-12-04" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp2000",
+      "code": "CP2000",
+      "name": "Proposed changes to your return",
+      "urgency": "respond",
+      "summary": "Income or payment information reported to the IRS does not match your return, and the IRS proposes a change. It is not a bill, but it usually needs a reply.",
+      "isBill": "No. It proposes a change and may ask for a reply.",
+      "deadline": "Reply by the date printed on the notice. You can ask for more time with one of the reply options on the notice.",
+      "meaning": [
+        "Employers, banks, brokers and other payers report what they paid you to the IRS. A CP2000 means those reports do not match your return, and the IRS has worked out what it thinks your tax should be.",
+        "The proposed change can raise your tax, lower it, or leave it the same."
+      ],
+      "steps": [
+        "Find the reply date on the notice.",
+        "Compare each item the IRS lists with your records and your return.",
+        "Complete and sign the response form, say whether you agree or disagree, and include copies of anything that supports your position.",
+        "If you agree and have nothing else to report, follow the notice's instructions. You do not need to file an amended return.",
+        "If the notice is right but you also have other income, credits or expenses to report, send Form 1040-X with \"CP2000\" written at the top, together with the response form.",
+        "Check your other years too. The same income can show up in more than one year."
+      ],
+      "disagree": "Explain each item you disagree with on the response form and attach documents. If it is not resolved, you have appeal rights, explained in IRS Publication 5.",
+      "ifNothing": "If you do not reply, or the difference cannot be resolved, the IRS may send another notice and a bill. Interest builds until a balance is paid, and penalties may apply.",
+      "help": "We compare the notice with your return, prepare the reply, and can deal with the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp2501", "cp3219a"],
+      "sources": [
+        { "title": "IRS, Understanding your CP2000 series notice", "url": "https://www.irs.gov/individuals/understanding-your-cp2000-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp2501",
+      "code": "CP2501",
+      "name": "Your return does not match what payers reported",
+      "urgency": "respond",
+      "summary": "Information from employers, banks or other payers does not match your return. It is not a bill, but you must respond.",
+      "isBill": "No. It asks you to respond.",
+      "deadline": "Return the response form by the date printed on the notice.",
+      "meaning": [
+        "A CP2501 means income or payment information the IRS received from third parties does not match what you reported. The difference may increase your tax, decrease it, or not change it at all."
+      ],
+      "steps": [
+        "Find the reply date on the notice.",
+        "If you agree, sign the response form and send it back. On a joint return, both spouses sign.",
+        "If you disagree, send the signed response form with a signed statement explaining why, supporting documents, and any expenses related to the income that could lower the tax.",
+        "If the notice is right but you have other income, credits or expenses to report, include Form 1040-X with \"CP2501\" written at the top."
+      ],
+      "ifNothing": "Leaving it unanswered leaves the difference unexplained. Interest builds on any tax owed until it is paid, and penalties may apply.",
+      "help": "We compare the notice with your return and prepare the reply, so the difference is explained once and completely.",
+      "cta": "book",
+      "related": ["cp2000", "cp3219a"],
+      "sources": [
+        { "title": "IRS, Understanding your CP2501 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp2501-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp11",
+      "code": "CP11",
+      "name": "The IRS changed your return and you owe",
+      "urgency": "respond",
+      "summary": "The IRS corrected one or more mistakes on your return, and the change means you owe money.",
+      "isBill": "Yes. It shows the changes and the amount now owed.",
+      "deadline": "To disagree: contact the IRS by the date printed on the notice. To avoid more penalties and interest: pay by that date.",
+      "meaning": [
+        "A CP11 shows what the IRS changed on your return and how the change affects your balance."
+      ],
+      "steps": [
+        "Compare each change with your copy of the return.",
+        "If you agree, pay by the date on the notice, or set up a payment plan if you cannot pay in full.",
+        "If you agree, correct your own copy of the return for your records. Do not send it to the IRS.",
+        "If you disagree, call the number on the notice by the date shown, with your records ready."
+      ],
+      "ifNothing": "If you do not contact the IRS by the date on the notice, you lose the formal right to have the change reversed and the right to appeal to the US Tax Court. The IRS still considers documents sent later and may reverse the change if it agrees.",
+      "help": "We check the change against your return and, if it is wrong, contact the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp12", "cp14"],
+      "sources": [
+        { "title": "IRS, Understanding your CP11 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp11-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp59",
+      "code": "CP59",
+      "name": "No record of your return",
+      "urgency": "act",
+      "summary": "The IRS has no record that you filed a personal tax return for the year shown.",
+      "isBill": "No. It asks you to file or explain.",
+      "deadline": "The IRS asks you to act immediately.",
+      "meaning": [
+        "A CP59 asks you to file the return right away, or to explain why you do not need to file."
+      ],
+      "steps": [
+        "If you have not filed, file the return now.",
+        "If you filed, check that the name, Social Security number and tax year on the notice match your return, and mail a signed and dated copy as the notice explains.",
+        "If you filed electronically, confirm the return was not rejected.",
+        "If you have an Identity Protection PIN, include it on the return. On a joint return, include each spouse's PIN.",
+        "If you do not need to file, send Form 15103 by mail or fax, or upload it through your IRS online account."
+      ],
+      "ifNothing": "You may lose a refund or credit, because claims have time limits. If you owe, penalties and interest keep building until you file and pay in full.",
+      "help": "We prepare the missing return. Get a quote for the year shown on the notice, or call us if several years are open.",
+      "cta": "quote",
+      "related": ["cp14"],
+      "sources": [
+        { "title": "IRS, Understanding your CP59 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp59-notice", "updated": "2026-12-04" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "letter-5071c",
+      "code": "5071C",
+      "alias": "CP5071",
+      "name": "Verify your identity",
+      "urgency": "respond",
+      "summary": "A return was filed under your Social Security number or ITIN, and the IRS needs you to confirm who you are and whether you filed it.",
+      "isBill": "No. It asks you to verify your identity.",
+      "deadline": "Follow the instructions and any date on the letter. Your return is not processed until you verify.",
+      "meaning": [
+        "If you filed the return, the IRS needs to verify your identity before it can keep processing it. If you did not file it, someone may have used your information, and verifying lets the IRS deal with it."
+      ],
+      "steps": [
+        "If the letter offers online verification, type irs.gov/verifyreturn into your browser yourself rather than following a link in an email or text.",
+        "Otherwise, call the number on the letter.",
+        "Have ready the return for the year on the letter, a prior year return if you have one, and the documents behind them, such as Forms W-2 and 1099 and any Schedules C or F.",
+        "If you did not file the return, say so during verification."
+      ],
+      "note": "The contact details on the letter are for identity and return verification only, so other questions, such as refund status, may not be answered there. An Identity Protection PIN helps keep anyone else from filing with your number.",
+      "ifNothing": "Your return stays on hold, along with any refund, until you verify.",
+      "help": "If you are unsure the letter is genuine, or you did not file the return, call us and we will walk through it with you.",
+      "cta": "book",
+      "related": ["cp05"],
+      "sources": [
+        { "title": "IRS, Understanding your CP5071 series notice", "url": "https://www.irs.gov/individuals/understanding-your-cp5071-series-notice", "updated": "2026-03-17" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp14",
+      "code": "CP14",
+      "name": "You owe a balance",
+      "urgency": "bill",
+      "summary": "You owe tax on one of your accounts. The notice shows how much and when it is due.",
+      "isBill": "Yes.",
+      "deadline": "Pay by the due date printed on the notice.",
+      "meaning": [
+        "A CP14 is the IRS bill for unpaid tax. Paid in full by the date on the notice, it carries no more interest. After that date, interest builds on what is unpaid and a late payment penalty applies."
+      ],
+      "steps": [
+        "Check the amount against your return and the payments you made, including estimated payments and any payment sent with an extension.",
+        "If it is right, pay by the date on the notice.",
+        "If you cannot pay in full, pay what you can by the due date and apply for a payment plan online, or call the number on the notice.",
+        "If you disagree, call the number in the help section of the notice with your records ready, such as canceled checks."
+      ],
+      "ifNothing": "Interest and the late payment penalty keep building, and further notices follow.",
+      "help": "If the balance looks wrong, we compare it with your return and your payments and contact the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp501", "cp11"],
+      "sources": [
+        { "title": "IRS, Understanding your CP14 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp14-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp501",
+      "code": "CP501",
+      "name": "Reminder: balance still due",
+      "urgency": "bill",
+      "summary": "A reminder that the IRS has not received payment of a balance, or a reply to an earlier notice.",
+      "isBill": "Yes.",
+      "deadline": "Pay by the due date printed on the notice.",
+      "meaning": [
+        "A CP501 means a balance from an earlier notice is still unpaid."
+      ],
+      "steps": [
+        "Pay by the date on the notice. If you mail a payment, include the bottom part of the notice so it is credited correctly.",
+        "If you cannot pay in full, apply for a payment plan online, or mail Form 9465.",
+        "If you disagree, call the toll-free number on the notice. Contacting the IRS by the due date matters: depending on your situation, the failure to pay penalty may be removed.",
+        "You can ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
+      ],
+      "ifNothing": "The IRS can file a Notice of Federal Tax Lien, a public notice to creditors that can affect your credit. Interest and the failure to pay penalty keep building.",
+      "help": "We can confirm the balance, set up a payment plan, and deal with the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp14", "cp503"],
+      "sources": [
+        { "title": "IRS, Understanding your CP501 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp501-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp503",
+      "code": "CP503",
+      "name": "Second reminder: balance still unpaid",
+      "urgency": "bill",
+      "summary": "Your second reminder. The IRS has not received payment or a response to earlier notices.",
+      "isBill": "Yes.",
+      "deadline": "Pay the full balance by the due date printed on the notice.",
+      "meaning": [
+        "A CP503 means a balance is still unpaid after earlier notices."
+      ],
+      "steps": [
+        "Pay by the date on the notice, online or by mail with the bottom part of the notice.",
+        "If you cannot pay in full, apply for a payment plan online, or mail Form 9465.",
+        "If you disagree, or have already fixed the problem, call the toll-free number on the notice so your account reflects it.",
+        "You can ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
+      ],
+      "ifNothing": "The IRS may file a Notice of Federal Tax Lien if it has not already, which can affect your credit. Interest and penalties keep building.",
+      "help": "We can confirm the balance, set up a payment plan, and deal with the IRS for you with your Form 2848 authorization.",
+      "cta": "book",
+      "related": ["cp501", "cp504"],
+      "sources": [
+        { "title": "IRS, Understanding your CP503 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp503-notice", "updated": "2026-12-04" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp12",
+      "code": "CP12",
+      "name": "The IRS changed your return and your refund",
+      "urgency": "wait",
+      "summary": "The IRS corrected your return, and your refund changed, or you now have a refund you did not expect.",
+      "isBill": "No.",
+      "deadline": "No reply is needed if you agree. To disagree: contact the IRS by the date printed on the notice.",
+      "meaning": [
+        "A CP12 shows what the IRS corrected and how it changed your refund."
+      ],
+      "steps": [
+        "Compare each change with your copy of the return.",
+        "If you agree, you do not need to reply. You can correct your own copy, but do not send it to the IRS. The refund check should arrive in 4 to 6 weeks, unless you owe other tax or debts the IRS must collect.",
+        "If you disagree, call the number on the notice by the date shown."
+      ],
+      "ifNothing": "If you disagree but do not contact the IRS by the date on the notice, you lose the formal right to have the change reversed and the right to appeal to the US Tax Court. Documents sent later can still be considered.",
+      "help": "If the change looks wrong, we check it against your return and contact the IRS for you.",
+      "cta": "book",
+      "related": ["cp11"],
+      "sources": [
+        { "title": "IRS, Understanding your CP12 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp12-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    },
+    {
+      "slug": "cp05",
+      "code": "CP05",
+      "name": "Your return is being reviewed",
+      "urgency": "wait",
+      "summary": "The IRS is taking more time to verify the income, withholding, credits or business income on your return. It does not mean you made an error.",
+      "isBill": "No.",
+      "deadline": "No reply is needed if you filed the return. Allow up to 60 days before contacting the IRS.",
+      "meaning": [
+        "The IRS checks some returns to make sure income, expenses and credits are reported correctly. A CP05 says yours is one of them."
+      ],
+      "steps": [
+        "If you filed the return, no action is needed.",
+        "Wait 60 days from the date of the notice before calling, and call only if you still have not received your refund or heard from the IRS.",
+        "If you did not file the return, someone may have used your information: complete and sign Form 14039, Identity Theft Affidavit, and mail it to the address at the top of the notice."
+      ],
+      "ifNothing": "If you filed the return, waiting is the right step.",
+      "help": "If 60 days pass with no refund and no letter, call us and we will check your IRS account with you.",
+      "cta": "book",
+      "related": ["letter-5071c"],
+      "sources": [
+        { "title": "IRS, Understanding your CP05 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp05-notice", "updated": "2026-11-30" }
+      ],
+      "reviewed": "2026-12-08"
+    }
+  ]
+}

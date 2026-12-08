@@ -1,0 +1,44 @@
+name: Site tools checks
+
+# Runs on every pull request and every change to main. Read only: it publishes nothing.
+# Netlify publishes site/ when a pull request is merged into main, after its own gate passes.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Site tools checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright
+        run: |
+          python -m pip install --quiet playwright==1.63.0
+          if [ ! -x /usr/bin/google-chrome ]; then python -m playwright install --with-deps chromium; fi
+
+      - name: Deploy gate (site matches source, estimator tests, content dates)
+        run: python tools/gate.py
+
+      - name: Pages in a browser (errors, layout, accessibility basics, estimator, finder)
+        run: python tools/check_site.py site

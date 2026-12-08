@@ -1,0 +1,12 @@
+# tools.libertytaxcpas.com
+#
+# Netlify publishes site/ exactly as committed. The build command only checks; it changes no file.
+# If the gate fails, Netlify publishes nothing and the current site stays live.
+
+[build]
+  publish = "site"
+  command = "python3 tools/gate.py"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PYTHON_VERSION = "3.13"
