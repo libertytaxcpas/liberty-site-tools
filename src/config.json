@@ -12,5 +12,35 @@
     "Naples, Florida 34103"
   ],
   "licenses": "CPA License AC63300 · Firm License AD72301",
-  "representation": false
+  "representation": false,
+  "reviewer": "Sabion Toska, CPA",
+  "hubReviewed": "2026-12-09",
+  "floridaExplainer": false,
+  "credentials": [
+    "Certified Public Accountant, Florida license AC63300, 2025",
+    "Enrolled Agent, enrolled to practice before the Internal Revenue Service, 2022",
+    "Liberty Tax Advisors LLC: Florida CPA firm license AD72301, 2025",
+    "Member, American Institute of CPAs and its Tax Section",
+    "Firm enrolled in the AICPA Peer Review Program"
+  ],
+  "florida": {
+    "text": "Florida does not tax the income of people who live here, so for most residents the federal return is the only income tax return. Moving here during the year? The state you left usually still expects a last, part year return for the months you lived there and for income earned there.",
+    "sources": [
+      {
+        "title": "Florida Constitution, Article VII, Section 5(a)",
+        "url": "https://www.leg.state.fl.us/index.cfm?Mode=Constitution&Submenu=3&Tab=statutes",
+        "updated": ""
+      },
+      {
+        "title": "Florida Department of Revenue, Taxes and fees (no individual income tax listed)",
+        "url": "https://floridarevenue.com/taxes/taxesfees/Pages/default.aspx",
+        "updated": ""
+      },
+      {
+        "title": "Example: New York State, IT-203 nonresident and part-year resident return information",
+        "url": "https://www.tax.ny.gov/pit/ads/it203_information.htm",
+        "updated": "2025-07-08"
+      }
+    ]
+  }
 }

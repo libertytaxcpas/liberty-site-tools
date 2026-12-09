@@ -1,0 +1,62 @@
+{
+  "_rules": "Tax updates box (TX115 (f); S6 exception D241). At most 5 items. Each item: two or three sentences on what changed and who it affects, one IRS or Florida government source opened before use, and the principal's review date. An item shows only once 'reviewed' is set, and hides itself 120 days after that date; the gate fails when a reviewed item is older than 120 days so it is removed from this file. The box hides when no item is current. No client data, no price, no offer.",
+  "maxItems": 5,
+  "maxAgeDays": 120,
+  "items": [
+    {
+      "id": "charity-nonitemizers",
+      "title": "Charitable gifts now count without itemizing",
+      "who": "Anyone who takes the standard deduction",
+      "text": "Starting with 2026 returns, filed in 2027, people who take the standard deduction can deduct up to $1,000 of cash gifts to qualified charities, or $2,000 on a joint return. Gifts of property, and cash given to a donor advised fund or a supporting organization, do not count. Keep a receipt, bank record or letter from the charity showing its name, the date and the amount.",
+      "source": {
+        "title": "IRS, IR-2026-135, Nov. 10, 2026",
+        "url": "https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize"
+      },
+      "reviewed": ""
+    },
+    {
+      "id": "1099-nec-2000",
+      "title": "Fewer Forms 1099 for contractors",
+      "who": "Businesses that pay contractors, landlords or other payees",
+      "text": "For 2026, a business generally files Form 1099-NEC or 1099-MISC only for a payee it paid $2,000 or more during the year, up from $600. The $2,000 may be adjusted for inflation beginning in 2027. Forms for 2026 payments are due to recipients and the IRS by February 1, 2027, because January 31 falls on a Sunday.",
+      "source": {
+        "title": "IRS, Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+        "url": "https://www.irs.gov/instructions/i1099mec"
+      },
+      "reviewed": ""
+    },
+    {
+      "id": "1099-k-20000",
+      "title": "Payment app forms only above $20,000",
+      "who": "People who sell goods or services through payment apps or online marketplaces",
+      "text": "Payment apps and online marketplaces must send Form 1099-K only when a seller's payments for goods or services exceed $20,000 and 200 transactions in the year. Card payments have no minimum, and income is taxable whether or not a form arrives.",
+      "source": {
+        "title": "IRS, Form 1099-K FAQs: General information",
+        "url": "https://www.irs.gov/newsroom/form-1099-k-faqs-general-information"
+      },
+      "reviewed": ""
+    },
+    {
+      "id": "std-deduction-2027",
+      "title": "2027 standard deduction set",
+      "who": "Everyone planning 2027 withholding or estimated payments",
+      "text": "For 2027, the standard deduction rises to $16,600 for single filers and married people filing separately, $33,200 for married couples filing jointly and $24,925 for heads of household. These amounts apply to 2027 returns filed in 2028.",
+      "source": {
+        "title": "IRS, IR-2026-133, Nov. 5, 2026 (Rev. Proc. 2026-35)",
+        "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+      },
+      "reviewed": ""
+    },
+    {
+      "id": "fl-home-hardening",
+      "title": "Florida refund for impact windows and doors",
+      "who": "Florida homeowners with a homestead exemption",
+      "text": "Florida refunds the sales tax paid on impact-resistant windows, doors and garage doors bought from July 1, 2026 through June 30, 2029, up to $500 in total. The home must be site built, have a homestead exemption and a just value of $700,000 or less. The owner applies to the Department of Revenue on Forms DR-26S and DR-26HH, with receipts, by September 30, 2029.",
+      "source": {
+        "title": "Florida Department of Revenue, TIP 26A01-09",
+        "url": "https://floridarevenue.com/taxes/tips/Documents/TIP_26A01-09.pdf"
+      },
+      "reviewed": ""
+    }
+  ]
+}

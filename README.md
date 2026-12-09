@@ -12,6 +12,7 @@ This repository holds code and public content only. It never holds client data, 
 | `src/config.json` | Site address, firm contact lines, links, and `launched` (see Launch). |
 | `src/data/notices.json` | Every IRS notice page: plain English text, urgency, sources, and the date it was last checked. |
 | `src/data/scorp.json` | Every figure the estimator uses, for one tax year, with the source of each. |
+| `src/data/updates.json` | The hub's Tax updates box: at most five items, each shown once `reviewed` is set and hidden 120 days later. |
 | `src/assets/` | Styles, logo, self hosted fonts (SIL Open Font License files included), and scripts: `scorp-calc.js` (the arithmetic), `scorp.js` (the form), `notices.js` (the finder). |
 | `tools/build.py` | Builds `site/` from `src/`. Deterministic. |
 | `tools/gate.py` | Deploy gate: `site/` is the build of `src/`, estimator tests pass, content dates are current, nothing collects data. |
@@ -29,7 +30,7 @@ Rollback: Netlify, Deploys, the last good deploy, Publish deploy. Then revert th
 
 Nothing client facing changes from January 1 to April 15 (S6).
 
-## Launch (planned April 16, 2027)
+## Launch (target December 22, 2026; hard stop December 31, else April 16, 2027)
 
 Until launch, `launched` is `false`: every page carries `noindex`, `robots.txt` disallows everything, and the headers add `X-Robots-Tag: noindex`. Launch is one pull request that sets it to `true`, after:
 
@@ -51,3 +52,9 @@ Until launch, `launched` is `false`: every page carries `noindex`, `robots.txt` 
 
 * `src/data/scorp.json`: the new year, the Social Security wage base (SSA, October), the section 199A thresholds (the IRS inflation revenue procedure, October or November), and any change to the Florida reemployment tax new employer rate or FUTA. Update `asOf` and every source's `read` date. The gate fails from January 1 if the year is behind.
 * `src/data/notices.json`: reread each notice page against its source; update `reviewed`. The gate fails when any notice is more than 400 days past its check.
+
+## Tax updates box (D241)
+
+* Each item: two or three sentences on what changed and who it affects, one source on irs.gov or a Florida government site (opened before use), and `reviewed`, the date the principal checked it against that source. An item with no `reviewed` date does not show.
+* The browser hides an item 120 days after `reviewed`, and the box when none is current, with no publish needed. The gate then fails until the item is removed from the file.
+* From January 1 to April 15, box items and source refreshes on existing notice pages may publish at most weekly, each reviewed by the principal (D241); corrections and removals any time. Nothing else on the site changes in season (S6).
