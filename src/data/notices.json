@@ -22,12 +22,23 @@
         "To keep your right to have a judge decide, file a petition with the US Tax Court by the date on the notice. The filing fee is $60, and it can be waived if you cannot pay it."
       ],
       "ifNothing": "If no petition is filed in time and the matter is not settled, the IRS assesses the tax and sends a bill. Interest builds on the unpaid balance until it is paid, and penalties may apply.",
-      "help": "Call us the day it arrives. We review the changes, reply to the IRS for you with your Form 2848 authorization, and tell you in time whether a Tax Court petition makes sense, coordinating with a tax attorney when one is needed.",
-      "cta": "book",
-      "related": ["cp2000", "cp2501"],
+      "help": "Call us the day it arrives. The Tax Court deadline cannot be extended, so the earlier you call, the more choices you keep.",
+      "cta": "call",
+      "related": [
+        "cp2000",
+        "cp2501"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP3219A notice", "url": "https://www.irs.gov/individuals/understanding-your-cp3219a-notice", "updated": "2026-11-30" },
-        { "title": "US Tax Court, Guidance for Petitioners: Starting a Case", "url": "https://www.ustaxcourt.gov/petitioners_start.html", "updated": "" }
+        {
+          "title": "IRS, Understanding your CP3219A notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp3219a-notice",
+          "updated": "2026-11-30"
+        },
+        {
+          "title": "US Tax Court, Guidance for Petitioners: Starting a Case",
+          "url": "https://www.ustaxcourt.gov/petitioners_start.html",
+          "updated": ""
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -52,12 +63,23 @@
         "If you already paid, or think a payment was not credited, send proof to the address at the top of the letter."
       ],
       "ifNothing": "The IRS can levy wages, bank accounts, business assets, personal assets including a car or home, state tax refunds and Social Security benefits, and it may file a Notice of Federal Tax Lien, which can affect your credit. Seriously delinquent tax debt can also restrict passport issuance or renewal.",
-      "help": "Call us before the 30 days run out. We look at the balance, the options for resolving it, and whether to request the hearing, and we can deal with the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp90", "cp504"],
+      "help": "Call us well before the 30 days run out, so there is time to decide whether to request the hearing.",
+      "cta": "call",
+      "related": [
+        "cp90",
+        "cp504"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your LT11 notice or Letter 1058", "url": "https://www.irs.gov/individuals/understanding-your-lt11-notice-or-letter-1058", "updated": "2026-11-30" },
-        { "title": "IRS Publication 1660, Collection Appeal Rights (Rev. 1-2020)", "url": "https://www.irs.gov/pub/irs-pdf/p1660.pdf", "updated": "" }
+        {
+          "title": "IRS, Understanding your LT11 notice or Letter 1058",
+          "url": "https://www.irs.gov/individuals/understanding-your-lt11-notice-or-letter-1058",
+          "updated": "2026-11-30"
+        },
+        {
+          "title": "IRS Publication 1660, Collection Appeal Rights (Rev. 1-2020)",
+          "url": "https://www.irs.gov/pub/irs-pdf/p1660.pdf",
+          "updated": ""
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -79,12 +101,23 @@
         "To dispute the levy, send Form 12153, Request for a Collection Due Process or Equivalent Hearing, within the 30 days, to the address on the notice or through the IRS document upload tool as the notice explains."
       ],
       "ifNothing": "The IRS can go ahead with the levy. Unpaid tax debt may also prevent you from getting or renewing a US passport.",
-      "help": "Call us before the 30 days run out. We look at the balance and your options and can deal with the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["lt11-letter-1058", "cp504"],
+      "help": "Call us well before the 30 days run out, so there is time to act.",
+      "cta": "call",
+      "related": [
+        "lt11-letter-1058",
+        "cp504"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP90 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp90-notice", "updated": "2026-11-30" },
-        { "title": "IRS Publication 1660, Collection Appeal Rights (Rev. 1-2020)", "url": "https://www.irs.gov/pub/irs-pdf/p1660.pdf", "updated": "" }
+        {
+          "title": "IRS, Understanding your CP90 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp90-notice",
+          "updated": "2026-11-30"
+        },
+        {
+          "title": "IRS Publication 1660, Collection Appeal Rights (Rev. 1-2020)",
+          "url": "https://www.irs.gov/pub/irs-pdf/p1660.pdf",
+          "updated": ""
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -107,11 +140,18 @@
         "If you disagree, call the number on the notice. You can also ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
       ],
       "ifNothing": "A Notice of Federal Tax Lien may be filed, which can make it hard to sell or borrow against property and may harm your credit. Levies can follow, and the IRS may then send a notice of your right to a hearing. Seriously delinquent tax debt can also restrict passport issuance or renewal.",
-      "help": "Call us now. We can confirm the balance, set up a payment plan or another resolution, and deal with the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp503", "lt11-letter-1058"],
+      "help": "Call us now, before a levy, with the notice in hand.",
+      "cta": "call",
+      "related": [
+        "cp503",
+        "lt11-letter-1058"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP504 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp504-notice", "updated": "2026-12-04" }
+        {
+          "title": "IRS, Understanding your CP504 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp504-notice",
+          "updated": "2026-12-04"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -137,11 +177,18 @@
       ],
       "disagree": "Explain each item you disagree with on the response form and attach documents. If it is not resolved, you have appeal rights, explained in IRS Publication 5.",
       "ifNothing": "If you do not reply, or the difference cannot be resolved, the IRS may send another notice and a bill. Interest builds until a balance is paid, and penalties may apply.",
-      "help": "We compare the notice with your return, prepare the reply, and can deal with the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp2501", "cp3219a"],
+      "help": "If the notice is right and you have other income, credits or expenses to report, the IRS says to send Form 1040-X with your response. We prepare amended returns: get a quote, or call us with questions.",
+      "cta": "quote",
+      "related": [
+        "cp2501",
+        "cp3219a"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP2000 series notice", "url": "https://www.irs.gov/individuals/understanding-your-cp2000-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP2000 series notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp2000-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -163,11 +210,18 @@
         "If the notice is right but you have other income, credits or expenses to report, include Form 1040-X with \"CP2501\" written at the top."
       ],
       "ifNothing": "Leaving it unanswered leaves the difference unexplained. Interest builds on any tax owed until it is paid, and penalties may apply.",
-      "help": "We compare the notice with your return and prepare the reply, so the difference is explained once and completely.",
-      "cta": "book",
-      "related": ["cp2000", "cp3219a"],
+      "help": "If the notice is right and you have other income, credits or expenses to report, the IRS says to send Form 1040-X with your response. We prepare amended returns: get a quote, or call us with questions.",
+      "cta": "quote",
+      "related": [
+        "cp2000",
+        "cp3219a"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP2501 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp2501-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP2501 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp2501-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -189,11 +243,18 @@
         "If you disagree, call the number on the notice by the date shown, with your records ready."
       ],
       "ifNothing": "If you do not contact the IRS by the date on the notice, you lose the formal right to have the change reversed and the right to appeal to the US Tax Court. The IRS still considers documents sent later and may reverse the change if it agrees.",
-      "help": "We check the change against your return and, if it is wrong, contact the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp12", "cp14"],
+      "help": "Call us before the date on the notice if the change looks wrong.",
+      "cta": "call",
+      "related": [
+        "cp12",
+        "cp14"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP11 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp11-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP11 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp11-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -218,9 +279,15 @@
       "ifNothing": "You may lose a refund or credit, because claims have time limits. If you owe, penalties and interest keep building until you file and pay in full.",
       "help": "We prepare the missing return. Get a quote for the year shown on the notice, or call us if several years are open.",
       "cta": "quote",
-      "related": ["cp14"],
+      "related": [
+        "cp14"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP59 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp59-notice", "updated": "2026-12-04" }
+        {
+          "title": "IRS, Understanding your CP59 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp59-notice",
+          "updated": "2026-12-04"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -244,11 +311,17 @@
       ],
       "note": "The contact details on the letter are for identity and return verification only, so other questions, such as refund status, may not be answered there. An Identity Protection PIN helps keep anyone else from filing with your number.",
       "ifNothing": "Your return stays on hold, along with any refund, until you verify.",
-      "help": "If you are unsure the letter is genuine, or you did not file the return, call us and we will walk through it with you.",
-      "cta": "book",
-      "related": ["cp05"],
+      "help": "If you are unsure the letter is genuine, or you did not file the return, call us.",
+      "cta": "call",
+      "related": [
+        "cp05"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP5071 series notice", "url": "https://www.irs.gov/individuals/understanding-your-cp5071-series-notice", "updated": "2026-03-17" }
+        {
+          "title": "IRS, Understanding your CP5071 series notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp5071-series-notice",
+          "updated": "2026-03-17"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -270,11 +343,18 @@
         "If you disagree, call the number in the help section of the notice with your records ready, such as canceled checks."
       ],
       "ifNothing": "Interest and the late payment penalty keep building, and further notices follow.",
-      "help": "If the balance looks wrong, we compare it with your return and your payments and contact the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp501", "cp11"],
+      "help": "Call us if the balance looks wrong, with your return and payment records at hand.",
+      "cta": "call",
+      "related": [
+        "cp501",
+        "cp11"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP14 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp14-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP14 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp14-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -296,11 +376,18 @@
         "You can ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
       ],
       "ifNothing": "The IRS can file a Notice of Federal Tax Lien, a public notice to creditors that can affect your credit. Interest and the failure to pay penalty keep building.",
-      "help": "We can confirm the balance, set up a payment plan, and deal with the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp14", "cp503"],
+      "help": "Call us before the next notice, with the notice in hand.",
+      "cta": "call",
+      "related": [
+        "cp14",
+        "cp503"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP501 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp501-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP501 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp501-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -322,11 +409,18 @@
         "You can ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
       ],
       "ifNothing": "The IRS may file a Notice of Federal Tax Lien if it has not already, which can affect your credit. Interest and penalties keep building.",
-      "help": "We can confirm the balance, set up a payment plan, and deal with the IRS for you with your Form 2848 authorization.",
-      "cta": "book",
-      "related": ["cp501", "cp504"],
+      "help": "Call us before the next notice, with the notice in hand.",
+      "cta": "call",
+      "related": [
+        "cp501",
+        "cp504"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP503 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp503-notice", "updated": "2026-12-04" }
+        {
+          "title": "IRS, Understanding your CP503 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp503-notice",
+          "updated": "2026-12-04"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -347,11 +441,17 @@
         "If you disagree, call the number on the notice by the date shown."
       ],
       "ifNothing": "If you disagree but do not contact the IRS by the date on the notice, you lose the formal right to have the change reversed and the right to appeal to the US Tax Court. Documents sent later can still be considered.",
-      "help": "If the change looks wrong, we check it against your return and contact the IRS for you.",
-      "cta": "book",
-      "related": ["cp11"],
+      "help": "Call us before the date on the notice if the change looks wrong.",
+      "cta": "call",
+      "related": [
+        "cp11"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP12 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp12-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP12 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp12-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     },
@@ -372,11 +472,17 @@
         "If you did not file the return, someone may have used your information: complete and sign Form 14039, Identity Theft Affidavit, and mail it to the address at the top of the notice."
       ],
       "ifNothing": "If you filed the return, waiting is the right step.",
-      "help": "If 60 days pass with no refund and no letter, call us and we will check your IRS account with you.",
-      "cta": "book",
-      "related": ["letter-5071c"],
+      "help": "If 60 days pass with no refund and no letter, call us.",
+      "cta": "call",
+      "related": [
+        "letter-5071c"
+      ],
       "sources": [
-        { "title": "IRS, Understanding your CP05 notice", "url": "https://www.irs.gov/individuals/understanding-your-cp05-notice", "updated": "2026-11-30" }
+        {
+          "title": "IRS, Understanding your CP05 notice",
+          "url": "https://www.irs.gov/individuals/understanding-your-cp05-notice",
+          "updated": "2026-11-30"
+        }
       ],
       "reviewed": "2026-12-08"
     }

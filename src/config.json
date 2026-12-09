@@ -3,11 +3,14 @@
   "launched": false,
   "home": "https://www.libertytaxcpas.com",
   "quote": "https://quote.libertytaxcpas.com/",
-  "book": "https://www.libertytaxcpas.com/book",
   "privacy": "https://www.libertytaxcpas.com/privacy-policy",
   "phone": "(239) 422-6376",
   "tel": "+12394226376",
   "email": "info@libertytaxcpas.com",
-  "address": ["3033 Riviera Drive, Suite 102", "Naples, Florida 34103"],
-  "licenses": "CPA License AC63300 · Firm License AD72301"
+  "address": [
+    "3033 Riviera Drive, Suite 102",
+    "Naples, Florida 34103"
+  ],
+  "licenses": "CPA License AC63300 · Firm License AD72301",
+  "representation": false
 }
