@@ -22,8 +22,8 @@
         "To keep your right to have a judge decide, file a petition with the US Tax Court by the date on the notice. The filing fee is $60, and it can be waived if you cannot pay it."
       ],
       "ifNothing": "If no petition is filed in time and the matter is not settled, the IRS assesses the tax and sends a bill. Interest builds on the unpaid balance until it is paid, and penalties may apply.",
-      "help": "Call us the day it arrives. In a consultation we go through the changes with you against your return and explain your choices while there is time: agreeing, replying to the IRS, or petitioning the Tax Court.",
-      "cta": "book",
+      "help": "Call us the day it arrives. The Tax Court deadline cannot be extended, so the earlier you call, the more choices you keep.",
+      "cta": "call",
       "related": [
         "cp2000",
         "cp2501"
@@ -63,8 +63,8 @@
         "If you already paid, or think a payment was not credited, send proof to the address at the top of the letter."
       ],
       "ifNothing": "The IRS can levy wages, bank accounts, business assets, personal assets including a car or home, state tax refunds and Social Security benefits, and it may file a Notice of Federal Tax Lien, which can affect your credit. Seriously delinquent tax debt can also restrict passport issuance or renewal.",
-      "help": "Call us well before the 30 days run out. In a consultation we go through the balance and the ways to resolve it, so you can decide in time whether to request the hearing.",
-      "cta": "book",
+      "help": "Call us well before the 30 days run out, so there is time to decide whether to request the hearing.",
+      "cta": "call",
       "related": [
         "cp90",
         "cp504"
@@ -101,8 +101,8 @@
         "To dispute the levy, send Form 12153, Request for a Collection Due Process or Equivalent Hearing, within the 30 days, to the address on the notice or through the IRS document upload tool as the notice explains."
       ],
       "ifNothing": "The IRS can go ahead with the levy. Unpaid tax debt may also prevent you from getting or renewing a US passport.",
-      "help": "Call us well before the 30 days run out. In a consultation we go through the balance and your options, so you can act in time.",
-      "cta": "book",
+      "help": "Call us well before the 30 days run out, so there is time to act.",
+      "cta": "call",
       "related": [
         "lt11-letter-1058",
         "cp504"
@@ -140,8 +140,8 @@
         "If you disagree, call the number on the notice. You can also ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
       ],
       "ifNothing": "A Notice of Federal Tax Lien may be filed, which can make it hard to sell or borrow against property and may harm your credit. Levies can follow, and the IRS may then send a notice of your right to a hearing. Seriously delinquent tax debt can also restrict passport issuance or renewal.",
-      "help": "Call us now. In a consultation we go through the balance and the ways to resolve it, such as a payment plan, so you can act before a levy.",
-      "cta": "book",
+      "help": "Call us now, before a levy, with the notice in hand.",
+      "cta": "call",
       "related": [
         "cp503",
         "lt11-letter-1058"
@@ -177,8 +177,8 @@
       ],
       "disagree": "Explain each item you disagree with on the response form and attach documents. If it is not resolved, you have appeal rights, explained in IRS Publication 5.",
       "ifNothing": "If you do not reply, or the difference cannot be resolved, the IRS may send another notice and a bill. Interest builds until a balance is paid, and penalties may apply.",
-      "help": "In a consultation we compare the notice with your return and explain what your reply needs to cover, before the reply date.",
-      "cta": "book",
+      "help": "If the notice is right and you have other income, credits or expenses to report, the IRS says to send Form 1040-X with your response. We prepare amended returns: get a quote, or call us with questions.",
+      "cta": "quote",
       "related": [
         "cp2501",
         "cp3219a"
@@ -210,8 +210,8 @@
         "If the notice is right but you have other income, credits or expenses to report, include Form 1040-X with \"CP2501\" written at the top."
       ],
       "ifNothing": "Leaving it unanswered leaves the difference unexplained. Interest builds on any tax owed until it is paid, and penalties may apply.",
-      "help": "In a consultation we compare the notice with your return and explain what your reply needs to cover.",
-      "cta": "book",
+      "help": "If the notice is right and you have other income, credits or expenses to report, the IRS says to send Form 1040-X with your response. We prepare amended returns: get a quote, or call us with questions.",
+      "cta": "quote",
       "related": [
         "cp2000",
         "cp3219a"
@@ -243,8 +243,8 @@
         "If you disagree, call the number on the notice by the date shown, with your records ready."
       ],
       "ifNothing": "If you do not contact the IRS by the date on the notice, you lose the formal right to have the change reversed and the right to appeal to the US Tax Court. The IRS still considers documents sent later and may reverse the change if it agrees.",
-      "help": "In a consultation we check the change against your return and explain whether it looks right and what to do by the date on the notice.",
-      "cta": "book",
+      "help": "Call us before the date on the notice if the change looks wrong.",
+      "cta": "call",
       "related": [
         "cp12",
         "cp14"
@@ -311,8 +311,8 @@
       ],
       "note": "The contact details on the letter are for identity and return verification only, so other questions, such as refund status, may not be answered there. An Identity Protection PIN helps keep anyone else from filing with your number.",
       "ifNothing": "Your return stays on hold, along with any refund, until you verify.",
-      "help": "If you are unsure the letter is genuine, or you did not file the return, call us and we will walk through it with you.",
-      "cta": "book",
+      "help": "If you are unsure the letter is genuine, or you did not file the return, call us.",
+      "cta": "call",
       "related": [
         "cp05"
       ],
@@ -343,8 +343,8 @@
         "If you disagree, call the number in the help section of the notice with your records ready, such as canceled checks."
       ],
       "ifNothing": "Interest and the late payment penalty keep building, and further notices follow.",
-      "help": "If the balance looks wrong, a consultation lets us compare it with your return and your payments and explain what to do next.",
-      "cta": "book",
+      "help": "Call us if the balance looks wrong, with your return and payment records at hand.",
+      "cta": "call",
       "related": [
         "cp501",
         "cp11"
@@ -376,8 +376,8 @@
         "You can ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
       ],
       "ifNothing": "The IRS can file a Notice of Federal Tax Lien, a public notice to creditors that can affect your credit. Interest and the failure to pay penalty keep building.",
-      "help": "In a consultation we go through the balance and the ways to pay or resolve it, before the next notice.",
-      "cta": "book",
+      "help": "Call us before the next notice, with the notice in hand.",
+      "cta": "call",
       "related": [
         "cp14",
         "cp503"
@@ -409,8 +409,8 @@
         "You can ask for an appeal under the Collection Appeals Program before collection action, as the notice explains."
       ],
       "ifNothing": "The IRS may file a Notice of Federal Tax Lien if it has not already, which can affect your credit. Interest and penalties keep building.",
-      "help": "In a consultation we go through the balance and the ways to pay or resolve it, before the next notice.",
-      "cta": "book",
+      "help": "Call us before the next notice, with the notice in hand.",
+      "cta": "call",
       "related": [
         "cp501",
         "cp504"
@@ -441,8 +441,8 @@
         "If you disagree, call the number on the notice by the date shown."
       ],
       "ifNothing": "If you disagree but do not contact the IRS by the date on the notice, you lose the formal right to have the change reversed and the right to appeal to the US Tax Court. Documents sent later can still be considered.",
-      "help": "If the change looks wrong, a consultation lets us check it against your return and explain what to do by the date on the notice.",
-      "cta": "book",
+      "help": "Call us before the date on the notice if the change looks wrong.",
+      "cta": "call",
       "related": [
         "cp11"
       ],
@@ -472,8 +472,8 @@
         "If you did not file the return, someone may have used your information: complete and sign Form 14039, Identity Theft Affidavit, and mail it to the address at the top of the notice."
       ],
       "ifNothing": "If you filed the return, waiting is the right step.",
-      "help": "If 60 days pass with no refund and no letter, call us and we will go through your IRS online account with you.",
-      "cta": "book",
+      "help": "If 60 days pass with no refund and no letter, call us.",
+      "cta": "call",
       "related": [
         "letter-5071c"
       ],

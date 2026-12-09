@@ -9,7 +9,8 @@ Passes only when:
   2. the estimator arithmetic tests pass (tools/test_scorp.mjs);
   3. every IRS notice was checked against its sources within the last 400 days;
   4. no page asks for or collects client data: no <form> posts anywhere, no external script;
-  5. no page offers IRS representation while config "representation" is false (D237).
+  5. no page offers IRS representation while config "representation" is false (D237);
+  6. no page offers a consultation or links to the booking page: the firm offers none (Dec 9, 2026).
 """
 import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
 
@@ -62,6 +63,14 @@ if not cfg.get("representation", False):
         if m:
             problems.append(f"{page.relative_to(ROOT)}: offers IRS representation ({m.group(0)!r}); no intake exists yet (D237)")
 print("no IRS representation offer:", "yes" if not any("representation" in p for p in problems) else "NO")
+
+# 6. No consultations are offered (principal, Dec 9, 2026): pages offer the phone and the quote tool only.
+for page in (ROOT / "site").rglob("*.html"):
+    text = page.read_text()
+    visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S))
+    if re.search(r"consultation|book a call", visible, re.I) or re.search(r"libertytaxcpas\.com/book", text, re.I):
+        problems.append(f"{page.relative_to(ROOT)}: offers a consultation or links to the booking page")
+print("no consultation offer:", "yes" if not any("consultation" in p for p in problems) else "NO")
 
 for p in problems:
     print("PROBLEM", p)

@@ -88,10 +88,9 @@ def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extr
 
 def cta_block(n):
     tag = n["slug"]
-    book = f'<a class="btn" href="{E(CFG["book"])}">Book a consultation</a>'
-    call = f'<a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a>'
+    call = f'<a class="btn{" alt" if n["cta"] == "quote" else ""}" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a>'
     quote = f'<a class="btn" href="{E(quote_link(tag))}">Get a quote</a>'
-    btns = (quote + book + call) if n["cta"] == "quote" else (book + call)
+    btns = (quote + call) if n["cta"] == "quote" else call
     return f'<section class="card" aria-labelledby="help"><h2 id="help" style="margin-top:0">How we help</h2><p>{E(n["help"])}</p><div class="btns">{btns}</div></section>'
 
 
@@ -142,8 +141,8 @@ def notices_index(ns):
             f'{" (" + E(n["alias"]) + ")" if n.get("alias") else ""}</span><span class="sm">{E(n["summary"])}</span></a></li>' for n in group)
         parts.append(f'<section class="group"><h2>{E(heading)}</h2><ul class="nlist">{items}</ul></section>')
     parts.append(f'<section class="card" style="margin-top:28px"><h2 style="margin-top:0">Not sure what your letter means?</h2>'
-                 f'<p>Bring it to us. In a consultation we read it against your return and tell you what it needs and by when.</p>'
-                 f'<div class="btns"><a class="btn" href="{E(CFG["book"])}">Book a consultation</a><a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div>'
+                 f'<p>Call us with the notice in hand.</p>'
+                 f'<div class="btns"><a class="btn" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div>'
                  f'<p class="fine" style="margin-top:14px">Please do not email a copy of your notice or any Social Security number. If we work together, documents go through our secure client portal.</p></section>')
     return page("/irs-notices/", "IRS notice lookup: what your letter means and what to do | Liberty Tax Advisors",
                 "Look up an IRS notice by its number: what it means, how urgent it is, and what to do next. From a Naples, Florida CPA firm.",
@@ -171,7 +170,7 @@ def scorp_page():
             '</form>')
     result = '<section class="card result" aria-labelledby="resH"><h2 id="resH" style="margin-top:0">Your estimate</h2><div id="result" aria-live="polite"></div>' \
              f'<div class="btns"><a class="btn" href="{E(quote_link("scorp"))}">See our fee for an S corporation return</a>' \
-             f'<a class="btn alt" href="{E(CFG["book"])}">Book a call</a></div></section>'
+             f'<a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>'
     srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["title"])}</a>: {E(s["what"])}</li>' for s in f["sources"])
     more = f"""
 <section class="card">
@@ -207,7 +206,7 @@ def home_page(ns):
 <a class="card tool" href="/irs-notices/"><h2>IRS notice lookup</h2><p>Got a letter from the IRS? Find it by its number to see how urgent it is, what it means and what to do next. {len(ns)} notices covered.</p><span class="go">Look up a notice</span></a>
 <a class="card tool" href="/s-corporation-estimator/"><h2>S corporation estimator</h2><p>See whether electing S corporation status would lower your federal taxes, and how much the added costs can be before it stops paying off.</p><span class="go">Run the estimate</span></a>
 </div>
-<section class="card"><h2 style="margin-top:0">Ready for a quote?</h2><p>Get an upfront fee for your return in a few minutes.</p><div class="btns"><a class="btn" href="{E(quote_link("home"))}">Get my upfront quote</a><a class="btn alt" href="{E(CFG['book'])}">Book a call</a></div></section>"""
+<section class="card"><h2 style="margin-top:0">Ready for a quote?</h2><p>Get an upfront fee for your return in a few minutes.</p><div class="btns"><a class="btn" href="{E(quote_link("home"))}">Get my upfront quote</a><a class="btn alt" href="tel:{CFG['tel']}">Call {E(CFG['phone'])}</a></div></section>"""
     return page("/", "Client tools | Liberty Tax Advisors", "Free tools from Liberty Tax Advisors, a Naples, Florida CPA firm: IRS notice lookup and S corporation estimator.",
                 body, "Client tools", "Free tools from our CPA firm. Nothing you enter is sent or stored.")
 
