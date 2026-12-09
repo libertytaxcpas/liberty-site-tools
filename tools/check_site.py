@@ -8,7 +8,8 @@ headless Chrome at phone (390 px) and desktop (1280 px) widths, and fails on:
   the screen; not exactly one h1; an image without alt text; a form control without a
   label; an en or em dash in visible text (house style); an internal link that does not
   load; the estimator not showing the hand-checked result for case A in tools/test_scorp.mjs;
-  the notice finder not narrowing the list.
+  the notice finder not narrowing the list; the hub without three tiles or the credentials card;
+  the Tax updates box shown with no current item, or hidden with one.
 Needs Chrome and Playwright.
 """
 import http.server, os, pathlib, re, sys, threading, functools
@@ -110,6 +111,16 @@ with sync_playwright() as p:
             problems.append(f"{name} estimator: zero salary not warned")
         if SHOTS:
             pg.fill("#salary", "50000"); pg.screenshot(path=str(SHOTS / f"{name}_estimator_filled.png"), full_page=True)
+        pg.close()
+
+        pg = ctx.new_page()
+        pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
+        if pg.locator(".grid3 .tool").count() != 3: problems.append(f"{name} hub: not three tiles")
+        if not pg.locator("#credentials").count(): problems.append(f"{name} hub: no credentials card")
+        if pg.locator("#updates").count():
+            shown = pg.evaluate("() => [...document.querySelectorAll('#updates [data-expires]')].filter(li => !li.hidden).length")
+            boxhidden = pg.evaluate("() => document.getElementById('updates').hidden")
+            if boxhidden != (shown == 0): problems.append(f"{name} hub: updates box hidden={boxhidden} with {shown} current items")
         pg.close()
 
         pg = ctx.new_page()

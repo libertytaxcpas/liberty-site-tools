@@ -10,7 +10,12 @@ Passes only when:
   3. every IRS notice was checked against its sources within the last 400 days;
   4. no page asks for or collects client data: no <form> posts anywhere, no external script;
   5. no page offers IRS representation while config "representation" is false (D237);
-  6. no page offers a consultation or links to the booking page: the firm offers none (Dec 9, 2026).
+  6. no page offers a consultation or links to the booking page: the firm offers none (Dec 9, 2026);
+  7. every review stamp is current: the hub and estimator review dates within 400 days (TX115 (b));
+  8. the Tax updates box follows its rules: at most 5 reviewed items, each reviewed within the last
+     120 days, two or three sentences, one source on irs.gov or a Florida government site, no
+     offer wording (TX115 (f); S6 exception D241);
+  9. every content page carries a review stamp, and nothing is indexable before launch.
 """
 import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
 
@@ -71,6 +76,42 @@ for page in (ROOT / "site").rglob("*.html"):
     if re.search(r"consultation|book a call", visible, re.I) or re.search(r"libertytaxcpas\.com/book", text, re.I):
         problems.append(f"{page.relative_to(ROOT)}: offers a consultation or links to the booking page")
 print("no consultation offer:", "yes" if not any("consultation" in p for p in problems) else "NO")
+
+# 7. Review stamps on the hub and the estimator are current.
+for label, d in (("hub review", cfg["hubReviewed"]), ("estimator review", fig["asOf"])):
+    age = (today - datetime.date.fromisoformat(d)).days
+    if age > 400:
+        problems.append(f"{label}: last reviewed {d}, {age} days ago; recheck and update the date")
+
+# 8. Tax updates box rules.
+upd = json.loads((ROOT / "src" / "data" / "updates.json").read_text())
+reviewed = [u for u in upd["items"] if u.get("reviewed")]
+if len(reviewed) > upd["maxItems"]:
+    problems.append(f"updates: {len(reviewed)} reviewed items; at most {upd['maxItems']}")
+for u in upd["items"]:
+    tag = f"updates item {u['id']}"
+    if u.get("reviewed"):
+        age = (today - datetime.date.fromisoformat(u["reviewed"])).days
+        if age > upd["maxAgeDays"]:
+            problems.append(f"{tag}: reviewed {u['reviewed']}, {age} days ago; remove it from src/data/updates.json")
+    n = len(re.findall(r"[.!?](?=\s|$)", u["text"]))
+    if not 2 <= n <= 3:
+        problems.append(f"{tag}: {n} sentences; two or three")
+    host = re.sub(r"^https://([^/]+)/.*$", r"\1", u["source"]["url"])
+    if not re.search(r"(^|\.)(irs\.gov|floridarevenue\.com|leg\.state\.fl\.us|flsenate\.gov|myflorida\.com)$", host):
+        problems.append(f"{tag}: source {host} is not irs.gov or a Florida government site")
+    if re.search(r"\bwe\b|\bour\b|call us|quote|\bfee\b", u["text"] + u["title"], re.I):
+        problems.append(f"{tag}: offer or firm wording in a box item")
+print("tax updates box rules:", "yes" if not any(p.startswith("updates") for p in problems) else "NO")
+
+# 9. A review stamp on every content page; noindex everywhere until launch.
+for page in (ROOT / "site").rglob("index.html"):
+    text = page.read_text()
+    if 'class="stamp"' not in text:
+        problems.append(f"{page.relative_to(ROOT)}: no review stamp")
+    if not cfg["launched"] and 'content="noindex' not in text:
+        problems.append(f"{page.relative_to(ROOT)}: indexable before launch")
+print("review stamp on every page:", "yes" if not any("stamp" in p or "indexable" in p for p in problems) else "NO")
 
 for p in problems:
     print("PROBLEM", p)
