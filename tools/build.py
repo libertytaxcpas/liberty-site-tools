@@ -14,6 +14,7 @@ OUT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "site
 CFG = json.loads((SRC / "config.json").read_text())
 NOTICES = json.loads((SRC / "data" / "notices.json").read_text())
 FIG = json.loads((SRC / "data" / "scorp.json").read_text())
+UPDATES = json.loads((SRC / "data" / "updates.json").read_text())
 E = html.escape
 
 URGENCY = {
@@ -37,14 +38,25 @@ def quote_link(tag):
     return f"{CFG['quote']}?utm_content=site-tools-{tag}"
 
 
-def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extra_head=""):
+def stamp(against, date):
+    """The review stamp on every content page (TX115 (b)): who reviewed it, against what, and when.
+    The gate fails when the date is more than 400 days old."""
+    return (f'<p class="stamp">Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a> '
+            f'against {against}, {pretty(date)}.</p>')
+
+
+def src_link(s):
+    return f'<a href="{E(s["url"])}">{E(s["title"])}</a>'
+
+
+def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extra_head="", review=""):
     canonical = CFG["site"] + path
     robots = "" if CFG["launched"] else '<meta name="robots" content="noindex, nofollow">\n'
-    nav_items = [("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corporation estimator")]
+    nav_items = [("/", "All tools"), ("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corporation estimator")]
     cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{h}"{cur if path.startswith(h) else ""}>{E(t)}</a>' for h, t in nav_items)
+    nav = "".join(f'<a href="{h}"{cur if (path == h if h == "/" else path.startswith(h)) else ""}>{E(t)}</a>' for h, t in nav_items)
     nav += f'<a class="cta" href="{E(quote_link("nav"))}">Get a quote</a>'
-    js = "".join(f'<script type="module" src="{s}"></script>' if s.endswith("scorp.js") else f'<script defer src="{s}"></script>' for s in scripts)
+    js = "".join(f'<script type="module" src="{x}"></script>' if x.endswith("scorp.js") else f'<script defer src="{x}"></script>' for x in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,6 +82,7 @@ def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extr
 <div class="head"><div class="w">
   {f'<div class="crumb">{crumb}</div>' if crumb else ''}<h1>{head_h1}</h1>
   {f'<p>{head_p}</p>' if head_p else ''}
+  {review}
 </div></div>
 <main id="main"><div class="w">
 {body}
@@ -120,7 +133,8 @@ def notice_page(n, by_slug):
                  'Always follow the dates and instructions on your own notice; they control if anything here differs.</p></div>')
     crumb = '<a href="/irs-notices/">IRS notices</a> / ' + E(n["code"])
     return page(f"/irs-notices/{n['slug']}/", f"IRS notice {code}: what it means and what to do | Liberty Tax Advisors",
-                f"{n['code']}: {n['summary']}", "\n".join(parts), h1, E(n["summary"]), crumb)
+                f"{n['code']}: {n['summary']}", "\n".join(parts), h1, E(n["summary"]), crumb,
+                review=stamp(src_link(n["sources"][0]), n["reviewed"]))
 
 
 def notices_index(ns):
@@ -148,7 +162,8 @@ def notices_index(ns):
                 "Look up an IRS notice by its number: what it means, how urgent it is, and what to do next. From a Naples, Florida CPA firm.",
                 "\n".join(parts), "What does your IRS notice mean?",
                 "Look up the notice by its number to see how urgent it is, what it means, and what to do next.",
-                scripts=["/assets/js/notices.js"])
+                scripts=["/assets/js/notices.js"],
+                review=stamp("the IRS page named on each notice", min(n["reviewed"] for n in ns)))
 
 
 def scorp_page():
@@ -160,17 +175,27 @@ def scorp_page():
         return (f'<div class="q"><label for="{id_}">{E(label)}</label><p class="hint" id="{id_}Hint">{E(hint)}</p>'
                 f'<div class="money"><span aria-hidden="true">$</span><input id="{id_}" inputmode="decimal" autocomplete="off" placeholder="{ph}" aria-describedby="{id_}Hint {id_}Err"></div>'
                 f'<div class="err" id="{id_}Err" aria-live="polite"></div></div>')
-    form = (f'<form id="est" class="form card" novalidate>'
+    form = (f'<form id="est" class="form card calc-in" novalidate><h2 class="calc-h">Your numbers</h2>'
             f'<fieldset><legend>Filing status</legend><div class="chips">{chips}</div></fieldset>'
-            + money_q("profit", "Yearly business profit before paying yourself", "Income less business expenses, for a full year.", "120,000")
-            + money_q("salary", "Salary you would pay yourself as an S corporation", "What would the business pay someone else to do your job? The IRS expects a reasonable salary before any other payments to you.", "60,000")
-            + money_q("other", "Other W-2 wages you earn, if any", "From another job. Leave blank if none.", "0")
-            + f'<div class="q"><label for="rate">Your top federal income tax bracket</label><p class="hint">If you are not sure, leave 22% and come back to it.</p><select id="rate">{options}</select></div>'
-            f'<div class="q check"><input type="checkbox" id="above"><label for="above">Taxable income on your return is above <span id="qbiAmt">{E("$" + format(f["qbiThreshold"]["single"], ","))}</span> for {f["year"]}</label></div>'
+            + money_q("profit", "Yearly business profit", "Before paying yourself, for a full year.", "120,000")
+            + money_q("salary", "Salary you would pay yourself", "As an S corporation. See how this works below.", "60,000")
+            + money_q("other", "Other W-2 wages, if any", "From another job. Leave blank if none.", "0")
+            + f'<div class="q"><label for="rate">Top federal income tax bracket</label><select id="rate">{options}</select></div>'
+            f'<div class="q check"><input type="checkbox" id="above"><label for="above">Taxable income above <span id="qbiAmt">{E("$" + format(f["qbiThreshold"]["single"], ","))}</span> for {f["year"]}</label></div>'
             '</form>')
-    result = '<section class="card result" aria-labelledby="resH"><h2 id="resH" style="margin-top:0">Your estimate</h2><div id="result" aria-live="polite"></div>' \
+    result = '<section class="card result" aria-labelledby="resH"><h2 id="resH" class="calc-h">Your estimate</h2><div id="result" aria-live="polite"></div>' \
              f'<div class="btns"><a class="btn" href="{E(quote_link("scorp"))}">See our fee for an S corporation return</a>' \
              f'<a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>'
+    fields = [
+        ("Filing status", f"Sets the Additional Medicare Tax threshold and the {f['year']} income level above which the qualified business income deduction can be limited."),
+        ("Yearly business profit", "Income less business expenses for a full year, before anything you pay yourself. For a sole proprietor this is Schedule C net profit."),
+        ("Salary you would pay yourself", "An S corporation must pay an owner who works in the business a reasonable salary before it pays anything else to the owner. Use what the business would pay someone else to do your job. A higher salary means more payroll tax and less saving; the IRS can reclassify payments when the salary is too low."),
+        ("Other W-2 wages", f"Wages from another job count toward the {f['year']} Social Security wage base of ${format(f['ssWageBase'], ',')}, so they can lower the Social Security tax on either choice."),
+        ("Top federal income tax bracket", "The rate on your last dollar of taxable income. The estimate applies it to the change in taxable income each choice causes; it does not compute your whole return."),
+        ("Taxable income above the threshold", "Tick it if your taxable income is above this level. The estimate keeps the full 20% deduction and warns you, because the limits above it depend on facts this page does not ask for."),
+    ]
+    how = '<section class="card" aria-labelledby="howH"><h2 id="howH" style="margin-top:0">How each field works</h2><dl class="fields">' + \
+          "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in fields) + "</dl></section>"
     srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["title"])}</a>: {E(s["what"])}</li>' for s in f["sources"])
     more = f"""
 <section class="card">
@@ -187,34 +212,72 @@ def scorp_page():
 </ul></details>
 <details><summary>When an election takes effect</summary>
 <p>An S corporation election on Form 2553 applies to a year if it is filed no more than 2 months and 15 days after that year begins (March 15 for a calendar year business), or at any time during the year before. Relief for a late election may be available in some cases.</p></details>
-<details><summary>Figures used ({f['year']}, checked {pretty(f['asOf'])})</summary>
+<details id="figures"><summary>Figures used ({f['year']}, checked {pretty(f['asOf'])})</summary>
 <ul>{srcs}</ul></details>
 <p class="fine" style="margin-top:12px">An estimate for planning, not tax advice. Whether to elect, and the right salary, are decisions to make with your CPA on your actual numbers.</p>
 </section>"""
     body = f'<noscript><p>The estimate needs JavaScript. Call us at {E(CFG["phone"])} and we will run it with you.</p></noscript>' \
-           f'<div class="layout">{form}{result}</div>{more}'
+           f'<div class="layout calc">{form}{result}</div>{how}{more}'
     extra = f'<script type="application/json" id="fig">{json.dumps(f, separators=(",", ":"), ensure_ascii=True)}</script>\n'
     return page("/s-corporation-estimator/", f"S corporation election estimator, {f['year']} | Liberty Tax Advisors",
                 "Estimate whether electing S corporation status would lower your federal taxes, and how much the added costs can be before it stops paying off.",
                 body, "Would an S corporation lower your taxes?",
                 f"Compare a year as a sole proprietor with the same year as an S corporation, using {f['year']} federal figures. Nothing you enter leaves this page.",
-                scripts=["/assets/js/scorp.js"], extra_head=extra)
+                scripts=["/assets/js/scorp.js"], extra_head=extra,
+                review=stamp('the IRS, SSA and Florida Department of Revenue pages under <a href="#figures">Figures used</a>', f["asOf"]))
+
+
+def updates_box():
+    """Tax updates box (TX115 (f)). Only reviewed items; each hides itself 120 days after its review
+    (updates.js), and the box hides when none is current. Nothing here depends on the build date."""
+    items = [u for u in UPDATES["items"] if u.get("reviewed")]
+    if not items:
+        return ""
+    def expires(u):
+        return (datetime.date.fromisoformat(u["reviewed"]) + datetime.timedelta(days=UPDATES["maxAgeDays"])).isoformat()
+    lis = "".join(
+        f'<li class="upd" data-expires="{expires(u)}"><h3>{E(u["title"])}</h3><p class="who">{E(u["who"])}</p><p>{E(u["text"])}</p>'
+        f'<p class="fine">Source: {src_link(u["source"])}. Reviewed by {E(CFG["reviewer"])}, {pretty(u["reviewed"])}.</p></li>'
+        for u in sorted(items, key=lambda u: u["reviewed"], reverse=True))
+    return (f'<section class="card updates" id="updates" aria-labelledby="updH"><h2 id="updH" style="margin-top:0">Tax updates</h2>'
+            f'<p class="fine">Recent federal and Florida changes and who they affect, each checked against its source. General information, not advice for your situation.</p>'
+            f'<ul class="ulist">{lis}</ul></section>')
 
 
 def home_page(ns):
-    body = f"""<div class="grid2">
-<a class="card tool" href="/irs-notices/"><h2>IRS notice lookup</h2><p>Got a letter from the IRS? Find it by its number to see how urgent it is, what it means and what to do next. {len(ns)} notices covered.</p><span class="go">Look up a notice</span></a>
-<a class="card tool" href="/s-corporation-estimator/"><h2>S corporation estimator</h2><p>See whether electing S corporation status would lower your federal taxes, and how much the added costs can be before it stops paying off.</p><span class="go">Run the estimate</span></a>
-</div>
-<section class="card"><h2 style="margin-top:0">Ready for a quote?</h2><p>Get an upfront fee for your return in a few minutes.</p><div class="btns"><a class="btn" href="{E(quote_link("home"))}">Get my upfront quote</a><a class="btn alt" href="tel:{CFG['tel']}">Call {E(CFG['phone'])}</a></div></section>"""
-    return page("/", "Client tools | Liberty Tax Advisors", "Free tools from Liberty Tax Advisors, a Naples, Florida CPA firm: IRS notice lookup and S corporation estimator.",
-                body, "Client tools", "Free tools from our CPA firm. Nothing you enter is sent or stored.")
+    tiles = [
+        (quote_link("hub-quote"), "Get your quote and personal document checklist",
+         "Answer a few questions to see your fee before you engage us, with a checklist of the documents your return needs.", "Start my quote"),
+        ("/irs-notices/", "Got an IRS letter?",
+         f"Look it up by its number: how urgent it is, what it means and what to do next. {len(ns)} notices covered.", "Look up a notice"),
+        ("/s-corporation-estimator/", "Is an S corp worth it?",
+         f"Estimate the federal tax difference for {FIG['year']} and the yearly cost at which the election stops paying off.", "Run the estimate"),
+    ]
+    tiles_html = '<div class="grid3">' + "".join(
+        f'<a class="card tool" href="{E(h)}"><h2>{E(t)}</h2><p>{E(d)}</p><span class="go">{E(g)}</span></a>' for h, t, d, g in tiles) + "</div>"
+    fl = CFG["florida"]
+    fl_src = "; ".join(src_link(x) for x in fl["sources"])
+    fl_more = '<p><a href="/florida/moving-to-florida/">Moving to Florida: your last return in the state you left</a></p>' if CFG.get("floridaExplainer") else ""
+    florida = (f'<section class="card" aria-labelledby="flH"><h2 id="flH" style="margin-top:0">Living in Florida</h2><p>{E(fl["text"])}</p>{fl_more}'
+               f'<p class="fine">Sources: {fl_src}.</p></section>')
+    creds = "".join(f"<li>{E(c)}</li>" for c in CFG["credentials"])
+    card = (f'<section class="card creds" id="credentials" aria-labelledby="crH"><h2 id="crH" style="margin-top:0">Who reviews these pages</h2>'
+            f'<p><b>{E(CFG["reviewer"])}</b>, principal of Liberty Tax Advisors LLC, Naples, Florida</p><ul>{creds}</ul>'
+            '<p class="fine">Each page shows the source it was checked against and the date. Licenses can be confirmed on the Florida Department of Business and Professional Regulation license search.</p></section>')
+    body = tiles_html + updates_box() + florida + card
+    return page("/", "Client tools | Liberty Tax Advisors",
+                "Free tools from Liberty Tax Advisors, a Naples, Florida CPA firm: your upfront quote and document checklist, IRS notice lookup and S corporation estimator.",
+                body, "What do you need help with?", "Free tools from our CPA firm in Naples. Nothing you enter is sent or stored.",
+                scripts=["/assets/js/updates.js"],
+                review=stamp("the IRS and Florida sources linked on this page", CFG["hubReviewed"]))
 
 
 def not_found():
     body = f'<section class="card"><p>That page is not here. Try the <a href="/irs-notices/">IRS notice lookup</a> or the <a href="/s-corporation-estimator/">S corporation estimator</a>.</p></section>'
     return page("/404.html", "Page not found | Liberty Tax Advisors", "Page not found.", body, "Page not found")
 
+
+AI_TRAINING = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Meta-ExternalAgent", "__usage_ai-training"]
 
 HEADERS = """/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
@@ -252,7 +315,9 @@ def build():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"  <url><loc>{CFG['site']}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     if CFG["launched"]:
-        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CFG['site']}/sitemap.xml\n")
+        # No AI training on the firm's sites (principal, Dec 9, 2026); search and answer crawlers stay allowed.
+        ai = "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in AI_TRAINING)
+        (OUT / "robots.txt").write_text(f"{ai}User-agent: *\nAllow: /\n\nSitemap: {CFG['site']}/sitemap.xml\n")
         (OUT / "_headers").write_text(HEADERS)
     else:
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")

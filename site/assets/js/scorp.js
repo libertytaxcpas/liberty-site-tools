@@ -12,6 +12,8 @@ const WARN = {
   qbiThreshold: "Above that income the qualified business income deduction can be limited, for both choices, and the limits can move the answer in either direction. This estimate assumes the full deduction; we work it out exactly with you."
 };
 
+function row(label, now, s){ return '<tr><td>' + label + '</td><td>' + money(now) + '</td><td>' + money(s) + '</td></tr>'; }
+
 function status(){ const c = document.querySelector("input[name=status]:checked"); return c ? c.value : "single"; }
 
 function thresholdText(){
@@ -50,9 +52,13 @@ function render(){
       (less ? "The election pays off if the added yearly costs of running payroll and filing the S corporation return stay under " + money(r.breakEven) + "."
             : "On these numbers, an S corporation election would not lower your federal taxes.") + '</p>' +
     (warns ? '<div class="warns">' + warns + '</div>' : "") +
-    '<table><thead><tr><th scope="col">Yearly tax</th><th scope="col">Now</th><th scope="col">S corp</th></tr></thead><tbody>' +
-      '<tr><td>Social Security, Medicare and unemployment taxes</td><td>' + money(r.sole.payroll) + '</td><td>' + money(r.scorp.payroll) + '</td></tr>' +
-      '<tr><td>Income tax on the business income</td><td>' + money(r.sole.incomeTax) + '</td><td>' + money(r.scorp.incomeTax) + '</td></tr>' +
+    '<table class="lines"><thead><tr><th scope="col">Yearly tax</th><th scope="col">Now</th><th scope="col">S corp</th></tr></thead><tbody>' +
+      row("Self-employment tax", r.sole.seTax, 0) +
+      row("Employer Social Security and Medicare", 0, r.scorp.employerTaxes - r.scorp.unemployment) +
+      row("Federal and Florida unemployment tax", 0, r.scorp.unemployment) +
+      row("Employee Social Security and Medicare", 0, r.scorp.employeeTaxes) +
+      row("Additional Medicare Tax", r.sole.addlMedicare, r.scorp.addlMedicare) +
+      row("Income tax on the business income", r.sole.incomeTax, r.scorp.incomeTax) +
     '</tbody><tfoot><tr><td>Total</td><td>' + money(r.sole.total) + '</td><td>' + money(r.scorp.total) + '</td></tr></tfoot></table>' +
     '<p class="fine">The income tax line includes the qualified business income deduction: ' + money(r.sole.qbiDeduction) +
       ' now, ' + money(r.scorp.qbiDeduction) + ' as an S corporation, because your salary does not count toward it.</p>';
