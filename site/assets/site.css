@@ -106,7 +106,8 @@ main{padding-bottom:44px}
 
 /* hub */
 .hero{border-bottom:1px solid var(--line);padding:clamp(26px,5vw,48px) 0 clamp(26px,4vw,40px)}
-.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.hero .hl{padding-top:clamp(0px,4vw,40px)}
 .hero h1{margin:16px 0 12px;font-size:clamp(32px,4.6vw,46px);line-height:1.06}
 .hero .lead{font-size:18px;color:var(--muted);line-height:1.55;max-width:46ch;margin-bottom:20px}
 .search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #B9C2D0;border-radius:8px;padding:5px 5px 5px 14px;color:#8A94A6;max-width:480px}
@@ -127,6 +128,31 @@ main{padding-bottom:44px}
 .out > small{display:block;font-size:13px}
 .out .n small{display:inline}
 .more{display:block;text-align:center;font-weight:700;font-size:14.5px;margin-top:12px;text-decoration:none}
+/* tax bracket card (hub hero, Dec 10, 2026); shown on phones too, since brackets apply to everyone */
+.yr{display:inline-flex;border:1px solid #B9C2D0;border-radius:6px;overflow:hidden;flex:none}
+.yr button{font:inherit;font-weight:600;font-size:14px;border:0;background:#fff;color:var(--ink-2);padding:0 14px;min-height:44px;cursor:pointer}
+.yr button + button{border-left:1px solid #B9C2D0}
+.yr button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.brk .yrnote{margin:0 0 4px}
+.brk .chips{margin-top:6px}
+.brk .chips label{padding:6px 11px;font-size:14px}
+.brk .lbl{align-items:center;margin-top:14px}
+.brk .lbl label{font-weight:600}
+.brk .money{width:170px;flex:none}
+.brk .money input{min-height:44px;padding-top:8px;padding-bottom:8px}
+.brk .range{margin-top:10px}
+.bar{display:flex;height:24px;border-radius:5px;overflow:hidden;margin:12px 0 4px;background:var(--line-2)}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.bar span + span{border-left:2px solid #fff}
+.bar .b0{background:#5A6F9E}.bar .b1{background:#4D6294}.bar .b2{background:#41568A}.bar .b3{background:#364B7F}.bar .b4{background:#2B4074}.bar .b5{background:#213568}.bar .b6{background:#16264D}
+.bands{list-style:none;margin:0 0 8px;padding:0;font-size:14.5px}
+.bands li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line-2)}
+.bands li > span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.bands b{color:var(--navy);display:inline-block;min-width:3ch}
+.bands .nx{color:var(--muted);border-bottom:0;font-size:14px}
+.brk .btns{margin-top:12px}
+.brk .btns .btn{flex:1}
+.brk .src2{margin:10px 0 0;font-size:13px}
 .tools h2{margin:30px 0 14px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);padding:20px;text-decoration:none;color:inherit;background:#fff;min-height:100%}
@@ -152,7 +178,7 @@ main{padding-bottom:44px}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}.lower .updates{grid-column:auto}}
 @media(max-width:820px){.grid3{grid-template-columns:1fr}.tile{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;padding:14px 16px}
   .tile .ic{margin:0}.tile .cat{flex-basis:calc(100% - 60px)}.tile h3{flex-basis:100%;margin:6px 0 2px}.tile p{flex-basis:100%;margin:0 0 6px}}
-@media(max-width:560px){.widget{display:none}.trust{grid-template-columns:1fr}}
+@media(max-width:560px){.trust{grid-template-columns:1fr}}
 
 /* article pages (notices, index, estimator) */
 .ahead{padding:26px 0 8px}

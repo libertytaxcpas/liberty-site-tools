@@ -6,7 +6,9 @@ Netlify runs it before every publish, and GitHub runs it on every pull request.
 Passes only when:
   1. site/ is byte for byte the build of src/ (tools/build.py), so what goes live is
      exactly what the pull request shows;
-  2. the estimator arithmetic tests pass (tools/test_scorp.mjs);
+  2. the estimator arithmetic tests pass (tools/test_scorp.mjs), and the hub's tax bracket card tests pass
+     (tools/test_brackets.mjs: hand-worked cases, and every printed base tax in the 2026 tables) with its
+     newest year not behind the calendar year;
   3. every IRS notice was checked against its sources within the last 400 days;
   4. no page asks for or collects client data: no <form> posts anywhere, no external script;
   5. no page offers IRS representation while config "representation" is false (D237);
@@ -43,6 +45,10 @@ r = subprocess.run(["node", str(ROOT / "tools" / "test_scorp.mjs")], capture_out
 print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-300:])
 if r.returncode != 0:
     problems.append("estimator tests failed: " + (r.stdout + r.stderr).strip()[-400:])
+r = subprocess.run(["node", str(ROOT / "tools" / "test_brackets.mjs")], capture_output=True, text=True)
+print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-300:])
+if r.returncode != 0:
+    problems.append("bracket card tests failed: " + (r.stdout + r.stderr).strip()[-400:])
 
 today = datetime.date.today()
 for n in json.loads((ROOT / "src" / "data" / "notices.json").read_text())["notices"]:
@@ -52,6 +58,9 @@ for n in json.loads((ROOT / "src" / "data" / "notices.json").read_text())["notic
 fig = json.loads((ROOT / "src" / "data" / "scorp.json").read_text())
 if today.year > fig["year"]:
     problems.append(f"estimator figures are for {fig['year']}; update src/data/scorp.json for {today.year}")
+brk_newest = max(int(y) for y in json.loads((ROOT / "src" / "data" / "brackets.json").read_text())["years"])
+if today.year > brk_newest:
+    problems.append(f"estimator figures: the bracket card's newest year is {brk_newest}; add {today.year} (src/data/brackets.json or pros.json)")
 print("content dates current:", "yes" if not any(p.startswith(("notice", "estimator figures")) for p in problems) else "NO")
 
 for page in (ROOT / "site").rglob("*.html"):

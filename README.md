@@ -13,6 +13,7 @@ This repository holds code and public content only. It never holds client data, 
 | `src/data/notices.json` | Every IRS notice page: plain English text, urgency, sources, and the date it was last checked. |
 | `src/data/scorp.json` | Every figure the estimator uses, for one tax year, with the source of each. |
 | `src/data/updates.json` | The hub's Tax updates box: at most five items, each shown once `reviewed` is set and hidden 120 days later. |
+| `src/data/brackets.json` | The hub's tax bracket card: the 2026 rate tables and standard deductions (Rev. Proc. 2025-32), the default year, and 2027 read from `src/data/pros.json` (Rev. Proc. 2026-35). Arithmetic in `src/assets/js/brackets-calc.js`, tested by `tools/test_brackets.mjs`. |
 | `src/assets/` | Styles, logo, self hosted fonts (SIL Open Font License files included), and scripts: `scorp-calc.js` (the arithmetic), `scorp.js` (the form), `notices.js` (the finder). |
 | `tools/build.py` | Builds `site/` from `src/`. Deterministic. |
 | `tools/gate.py` | Deploy gate: `site/` is the build of `src/`, estimator tests pass, content dates are current, nothing collects data. |
@@ -54,6 +55,7 @@ Launched Dec 10, 2026 on the principal's go (`launched` true). Before launch, `l
 
 * `src/data/scorp.json`: the new year, the Social Security wage base (SSA, October), the section 199A thresholds (the IRS inflation revenue procedure, October or November), and any change to the Florida reemployment tax new employer rate or FUTA. Update `asOf` and every source's `read` date. The gate fails from January 1 if the year is behind.
 * `src/data/notices.json`: reread each notice page against its source; update `reviewed`. The gate fails when any notice is more than 400 days past its check.
+* The hub's tax bracket card: add the new year's rate tables and standard deductions (the IRS inflation revenue procedure, October or November) and move `default` in `src/data/brackets.json` to the return clients file next season. The gate fails from January 1 if the newest year is behind.
 
 ## Tax updates box (D241)
 
