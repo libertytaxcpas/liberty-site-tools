@@ -21,5 +21,8 @@
     count.textContent = q ? (shown === 1 ? "1 notice matches" : shown + " notices match") : "";
   }
   box.addEventListener("input", run);
+  /* The hub's search sends unmatched text here as #q=... */
+  var m = location.hash.match(/^#q=(.+)$/);
+  if (m) { try { box.value = decodeURIComponent(m[1]); } catch (e) {} }
   run();
 })();
