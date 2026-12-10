@@ -60,11 +60,20 @@ def current_updates():
     return sorted([u for u in UPDATES["items"] if u.get("reviewed")], key=lambda u: u["reviewed"], reverse=True)
 
 
+def by_line():
+    """Who stands behind the pages. Until the principal records his own reread (config principalReview),
+    pages name the firm and do not claim a personal CPA review (launched Dec 10, 2026 on his go)."""
+    if CFG.get("principalReview"):
+        return ("ST", f'Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a>')
+    return ("LT", 'Prepared by <a href="/#credentials">Liberty Tax Advisors</a> from the cited sources')
+
+
 def stamp(date, extra="", sources="#sources"):
     """The review stamp on every content page (TX115 (b)): reviewer, date and a link to the sources.
     The gate fails when the date is more than 400 days old."""
-    return (f'<p class="stamp byline"><span class="av" aria-hidden="true">ST</span>'
-            f'<span>Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a>{" · " + extra if extra else ""} · Updated {short(date)} · '
+    av, who = by_line()
+    return (f'<p class="stamp byline"><span class="av" aria-hidden="true">{av}</span>'
+            f'<span>{who}{" · " + extra if extra else ""} · Updated {short(date)} · '
             f'<a href="{sources}">Sources</a></span></p>')
 
 
@@ -162,7 +171,7 @@ def notice_page(n, by_slug):
         parts.append('<h2>Related notices</h2><ul class="nlist">' + "".join(
             f'<li><a href="/irs-notices/{r["slug"]}/"><span class="code">{E(r["code"])}</span><span class="nm">{E(r["name"])}</span></a></li>' for r in rel) + "</ul>")
     src = "".join(f'<li>{src_link(s)}{", updated on the source " + pretty(s["updated"]) if s.get("updated") else ""}</li>' for s in n["sources"])
-    parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{src}</ul><p>Checked against these sources by {E(CFG["reviewer"])} on {pretty(n["reviewed"])}. '
+    parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{src}</ul><p>Checked against these sources by {E(CFG["reviewer"]) if CFG.get("principalReview") else "Liberty Tax Advisors"} on {pretty(max(n["reviewed"], CFG.get("principalReview") or ""))}. '
                  'Always follow the dates and instructions on your own notice; they control if anything here differs.</p></section>')
     head = (f'<div class="crumb"><a href="/">Tools</a> › <a href="/irs-notices/">IRS notices</a> › {E(n["code"])}</div>'
             f'<h1>IRS notice {E(code)}: {E(n["name"][0].lower() + n["name"][1:])}</h1><p class="dek">{E(n["summary"])}</p>'
@@ -305,7 +314,7 @@ def home_page(ns):
     pop.sort(key=lambda n: ["cp2000", "cp14", "cp501", "lt11-letter-1058"].index(n["slug"]))
     hero = f"""<section class="hero"><div class="w">
   <div class="hl">
-    <p class="byline stamp"><span class="av" aria-hidden="true">ST</span><span>Reviewed by <a href="#credentials">{E(CFG["reviewer"])}</a> · Updated {short(CFG["hubReviewed"])}</span><span class="badge">Sourced and dated</span></p>
+    <p class="byline stamp"><span class="av" aria-hidden="true">{by_line()[0]}</span><span>{by_line()[1]} · Updated {short(CFG["hubReviewed"])}</span><span class="badge">Sourced and dated</span></p>
     <h1>Clear tax answers, from a CPA.</h1>
     <p class="lead">Look up an IRS letter, see if an S corporation saves you money, or get your fee and document list before you engage us.</p>
     <div class="search hsearch">{ICON["search"]}<label class="sr" for="hfind">IRS notice number</label><input id="hfind" type="search" autocomplete="off" spellcheck="false" placeholder="Notice number"><button type="button" class="btn p" id="hgo">Look up</button></div>
@@ -330,8 +339,8 @@ def home_page(ns):
                   + "".join(f'<a class="tile" href="{E(h)}"><span class="ic">{ICON[i]}</span><span class="cat">{E(c)}</span><h3>{E(t)}</h3><p>{E(d)}</p><span class="go">{E(g)}</span></a>'
                             for h, i, c, t, d, g in tiles) + "</div></section>")
     creds = " · ".join(E(c) for c in CFG["credentials"])
-    trust = (f'<section class="trust" id="credentials" aria-labelledby="crH"><span class="av big" aria-hidden="true">ST</span><div>'
-             f'<h2 id="crH">Every page is reviewed by {E(CFG["reviewer"])}</h2><p>{creds}.</p>'
+    trust = (f'<section class="trust" id="credentials" aria-labelledby="crH"><span class="av big" aria-hidden="true">{by_line()[0]}</span><div>'
+             f'<h2 id="crH">{("Every page is reviewed by " + E(CFG["reviewer"])) if CFG.get("principalReview") else "From a Florida CPA firm led by " + E(CFG["reviewer"])}</h2><p>{creds}.</p>'
              f'<p class="fine">Each page names the IRS or Florida source it was checked against, and the date. Licenses can be confirmed on the Florida Department of Business and Professional Regulation license search.</p></div></section>')
     fl = CFG["florida"]
     flsrc = "; ".join(src_link(x) for x in fl["sources"])

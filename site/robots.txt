@@ -1,2 +1,26 @@
-User-agent: *
+User-agent: GPTBot
 Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: __usage_ai-training
+Disallow: /
+
+User-agent: *
+Disallow: /pros/
+Allow: /
+
+Sitemap: https://tools.libertytaxcpas.com/sitemap.xml
