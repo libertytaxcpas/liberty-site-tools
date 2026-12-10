@@ -1,0 +1,258 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Liberty Tax Advisors//Due dates//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Federal due dates 2027 (Liberty Tax Advisors)
+BEGIN:VEVENT
+UID:2027-01-15-0@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Form 1040-ES: Individuals
+DESCRIPTION:Fourth installment of 2026 estimated tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01-1@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Forms W-2 and W-3: Employers
+DESCRIPTION:Give employees their 2026 Forms W-2\; file Form W-3 with Copy A of every Form W-2. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01-2@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 1099-NEC: Information returns
+DESCRIPTION:File with the IRS and give to recipients\, for nonemployee compensation paid in 2026. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01-3@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Forms 1099 (general rule): Information returns
+DESCRIPTION:Give recipients their annual information statements for 2026 payments. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01-4@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 941: Employers
+DESCRIPTION:Fourth quarter 2026 return. Extended date Feb 10\, 2027 if every deposit for the quarter was made on time. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-01-5@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 940: Employers
+DESCRIPTION:2026 FUTA return. Extended date Feb 10\, 2027 if every deposit was made on time. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-16-6@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Forms 1099-B\, 1099-S\, certain 1099-MISC: Information returns
+DESCRIPTION:Give recipients these statements (the later date applies only to these payments). Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-01-7@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Forms 1099 and 1096 on paper: Information returns
+DESCRIPTION:File paper information returns for 2026 payments with the IRS. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-15-8@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Form 1065: Partnerships
+DESCRIPTION:2026 calendar year partnership return. Extended date Sep 15\, 2027 with Form 7004 filed by Mar 15. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-15-9@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Form 1120-S: S corporations
+DESCRIPTION:2026 calendar year S corporation return. Extended date Sep 15\, 2027 with Form 7004 filed by Mar 15 and estimated tax deposited. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-15-10@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Form 2553: S corporations
+DESCRIPTION:S election effective for calendar year 2027\; filed late\, it generally begins with 2028. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-31-11@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Forms 1097\, 1098\, 1099 (not 1099-NEC)\, 3921\, 3922\, W-2G: Information returns
+DESCRIPTION:File electronically with the IRS. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-12@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Form 1040 or 1040-SR: Individuals
+DESCRIPTION:2026 return and payment of any tax due. Extended date Oct 15\, 2027 with Form 4868 filed by Apr 15. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-13@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Form 1040-ES: Individuals
+DESCRIPTION:First installment of 2027 estimated tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-14@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Form 1120: C corporations
+DESCRIPTION:2026 calendar year corporation return and payment of any tax due. Extended date Oct 15\, 2027 with Form 7004 filed by Apr 15 and estimated tax deposited. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-15@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Corporate estimated tax: C corporations
+DESCRIPTION:First installment of 2027 estimated income tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-30-16@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Form 941: Employers
+DESCRIPTION:First quarter 2027 return\; FUTA deposit through March if more than $500. Extended date May 10\, 2027 for Form 941\, if every deposit was made on time. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-17@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Form 1040-ES: Individuals
+DESCRIPTION:Second installment of 2027 estimated tax\; also the 2026 Form 1040 due date for US citizens and residents living and working abroad. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-18@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Corporate estimated tax: C corporations
+DESCRIPTION:Second installment of 2027 estimated income tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-02-19@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Form 941: Employers
+DESCRIPTION:Second quarter 2027 return\; FUTA deposit through June if more than $500. Extended date Aug 10\, 2027 for Form 941\, if every deposit was made on time. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-15-20@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Form 1040-ES: Individuals
+DESCRIPTION:Third installment of 2027 estimated tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-15-21@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Form 1065 (extended): Partnerships
+DESCRIPTION:Extended 2026 partnership return. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-15-22@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Form 1120-S (extended): S corporations
+DESCRIPTION:Extended 2026 S corporation return and any tax\, interest and penalties. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-15-23@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Corporate estimated tax: C corporations
+DESCRIPTION:Third installment of 2027 estimated income tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-15-24@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Form 1040 or 1040-SR (extended): Individuals
+DESCRIPTION:Extended 2026 individual return. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-15-25@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Form 1120 (extended): C corporations
+DESCRIPTION:Extended 2026 corporation return and any tax\, interest and penalties. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-01-26@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Form 941: Employers
+DESCRIPTION:Third quarter 2027 return\; FUTA deposit through September if more than $500. Extended date Nov 10\, 2027 for Form 941\, if every deposit was made on time. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-15-27@tools.libertytaxcpas.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Corporate estimated tax: C corporations
+DESCRIPTION:Fourth installment of 2027 estimated income tax. Source: IRS\, Publication 509 (2027)\, Tax Calendars (printed Nov 24\, 2026).
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

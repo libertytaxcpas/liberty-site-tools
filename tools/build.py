@@ -68,14 +68,21 @@ def stamp(date, extra="", sources="#sources"):
             f'<a href="{sources}">Sources</a></span></p>')
 
 
-def page(path, title, desc, body, scripts=(), extra_head="", wide_head=""):
+def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=False):
     canonical = CFG["site"] + path
-    robots = "" if CFG["launched"] else '<meta name="robots" content="noindex, nofollow">\n'
+    robots = "" if CFG["launched"] and not pro else '<meta name="robots" content="noindex, nofollow">\n'
     nav_items = [("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corp estimator")]
     if current_updates():
         nav_items.append(("/#updates", "Tax updates"))
+    if pro:
+        nav_items = [("/pros/due-dates-2027/", "Due dates"), ("/pros/key-figures-2027/", "Key figures"), ("/", "Client tools")]
     cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/#updates" else ""}>{E(t)}</a>' for h, t in nav_items)
+    nav = "".join(f'<a href="{h}"{cur if path.startswith(h) and h not in ("/#updates", "/") else ""}>{E(t)}</a>' for h, t in nav_items)
+    util = ('<span><b>For tax professionals</b><span class="free"> · Private section, by login</span></span>' if pro else
+            f'<span><span class="free">Free tools from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span>')
+    cta = ('<a class="btn g cta" href="/pros/">Professional tools</a>' if pro else
+           f'<a class="btn p cta" href="{E(quote_link("nav"))}"><span class="long">Get my upfront quote</span><span class="shortq">Quote</span></a>')
+    brand_sub = "FOR TAX PROFESSIONALS" if pro else "A CPA FIRM"
     js = "".join(f'<script type="module" src="{x}"></script>' if x.endswith((".mjs", "scorp.js", "hub.js")) else f'<script defer src="{x}"></script>' for x in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -94,11 +101,11 @@ def page(path, title, desc, body, scripts=(), extra_head="", wide_head=""):
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="util"><div class="w"><span><span class="free">Free tools from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span></div></div>
+<div class="util"><div class="w">{util}</div></div>
 <header class="top"><div class="w">
-  <a class="brand" href="/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>A CPA FIRM</small></span></a>
+  <a class="brand" href="/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>{brand_sub}</small></span></a>
   <nav class="nav" aria-label="Tools">{nav}</nav>
-  <a class="btn p cta" href="{E(quote_link("nav"))}"><span class="long">Get my upfront quote</span><span class="shortq">Quote</span></a>
+  {cta}
 </div></header>
 {wide_head}<main id="main">
 {body}
@@ -339,6 +346,116 @@ def home_page(ns):
                 body, scripts=["/assets/js/hub.js", "/assets/js/updates.js"], extra_head=extra)
 
 
+# ---------------------------------------------------------------- professionals section (/pros/)
+# Locked by the login check in netlify/edge-functions/pros-auth.js; never indexed; not linked from the
+# client pages until config pros.open is true (gate rule 10).
+
+PROS = json.loads((SRC / "data" / "pros.json").read_text())
+GROUPS = {"ind": "Individuals", "ptr": "Partnerships", "scorp": "S corporations", "ccorp": "C corporations",
+          "emp": "Employers", "info": "Information returns"}
+
+
+def pro_stamp(src_date):
+    r = CFG["pros"]["reviewed"]
+    who = (f'Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a> · Updated {short(r)}' if r
+           else f'Draft for CPA review · Sources opened {short(src_date)}')
+    return (f'<p class="stamp byline"><span class="av" aria-hidden="true">ST</span><span>{who} · '
+            f'<a href="#sources">Sources</a></span></p>')
+
+
+def money(n):
+    return "$0" if n == 0 else f"${n:,}"
+
+
+def pro_sources(block, extra=""):
+    return (f'<details class="panel src" id="sources" open><summary><h2>Sources</h2></summary><ul>'
+            f'<li>{src_link(block["source"])}; <a href="{E(block["pdf"])}">PDF</a>. Opened {pretty(block["opened"])}.</li>{extra}</ul>'
+            + "".join(f"<p class=\"fine\">{E(n)}</p>" for n in block["notes"]) + "</details>")
+
+
+def pros_home():
+    dd, fg = PROS["dueDates"], PROS["figures"]
+    tiles = [
+        ("/pros/due-dates-2027/", "2027 due dates", f"Key federal filing and payment dates for calendar year filers in {dd['year']}, filtered by return type, with extended dates and a calendar file to import."),
+        ("/pros/key-figures-2027/", "2027 key figures", "Rate brackets, standard deduction, capital gains, AMT, QBI, section 179 and estate and gift amounts, each with its Rev. Proc. 2026-35 section."),
+        ("/irs-notices/", "IRS notice lookup", "What each common CP and LT notice means and its response window. Useful when a client forwards a letter."),
+        ("/s-corporation-estimator/", "S corporation estimator", "Break even between Schedule C and an S corporation salary, line by line, for client conversations."),
+    ]
+    cards = "".join(f'<a class="tile" href="{h}"><h2>{E(t)}</h2><p>{E(x)}</p><span class="more">Open →</span></a>' for h, t, x in tiles)
+    body = f"""<div class="w">
+<div class="ahead"><p class="crumb">Tax professionals</p><h1>Tools for tax professionals</h1>
+<p class="lead">Quick references for preparers and accountants, each figure tied to the IRS source it comes from.</p>
+{pro_stamp(fg["opened"])}</div>
+<div class="grid3 pros4">{cards}</div>
+<section class="panel"><h2>Coming next</h2><p>The 2025 tax law by topic: what changed, when it takes effect and the IRS guidance for each provision.</p>
+<p class="fine">General reference only. Confirm each figure against the cited source before you rely on it for a client.</p></section>
+</div>"""
+    return page("/pros/", "Tools for tax professionals | Liberty Tax Advisors", "Due dates and key figures for tax professionals.", body, pro=True)
+
+
+def due_dates_page():
+    dd = PROS["dueDates"]
+    chips = "".join(f'<label><input type="checkbox" value="{k}" checked> {E(v)}</label>' for k, v in GROUPS.items())
+    rows = []
+    for i in dd["items"]:
+        d = datetime.date.fromisoformat(i["date"])
+        ext = f'{short(i["ext"])}<br><small>{E(i.get("extNote", ""))}</small>' if i.get("ext") else ""
+        rows.append(f'<tr data-g="{" ".join(i["g"])}" data-d="{i["date"]}"><td class="dt"><b>{d.strftime("%b")} {d.day}</b><br><small>{d.strftime("%a")}</small></td>'
+                    f'<td><span class="who">{E(", ".join(GROUPS[g] for g in i["g"]))}</span><br><b>{E(i["form"])}</b><br>{E(i["what"])}</td><td>{ext}</td></tr>')
+    body = f"""<div class="w">
+<div class="ahead"><p class="crumb"><a href="/pros/">Tax professionals</a> › Due dates</p><h1>{dd["year"]} federal due dates</h1>
+<p class="lead">Calendar year filers, as the IRS publishes them in Publication 509 for {dd["year"]}.</p>
+{pro_stamp(dd["opened"])}</div>
+<section class="panel"><fieldset class="chips" id="groups"><legend class="lbl">Show</legend>{chips}</fieldset>
+<p class="fine"><label><input type="checkbox" id="upcoming"> Hide dates that have passed</label> · <a href="/pros/due-dates-2027/liberty-due-dates-2027.ics" download>Download calendar file (.ics)</a></p>
+<div class="tblwrap"><table class="dd" id="dd"><thead><tr><th>Date</th><th>What is due</th><th>Extended date</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="fine" id="ddEmpty" hidden>Nothing to show for this selection.</p></section>
+{pro_sources(dd)}
+</div>"""
+    return page("/pros/due-dates-2027/", f"{dd['year']} federal due dates | Liberty Tax Advisors", "Federal due dates for calendar year filers.", body,
+                scripts=["/assets/js/pros-dates.js"], pro=True)
+
+
+def ics():
+    dd = PROS["dueDates"]
+    out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Liberty Tax Advisors//Due dates//EN", "CALSCALE:GREGORIAN",
+           f"X-WR-CALNAME:Federal due dates {dd['year']} (Liberty Tax Advisors)"]
+    def esc(s):
+        return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+    for n, i in enumerate(dd["items"]):
+        d = datetime.date.fromisoformat(i["date"])
+        nxt = d + datetime.timedelta(days=1)
+        desc = i["what"] + (f". Extended date {short(i['ext'])} {i.get('extNote', '')}".rstrip() if i.get("ext") else "") + f". Source: {dd['source']['title']}."
+        out += ["BEGIN:VEVENT", f"UID:{i['date']}-{n}@tools.libertytaxcpas.com", f"DTSTAMP:{dd['opened'].replace('-', '')}T000000Z",
+                f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}", f"DTEND;VALUE=DATE:{nxt.strftime('%Y%m%d')}",
+                f"SUMMARY:{esc(i['form'] + ': ' + ', '.join(GROUPS[g] for g in i['g']))}", f"DESCRIPTION:{esc(desc)}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+    out.append("END:VCALENDAR")
+    return "\r\n".join(out) + "\r\n"
+
+
+def figures_page():
+    fg = PROS["figures"]
+    br = fg["brackets"]
+    head = "".join(f"<th>{E(s)}</th>" for s in br["statuses"])
+    brows = "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{'$0' if v == 0 else 'Over ' + money(v)}</td>" for v in r[1:]) + "</tr>" for r in br["rows"])
+    sec = [f'<section class="panel fig"><h2>Tax rate brackets <small>{E(br["cite"])}</small></h2><p class="fine">Taxable income where each rate begins.</p>'
+           f'<div class="tblwrap"><table><thead><tr><th>Rate</th>{head}</tr></thead><tbody>{brows}</tbody></table></div></section>']
+    for t in fg["tables"]:
+        cols = t.get("cols", ["Amount"])
+        th = "".join(f"<th>{E(c)}</th>" for c in cols)
+        rows = "".join(f'<tr><th scope="row">{E(r[0])}</th>' + "".join(f"<td>{money(v)}</td>" for v in r[1:]) + "</tr>" for r in t["rows"])
+        foot = f'<p class="fine">{E(t["foot"])}</p>' if t.get("foot") else ""
+        sec.append(f'<section class="panel fig"><h2>{E(t["title"])} <small>{E(t["cite"])}</small></h2><div class="tblwrap"><table><thead><tr><th></th>{th}</tr></thead><tbody>{rows}</tbody></table></div>{foot}</section>')
+    body = f"""<div class="w">
+<div class="ahead"><p class="crumb"><a href="/pros/">Tax professionals</a> › Key figures</p><h1>{fg["year"]} key figures</h1>
+<p class="lead">Inflation adjusted amounts for {fg["year"]} from Rev. Proc. 2026-35, with the section for each.</p>
+{pro_stamp(fg["opened"])}</div>
+<div class="figs">{"".join(sec)}</div>
+{pro_sources(fg)}
+</div>"""
+    return page("/pros/key-figures-2027/", f"{fg['year']} key tax figures | Liberty Tax Advisors", "Inflation adjusted tax figures with sources.", body, pro=True)
+
+
 def not_found():
     body = ('<div class="w narrow"><div class="ahead"><h1>Page not found</h1></div><section class="panel"><p>That page is not here. Try the <a href="/irs-notices/">IRS notice lookup</a>, '
             'the <a href="/s-corporation-estimator/">S corporation estimator</a> or the <a href="/">tools home</a>.</p></section></div>')
@@ -353,6 +470,11 @@ HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
+"""
+
+PRO_HEADERS = """/pros/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
 """
 
 
@@ -374,10 +496,14 @@ def build():
              "s-corporation-estimator/index.html": scorp_page(), "404.html": not_found()}
     for n in ns:
         pages[f"irs-notices/{n['slug']}/index.html"] = notice_page(n, by_slug)
+    pages["pros/index.html"] = pros_home()
+    pages["pros/due-dates-2027/index.html"] = due_dates_page()
+    pages["pros/key-figures-2027/index.html"] = figures_page()
     for rel, text in pages.items():
         p = OUT / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
+    (OUT / "pros" / "due-dates-2027" / "liberty-due-dates-2027.ics").write_bytes(ics().encode())
 
     urls = ["/", "/irs-notices/", "/s-corporation-estimator/"] + [f"/irs-notices/{n['slug']}/" for n in ns]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -385,11 +511,11 @@ def build():
     if CFG["launched"]:
         # No AI training on the firm's sites (principal, Dec 9, 2026); search and answer crawlers stay allowed.
         ai = "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in AI_TRAINING)
-        (OUT / "robots.txt").write_text(f"{ai}User-agent: *\nAllow: /\n\nSitemap: {CFG['site']}/sitemap.xml\n")
-        (OUT / "_headers").write_text(HEADERS)
+        (OUT / "robots.txt").write_text(f"{ai}User-agent: *\nDisallow: /pros/\nAllow: /\n\nSitemap: {CFG['site']}/sitemap.xml\n")
+        (OUT / "_headers").write_text(HEADERS + PRO_HEADERS)
     else:
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
-        (OUT / "_headers").write_text(HEADERS + "  X-Robots-Tag: noindex, nofollow\n")
+        (OUT / "_headers").write_text(HEADERS + "  X-Robots-Tag: noindex, nofollow\n" + PRO_HEADERS)
     print(f"built {len(pages)} pages into {OUT} (launched: {CFG['launched']})")
 
 

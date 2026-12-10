@@ -15,7 +15,10 @@ Passes only when:
   8. the Tax updates box follows its rules: at most 5 reviewed items, each reviewed within the last
      120 days, two or three sentences, one source on irs.gov or a Florida government site, no
      offer wording (TX115 (f); S6 exception D241);
-  9. every content page carries a review stamp, and nothing is indexable before launch.
+  9. every content page carries a review stamp, and nothing is indexable before launch;
+ 10. the professionals section (/pros/) stays locked and unlisted: the login check covers /pros/,
+     no login is in the repository, every /pros/ page is noindex, robots.txt keeps crawlers out,
+     no client page links to /pros/ until config pros.open is true, and opening it needs a review date.
 """
 import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
 
@@ -113,6 +116,29 @@ for page in (ROOT / "site").rglob("index.html"):
         problems.append(f"{page.relative_to(ROOT)}: no review stamp")
     if not cfg["launched"] and 'content="noindex' not in text:
         problems.append(f"{page.relative_to(ROOT)}: indexable before launch")
+# 10. Professionals section.
+fn = ROOT / "netlify" / "edge-functions" / "pros-auth.js"
+src = fn.read_text() if fn.exists() else ""
+if '"/pros/*"' not in src or 'Netlify.env.get("PROS_LOGINS")' not in src:
+    problems.append("pros: netlify/edge-functions/pros-auth.js missing or not covering /pros/*")
+if subprocess.run(["node", str(ROOT / "tools" / "test_pros_auth.mjs")], capture_output=True).returncode != 0:
+    problems.append("pros: login check tests failed (tools/test_pros_auth.mjs)")
+for f in [ROOT / "netlify.toml", *(ROOT / "src").rglob("*.json")]:
+    if "PROS_LOGINS" in f.read_text():
+        problems.append(f"pros: {f.name} mentions PROS_LOGINS; logins belong only in the Netlify UI")
+pros_cfg = json.loads((ROOT / "src" / "config.json").read_text())["pros"]
+for p in (ROOT / "site" / "pros").rglob("index.html"):
+    if 'name="robots" content="noindex' not in p.read_text():
+        problems.append(f"pros: {p.relative_to(ROOT)} is indexable")
+if "Disallow: /" not in (ROOT / "site" / "robots.txt").read_text():
+    problems.append("pros: robots.txt does not keep crawlers out of /pros/")
+if not pros_cfg["open"]:
+    for p in (ROOT / "site").rglob("*.html"):
+        if "pros" not in p.relative_to(ROOT / "site").parts and 'href="/pros' in p.read_text():
+            problems.append(f"pros: {p.relative_to(ROOT)} links to /pros/ while the section is closed")
+elif not pros_cfg["reviewed"] or (today - datetime.date.fromisoformat(pros_cfg["reviewed"])).days > 400:
+    problems.append("pros: opening the section needs a review date within 400 days in config pros.reviewed")
+print("professionals section locked and unlisted:", "yes" if not any(p.startswith("pros") for p in problems) else "NO")
 print("review stamp on every page:", "yes" if not any("stamp" in p or "indexable" in p for p in problems) else "NO")
 
 for p in problems:

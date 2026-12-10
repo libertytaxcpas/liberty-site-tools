@@ -1,0 +1,515 @@
+{
+  "dueDates": {
+    "year": 2027,
+    "source": {
+      "title": "IRS, Publication 509 (2027), Tax Calendars (printed Nov 24, 2026)",
+      "url": "https://www.irs.gov/publications/p509"
+    },
+    "pdf": "https://www.irs.gov/pub/irs-pdf/p509.pdf",
+    "opened": "2026-12-10",
+    "notes": [
+      "Calendar year filers. Dates already reflect weekends and federal holidays as Publication 509 states them.",
+      "Extended dates apply only when the extension was timely requested. An extension of time to file is not an extension of time to pay.",
+      "Not covered: fiscal year filers, exempt organizations, excise taxes, payroll deposit schedules, state returns, and disaster postponements. Check IRS.gov/Pub509 for changes after printing."
+    ],
+    "items": [
+      {
+        "date": "2027-01-15",
+        "g": [
+          "ind"
+        ],
+        "form": "Form 1040-ES",
+        "what": "Fourth installment of 2026 estimated tax"
+      },
+      {
+        "date": "2027-02-01",
+        "g": [
+          "emp"
+        ],
+        "form": "Forms W-2 and W-3",
+        "what": "Give employees their 2026 Forms W-2; file Form W-3 with Copy A of every Form W-2"
+      },
+      {
+        "date": "2027-02-01",
+        "g": [
+          "info"
+        ],
+        "form": "Form 1099-NEC",
+        "what": "File with the IRS and give to recipients, for nonemployee compensation paid in 2026"
+      },
+      {
+        "date": "2027-02-01",
+        "g": [
+          "info"
+        ],
+        "form": "Forms 1099 (general rule)",
+        "what": "Give recipients their annual information statements for 2026 payments"
+      },
+      {
+        "date": "2027-02-01",
+        "g": [
+          "emp"
+        ],
+        "form": "Form 941",
+        "what": "Fourth quarter 2026 return",
+        "ext": "2027-02-10",
+        "extNote": "if every deposit for the quarter was made on time"
+      },
+      {
+        "date": "2027-02-01",
+        "g": [
+          "emp"
+        ],
+        "form": "Form 940",
+        "what": "2026 FUTA return",
+        "ext": "2027-02-10",
+        "extNote": "if every deposit was made on time"
+      },
+      {
+        "date": "2027-02-16",
+        "g": [
+          "info"
+        ],
+        "form": "Forms 1099-B, 1099-S, certain 1099-MISC",
+        "what": "Give recipients these statements (the later date applies only to these payments)"
+      },
+      {
+        "date": "2027-03-01",
+        "g": [
+          "info"
+        ],
+        "form": "Forms 1099 and 1096 on paper",
+        "what": "File paper information returns for 2026 payments with the IRS"
+      },
+      {
+        "date": "2027-03-15",
+        "g": [
+          "ptr"
+        ],
+        "form": "Form 1065",
+        "what": "2026 calendar year partnership return",
+        "ext": "2027-09-15",
+        "extNote": "with Form 7004 filed by Mar 15"
+      },
+      {
+        "date": "2027-03-15",
+        "g": [
+          "scorp"
+        ],
+        "form": "Form 1120-S",
+        "what": "2026 calendar year S corporation return",
+        "ext": "2027-09-15",
+        "extNote": "with Form 7004 filed by Mar 15 and estimated tax deposited"
+      },
+      {
+        "date": "2027-03-15",
+        "g": [
+          "scorp"
+        ],
+        "form": "Form 2553",
+        "what": "S election effective for calendar year 2027; filed late, it generally begins with 2028"
+      },
+      {
+        "date": "2027-03-31",
+        "g": [
+          "info"
+        ],
+        "form": "Forms 1097, 1098, 1099 (not 1099-NEC), 3921, 3922, W-2G",
+        "what": "File electronically with the IRS"
+      },
+      {
+        "date": "2027-04-15",
+        "g": [
+          "ind"
+        ],
+        "form": "Form 1040 or 1040-SR",
+        "what": "2026 return and payment of any tax due",
+        "ext": "2027-10-15",
+        "extNote": "with Form 4868 filed by Apr 15"
+      },
+      {
+        "date": "2027-04-15",
+        "g": [
+          "ind"
+        ],
+        "form": "Form 1040-ES",
+        "what": "First installment of 2027 estimated tax"
+      },
+      {
+        "date": "2027-04-15",
+        "g": [
+          "ccorp"
+        ],
+        "form": "Form 1120",
+        "what": "2026 calendar year corporation return and payment of any tax due",
+        "ext": "2027-10-15",
+        "extNote": "with Form 7004 filed by Apr 15 and estimated tax deposited"
+      },
+      {
+        "date": "2027-04-15",
+        "g": [
+          "ccorp"
+        ],
+        "form": "Corporate estimated tax",
+        "what": "First installment of 2027 estimated income tax"
+      },
+      {
+        "date": "2027-04-30",
+        "g": [
+          "emp"
+        ],
+        "form": "Form 941",
+        "what": "First quarter 2027 return; FUTA deposit through March if more than $500",
+        "ext": "2027-05-10",
+        "extNote": "for Form 941, if every deposit was made on time"
+      },
+      {
+        "date": "2027-06-15",
+        "g": [
+          "ind"
+        ],
+        "form": "Form 1040-ES",
+        "what": "Second installment of 2027 estimated tax; also the 2026 Form 1040 due date for US citizens and residents living and working abroad"
+      },
+      {
+        "date": "2027-06-15",
+        "g": [
+          "ccorp"
+        ],
+        "form": "Corporate estimated tax",
+        "what": "Second installment of 2027 estimated income tax"
+      },
+      {
+        "date": "2027-08-02",
+        "g": [
+          "emp"
+        ],
+        "form": "Form 941",
+        "what": "Second quarter 2027 return; FUTA deposit through June if more than $500",
+        "ext": "2027-08-10",
+        "extNote": "for Form 941, if every deposit was made on time"
+      },
+      {
+        "date": "2027-09-15",
+        "g": [
+          "ind"
+        ],
+        "form": "Form 1040-ES",
+        "what": "Third installment of 2027 estimated tax"
+      },
+      {
+        "date": "2027-09-15",
+        "g": [
+          "ptr"
+        ],
+        "form": "Form 1065 (extended)",
+        "what": "Extended 2026 partnership return"
+      },
+      {
+        "date": "2027-09-15",
+        "g": [
+          "scorp"
+        ],
+        "form": "Form 1120-S (extended)",
+        "what": "Extended 2026 S corporation return and any tax, interest and penalties"
+      },
+      {
+        "date": "2027-09-15",
+        "g": [
+          "ccorp"
+        ],
+        "form": "Corporate estimated tax",
+        "what": "Third installment of 2027 estimated income tax"
+      },
+      {
+        "date": "2027-10-15",
+        "g": [
+          "ind"
+        ],
+        "form": "Form 1040 or 1040-SR (extended)",
+        "what": "Extended 2026 individual return"
+      },
+      {
+        "date": "2027-10-15",
+        "g": [
+          "ccorp"
+        ],
+        "form": "Form 1120 (extended)",
+        "what": "Extended 2026 corporation return and any tax, interest and penalties"
+      },
+      {
+        "date": "2027-11-01",
+        "g": [
+          "emp"
+        ],
+        "form": "Form 941",
+        "what": "Third quarter 2027 return; FUTA deposit through September if more than $500",
+        "ext": "2027-11-10",
+        "extNote": "for Form 941, if every deposit was made on time"
+      },
+      {
+        "date": "2027-12-15",
+        "g": [
+          "ccorp"
+        ],
+        "form": "Corporate estimated tax",
+        "what": "Fourth installment of 2027 estimated income tax"
+      }
+    ]
+  },
+  "figures": {
+    "year": 2027,
+    "source": {
+      "title": "Rev. Proc. 2026-35, 2026-48 I.R.B. (Nov 23, 2026)",
+      "url": "https://www.irs.gov/irb/2026-48_IRB"
+    },
+    "pdf": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+    "opened": "2026-12-10",
+    "notes": [
+      "For taxable years beginning in 2027 (returns filed in 2028), as the Code stood on Nov 5, 2026. Later legislation may change them.",
+      "Each figure carries its section of Rev. Proc. 2026-35. Amounts set by statute without inflation adjustment are not listed here."
+    ],
+    "brackets": {
+      "cite": "§3.01, Tables 1 to 4",
+      "statuses": [
+        "Married filing jointly and surviving spouses",
+        "Head of household",
+        "Single",
+        "Married filing separately"
+      ],
+      "rows": [
+        [
+          "10%",
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "12%",
+          25600,
+          18250,
+          12800,
+          12800
+        ],
+        [
+          "22%",
+          104050,
+          69650,
+          52025,
+          52025
+        ],
+        [
+          "24%",
+          218250,
+          109100,
+          109125,
+          109125
+        ],
+        [
+          "32%",
+          416650,
+          208300,
+          208325,
+          208325
+        ],
+        [
+          "35%",
+          529100,
+          264550,
+          264550,
+          264550
+        ],
+        [
+          "37%",
+          793650,
+          661350,
+          661375,
+          396825
+        ]
+      ]
+    },
+    "tables": [
+      {
+        "title": "Standard deduction",
+        "cite": "§3.15(1) and (3)",
+        "rows": [
+          [
+            "Married filing jointly and surviving spouses",
+            33200
+          ],
+          [
+            "Head of household",
+            24925
+          ],
+          [
+            "Single",
+            16600
+          ],
+          [
+            "Married filing separately",
+            16600
+          ],
+          [
+            "Additional amount, aged or blind (each)",
+            1700
+          ],
+          [
+            "Additional amount if also unmarried and not a surviving spouse",
+            2100
+          ]
+        ]
+      },
+      {
+        "title": "Capital gains: top of the 0% and 15% rates",
+        "cite": "§3.03",
+        "cols": [
+          "0% rate up to",
+          "15% rate up to"
+        ],
+        "rows": [
+          [
+            "Married filing jointly and surviving spouses",
+            102100,
+            633600
+          ],
+          [
+            "Head of household",
+            68350,
+            598400
+          ],
+          [
+            "Single",
+            51050,
+            563200
+          ],
+          [
+            "Married filing separately",
+            51050,
+            316800
+          ],
+          [
+            "Estates and trusts",
+            3400,
+            16750
+          ]
+        ]
+      },
+      {
+        "title": "Alternative minimum tax",
+        "cite": "§3.11",
+        "cols": [
+          "Exemption",
+          "Phaseout begins",
+          "Fully phased out"
+        ],
+        "rows": [
+          [
+            "Married filing jointly and surviving spouses",
+            144700,
+            1031900,
+            1321300
+          ],
+          [
+            "Single",
+            93000,
+            515950,
+            701950
+          ],
+          [
+            "Married filing separately",
+            72350,
+            515950,
+            660650
+          ],
+          [
+            "Estates and trusts",
+            32500,
+            108200,
+            173200
+          ]
+        ],
+        "foot": "The 28% rate applies to AMT income above $252,500 ($126,250 married filing separately)."
+      },
+      {
+        "title": "Qualified business income (§199A)",
+        "cite": "§3.28(1)",
+        "cols": [
+          "Threshold",
+          "Phase-in range amount"
+        ],
+        "rows": [
+          [
+            "Married filing jointly",
+            416600,
+            566600
+          ],
+          [
+            "Married filing separately",
+            208325,
+            283325
+          ],
+          [
+            "All other returns",
+            208300,
+            283300
+          ]
+        ]
+      },
+      {
+        "title": "Section 179",
+        "cite": "§3.26",
+        "rows": [
+          [
+            "Expensing limit",
+            2640000
+          ],
+          [
+            "Limit reduced dollar for dollar above",
+            4230000
+          ],
+          [
+            "Sport utility vehicle cost limit",
+            33100
+          ]
+        ]
+      },
+      {
+        "title": "Credits and other individual amounts",
+        "cite": "§§3.02, 3.05, 3.41",
+        "rows": [
+          [
+            "Child tax credit, maximum per child (§3.05)",
+            2300
+          ],
+          [
+            "Child tax credit, refundable portion (§3.05)",
+            1800
+          ],
+          [
+            "Kiddie tax unearned income amount (§3.02)",
+            1400
+          ],
+          [
+            "Foreign earned income exclusion (§3.41)",
+            137300
+          ]
+        ]
+      },
+      {
+        "title": "Estate and gift",
+        "cite": "§§3.44, 3.46",
+        "rows": [
+          [
+            "Basic exclusion amount (§3.44)",
+            15480000
+          ],
+          [
+            "Annual gift exclusion per donee (§3.46(1))",
+            20000
+          ]
+        ]
+      }
+    ]
+  }
+}

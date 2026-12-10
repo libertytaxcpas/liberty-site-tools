@@ -39,5 +39,9 @@
     ]
   },
   "terms": "https://www.libertytaxcpas.com/terms",
-  "languages": "English · Español · Shqip"
+  "languages": "English · Español · Shqip",
+  "pros": {
+    "open": false,
+    "reviewed": ""
+  }
 }

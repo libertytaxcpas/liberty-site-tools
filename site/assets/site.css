@@ -227,3 +227,21 @@ footer .fb{max-width:48ch}
 footer b{color:#fff}
 footer a{color:#fff}
 @media print{.util,.top .nav,.cta,.btns,.hsearch,.widget,.finder,.sumbar,footer .fb a{display:none}}
+/* professionals section */
+.pros4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.pros4{grid-template-columns:1fr}}
+.crumb{font-size:14px;color:var(--muted);margin:0 0 6px}
+.tblwrap{overflow-x:auto;margin:10px 0}
+.dd,.fig table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.dd th,.dd td,.fig th,.fig td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+.dd thead th,.fig thead th{font-size:13px;color:var(--muted);font-weight:600;border-top:0}
+.dd .dt{white-space:nowrap;color:var(--navy);width:84px}
+.dd .who{font-size:13px;font-weight:600;color:var(--gold-ink)}
+.dd small,.fig small{color:var(--muted);font-weight:400}
+.fig td{text-align:right;white-space:nowrap}
+.fig thead th:not(:first-child){text-align:right}
+.fig h2 small{font-size:14px;margin-left:6px}
+.figs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.fig{min-width:0}
+fieldset.chips{border:0;padding:0;margin:0}
+@media print{.util,.top,footer,#groups,.nav{display:none}.panel{border:0;box-shadow:none}}
