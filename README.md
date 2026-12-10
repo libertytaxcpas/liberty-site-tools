@@ -41,6 +41,8 @@ Launched Dec 10, 2026 on the principal's go (`launched` true). Before launch, `l
 
 ## Rules
 
+* Every public page carries the libertytaxcpas.com header: the same menu (Home, Tax Prep, Resources, About), the gold Get a Quote and the outline Client Portal, so a visitor who clicks Resources on the main site keeps its menu (Dec 10, 2026). The tools have their own row under it. When the main site's menu changes, change `main_header` in `tools/build.py` the same day.
+* The professionals section (D249 as amended Dec 10, 2026): `/pros/` is a public page, For tax professionals, with a Sign in button to `/pros/tools/`; everything below `/pros/` is locked by `netlify/edge-functions/pros-auth.js` (one login per person, set by the principal in the Netlify variable `PROS_LOGINS`). Client pages link only to `/pros/`, and only from the footer. The page carries no partner program wording until Liberty HQ approves it under HQ29 (then set `pros.partnerWording` to `true` in the same pull request as the wording). Every `/pros/` page is noindex. The gate (rule 10) enforces all of this.
 * Notice pages say only what the cited IRS or Tax Court source says. A new claim needs a source in the entry's `sources`, opened before it is relied on. The visitor's own notice controls; every page says so.
 * No page asks for a notice copy, an SSN, an amount or any other client data. Calls to action go to the phone and the quote tool only; the firm offers no consultations (Dec 9, 2026), and the gate fails on consultation wording or a booking page link.
 * Quote links carry `utm_content=site-tools-<page>`, which the quote tool records as "Our website: tools-<page>" (its `siteTag` rule). Never `utm_source`.

@@ -16,9 +16,11 @@ Passes only when:
      120 days, two or three sentences, one source on irs.gov or a Florida government site, no
      offer wording (TX115 (f); S6 exception D241);
   9. every content page carries a review stamp, and nothing is indexable before launch;
- 10. the professionals section (/pros/) stays locked and unlisted: the login check covers /pros/,
-     no login is in the repository, every /pros/ page is noindex, robots.txt keeps crawlers out,
-     no client page links to /pros/ until config pros.open is true, and opening it needs a review date.
+ 10. the professionals section (/pros/) stays locked: the login check covers /pros/*, no login is in
+     the repository, every /pros/ page is noindex, robots.txt keeps crawlers out; while config
+     pros.open is false a client page links only to the For tax professionals page (/pros/), and only
+     from its footer (D249 as amended Dec 10, 2026); that page offers the Sign in link and carries no
+     partner program wording until config pros.partnerWording is true; opening needs a review date.
 """
 import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
 
@@ -134,8 +136,23 @@ if "Disallow: /" not in (ROOT / "site" / "robots.txt").read_text():
     problems.append("pros: robots.txt does not keep crawlers out of /pros/")
 if not pros_cfg["open"]:
     for p in (ROOT / "site").rglob("*.html"):
-        if "pros" not in p.relative_to(ROOT / "site").parts and 'href="/pros' in p.read_text():
-            problems.append(f"pros: {p.relative_to(ROOT)} links to /pros/ while the section is closed")
+        if "pros" in p.relative_to(ROOT / "site").parts:
+            continue
+        text = p.read_text()
+        foot = re.search(r"<footer>.*?</footer>", text, re.S)
+        outside = text.replace(foot.group(0), "") if foot else text
+        if 'href="/pros' in outside:
+            problems.append(f"pros: {p.relative_to(ROOT)} links to /pros/ outside the footer while the section is closed (D249)")
+        if foot and re.search(r'href="/pros(?!/")', foot.group(0)):
+            problems.append(f"pros: {p.relative_to(ROOT)} footer links below /pros/; only the For tax professionals page (D249)")
+    landing = (ROOT / "site" / "pros" / "index.html").read_text()
+    if 'href="/pros/tools/"' not in landing:
+        problems.append("pros: the For tax professionals page has no Sign in link to /pros/tools/")
+    if not pros_cfg.get("partnerWording"):
+        visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", landing, flags=re.S))
+        m = re.search(r"\bpartner|\bjoin|\bearn|commission|revenue shar|recruit|opportunit|work with us\b", visible, re.I)
+        if m:
+            problems.append(f"pros: partner program wording ({m.group(0)!r}) on the For tax professionals page before Liberty HQ approves it (D249)")
 elif not pros_cfg["reviewed"] or (today - datetime.date.fromisoformat(pros_cfg["reviewed"])).days > 400:
     problems.append("pros: opening the section needs a review date within 400 days in config pros.reviewed")
 print("professionals section locked and unlisted:", "yes" if not any(p.startswith("pros") for p in problems) else "NO")

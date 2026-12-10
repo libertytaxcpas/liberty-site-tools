@@ -2,6 +2,7 @@
   "site": "https://tools.libertytaxcpas.com",
   "launched": true,
   "home": "https://www.libertytaxcpas.com",
+  "portal": "https://libertytaxcpas.smartvault.com/secure/SignIn.aspx?ReturnUrl=%2fusers%2fsecure%2fHome.aspx",
   "quote": "https://quote.libertytaxcpas.com/",
   "privacy": "https://www.libertytaxcpas.com/privacy-policy",
   "phone": "(239) 422-6376",
@@ -42,7 +43,9 @@
   "languages": "English · Español · Shqip",
   "pros": {
     "open": false,
-    "reviewed": ""
+    "reviewed": "",
+    "landingUpdated": "2026-12-10",
+    "partnerWording": false
   },
   "principalReview": ""
 }
