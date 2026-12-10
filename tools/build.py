@@ -17,6 +17,7 @@ CFG = json.loads((SRC / "config.json").read_text())
 NOTICES = json.loads((SRC / "data" / "notices.json").read_text())
 FIG = json.loads((SRC / "data" / "scorp.json").read_text())
 UPDATES = json.loads((SRC / "data" / "updates.json").read_text())
+BRACKETS = json.loads((SRC / "data" / "brackets.json").read_text())
 E = html.escape
 
 URGENCY = {
@@ -332,6 +333,81 @@ def updates_box():
             f'<ul class="ulist">{lis}</ul>{guide_link()}</section>')
 
 
+# ---------------------------------------------------------------- tax bracket card (hub hero, Dec 10, 2026)
+
+STATUS_NAMES = [("single", "Single"), ("mfj", "Married, jointly"), ("hoh", "Head of household"), ("mfs", "Married, separately")]
+STATUS_WORDS = {"single": "a single filer", "mfj": "married couples filing jointly", "hoh": "a head of household", "mfs": "married people filing separately"}
+
+
+def bracket_years():
+    """Each year's rates, bracket starts and standard deductions for the card. 2027 is read from
+    pros.json (Rev. Proc. 2026-35), so those figures live in one place."""
+    out = {}
+    for y, d in BRACKETS["years"].items():
+        if d.get("from") == "pros":
+            fg = PROS["figures"]
+            col = {"mfj": 1, "hoh": 2, "single": 3, "mfs": 4}
+            rows = fg["brackets"]["rows"]
+            std_t = next(t for t in fg["tables"] if t["title"] == "Standard deduction")
+            names = {"Married filing jointly and surviving spouses": "mfj", "Head of household": "hoh", "Single": "single", "Married filing separately": "mfs"}
+            out[y] = {"label": d["label"], "rates": [int(r[0].rstrip("%")) / 100 for r in rows],
+                      "starts": {k: [r[c] for r in rows] for k, c in col.items()},
+                      "standard": {names[n]: v for n, v in std_t["rows"] if n in names},
+                      "source": {"title": "Rev. Proc. 2026-35", "url": fg["pdf"], "cite": f'{fg["brackets"]["cite"]}, and {std_t["cite"]}', "opened": fg["opened"]}}
+        else:
+            out[y] = {k: d[k] for k in ("label", "rates", "starts", "standard", "source")}
+    return dict(sorted(out.items()))
+
+
+def bracket_tax(year, status, x):
+    starts, rates = year["starts"][status], year["rates"]
+    parts = []
+    for i, r in enumerate(rates):
+        lo = starts[i]
+        hi = starts[i + 1] if i + 1 < len(starts) else float("inf")
+        amt = min(x, hi) - lo
+        if amt <= 0:
+            break
+        parts.append((r, amt))
+    return parts
+
+
+def bracket_card():
+    """Static first view for single, $60,000, the default year; hub.js redraws it as the visitor
+    changes the year, status or income. Same arithmetic as src/assets/js/brackets-calc.js."""
+    Y = bracket_years(); d = str(BRACKETS["default"]); yr = Y[d]; x = 60000
+    parts = bracket_tax(yr, "single", x)
+    tax = sum(r * a for r, a in parts); top = parts[-1][0]
+    nxt = len(parts)
+    room = yr["starts"]["single"][nxt] - x
+    def m(v): return "$" + format(round(v), ",")
+    def p(r): return f"{r * 100:.0f}%"
+    bar = "".join(f'<span class="b{i}" style="width:{a / x * 100:.2f}%">{p(r) if a / x >= 0.09 else ""}</span>' for i, (r, a) in enumerate(parts))
+    words = ["first"] + ["next"] * (len(parts) - 2) + (["last"] if len(parts) > 1 else [])
+    bands = "".join(f'<li><span><b>{p(r)}</b> on the {w} {m(a)}</span><span>{m(r * a)}</span></li>' for (r, a), w in zip(parts, words))
+    bands += f'<li class="nx">{m(room)} more before the {p(yr["rates"][nxt])} bracket</li>'
+    yrbtns = "".join(f'<button type="button" data-y="{y}" aria-pressed="{"true" if y == d else "false"}">{y}</button>' for y in Y)
+    chips = "".join(f'<label><input type="radio" name="bstatus" value="{v}"{" checked" if v == "single" else ""}> {E(t)}</label>' for v, t in STATUS_NAMES)
+    srcs = "; ".join(f'<a href="{E(v["source"]["url"])}">{E(v["source"]["title"])}</a>, {E(v["source"]["cite"])} ({y})' for y, v in Y.items())
+    note = (f'Only the dollars above each line are taxed at the higher rate. Taxable income is income after deductions; '
+            f'the {d} standard deduction for {STATUS_WORDS["single"]} is {m(yr["standard"]["single"])}. '
+            'Ordinary income only: long term gains, qualified dividends and credits are not counted.')
+    return f"""<div class="widget panel brk" aria-labelledby="bH">
+    <div class="wh"><h2 id="bH">How your tax bracket works</h2><div class="yr" role="group" aria-label="Tax year">{yrbtns}</div></div>
+    <p class="fine yrnote" id="bYr">{d}: {E(yr["label"])}.</p>
+    <fieldset class="chips"><legend class="sr">Filing status</legend>{chips}</fieldset>
+    <div class="lbl"><label for="bInc">Taxable income</label><div class="money"><span aria-hidden="true">$</span><input id="bInc" inputmode="decimal" autocomplete="off" value="60,000"></div></div>
+    <input class="range" type="range" id="bRange" min="0" max="400000" step="1000" value="{x}" aria-label="Taxable income slider" tabindex="-1">
+    <div class="out" aria-live="polite"><span class="k2">Top bracket</span><div class="n" id="bTop">{p(top)} <small>on your last dollar</small></div><small id="bEff">Effective rate {tax / x * 100:.1f}% · tax at these rates about {m(tax)}, before credits</small></div>
+    <div class="bar" id="bBar" aria-hidden="true">{bar}</div>
+    <ol class="bands" id="bBands">{bands}</ol>
+    <p class="fine" id="bNote">{note}</p>
+    <div class="btns"><a class="btn p" href="{E(quote_link("hub-brackets"))}">Get my upfront quote</a></div>
+    <a class="more" href="/s-corporation-estimator/">Own a business? Try the S corporation estimator →</a>
+    <p class="fine src2">Sources: {srcs}. Not an estimate of your return; nothing you enter leaves this page.</p>
+  </div>"""
+
+
 def home_page(ns):
     idx = [[" ".join([n["code"], n.get("alias", ""), n["slug"]]).lower().replace("-", "").replace(" ", ""), n["slug"], n["code"].lower()] for n in ns]
     pop = [n for n in ns if n["slug"] in ("cp2000", "cp14", "cp501", "lt11-letter-1058")]
@@ -340,19 +416,11 @@ def home_page(ns):
   <div class="hl">
     <p class="byline stamp"><span class="av" aria-hidden="true">{by_line()[0]}</span><span>{by_line()[1]} · Updated {short(CFG["hubReviewed"])}</span><span class="badge">Sourced and dated</span></p>
     <h1>Clear tax answers, from a CPA.</h1>
-    <p class="lead">Look up an IRS letter, see if an S corporation saves you money, or get your fee and document list before you engage us.</p>
+    <p class="lead">Look up an IRS letter, see how the tax brackets apply to your income, or get your fee and document list before you engage us.</p>
     <div class="search hsearch">{ICON["search"]}<label class="sr" for="hfind">IRS notice number</label><input id="hfind" type="search" autocomplete="off" spellcheck="false" placeholder="Notice number"><button type="button" class="btn p" id="hgo">Look up</button></div>
     <p class="pop">Popular: {" ".join(f'<a href="/irs-notices/{n["slug"]}/">{E(n["code"])}</a>' for n in pop)}</p>
   </div>
-  <div class="widget panel" aria-labelledby="mH">
-    <div class="wh"><h2 id="mH">S corporation check, {FIG["year"]}</h2><span class="badge">Example</span></div>
-    <label class="lbl" for="mProfit">Yearly business profit <output id="mProfitV">$100,000</output></label>
-    <input class="range" type="range" id="mProfit" min="20000" max="400000" step="5000" value="100000">
-    <label class="lbl" for="mSalary">Salary you would pay yourself <output id="mSalaryV">$50,000</output></label>
-    <input class="range" type="range" id="mSalary" min="10000" max="250000" step="5000" value="50000">
-    <div class="out" aria-live="polite"><span class="k2">Estimated federal tax difference</span><div class="n" id="mOut">$3,519 <small>less a year</small></div><small id="mNote">Worth it if payroll and the extra return cost less than that. Single filer, 22% bracket.</small></div>
-    <a class="more" id="mMore" href="/s-corporation-estimator/">See every line in the full estimator →</a>
-  </div>
+  {bracket_card()}
 </div></section>"""
     tiles = [
         (quote_link("hub-quote"), "doc", "Your return", "Upfront quote and document checklist", "See your fee before you engage us, with the documents your return needs.", "Get my quote →"),
@@ -372,7 +440,8 @@ def home_page(ns):
                f'<p class="fine">Sources: {flsrc}.</p></section>')
     lower = f'<div class="lower">{updates_box()}{florida}</div>'
     body = hero + f'<div class="w">{tiles_html}{trust}{lower}</div>'
-    extra = (f'<script type="application/json" id="fig">{json.dumps(FIG, separators=(",", ":"), ensure_ascii=True)}</script>\n'
+    brk = {"default": str(BRACKETS["default"]), "years": bracket_years()}
+    extra = (f'<script type="application/json" id="brk">{json.dumps(brk, separators=(",", ":"), ensure_ascii=True)}</script>\n'
              f'<script type="application/json" id="nidx">{json.dumps(idx, separators=(",", ":"))}</script>\n')
     return page("/", "Client tools | Liberty Tax Advisors",
                 "Free tools from Liberty Tax Advisors, a Naples, Florida CPA firm: your upfront quote and document checklist, IRS notice lookup and S corporation estimator.",

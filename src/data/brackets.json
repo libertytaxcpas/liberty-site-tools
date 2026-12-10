@@ -1,0 +1,33 @@
+{
+  "about": "The hub's tax bracket card. 2026 is the return clients file in the 2027 season and opens by default; 2027 (for planning) is read from src/data/pros.json (Rev. Proc. 2026-35), so its figures live in one place. Each December, add the new year here or in pros.json and move the default with the fee schedule release.",
+  "default": 2026,
+  "years": {
+    "2026": {
+      "label": "the return you file in 2027",
+      "rates": [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37],
+      "starts": {
+        "single": [0, 12400, 50400, 105700, 201775, 256225, 640600],
+        "mfj": [0, 24800, 100800, 211400, 403550, 512450, 768700],
+        "hoh": [0, 17700, 67450, 105700, 201750, 256200, 640600],
+        "mfs": [0, 12400, 50400, 105700, 201775, 256225, 384350]
+      },
+      "printedBase": {
+        "single": [0, 1240, 5800, 17966, 41024, 58448, 192979.25],
+        "mfj": [0, 2480, 11600, 35932, 82048, 116896, 206583.50],
+        "hoh": [0, 1770, 7740, 16155, 39207, 56631, 191171],
+        "mfs": [0, 1240, 5800, 17966, 41024, 58448, 103291.75]
+      },
+      "standard": { "single": 16100, "mfj": 32200, "hoh": 24150, "mfs": 16100 },
+      "source": {
+        "title": "Rev. Proc. 2025-32",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "cite": "§4.01, Tables 1 to 4, and §4.14(1)",
+        "opened": "2026-12-10"
+      }
+    },
+    "2027": {
+      "label": "for planning, filed in 2028",
+      "from": "pros"
+    }
+  }
+}

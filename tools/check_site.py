@@ -8,7 +8,8 @@ headless Chrome at phone (390 px) and desktop (1280 px) widths, and fails on:
   the screen; not exactly one h1; an image without alt text; a form control without a
   label; an en or em dash in visible text (house style); an internal link that does not
   load; the estimator not showing the hand-checked result for case A in tools/test_scorp.mjs;
-  the notice finder not narrowing the list; the hub without three tiles or the credentials card, its example check not showing case A, or its search not opening CP2000;
+  the notice finder not narrowing the list; the hub without three tiles or the credentials card, its tax bracket card not showing the hand-checked cases in
+  tools/test_brackets.mjs (2026 single $60,000; 2027 single $60,000; 2026 married jointly $250,000), or its search not opening CP2000;
   the Tax updates box shown with no current item, or hidden with one.
 Needs Chrome and Playwright.
 """
@@ -118,8 +119,19 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
         if pg.locator(".grid3 .tile").count() != 3: problems.append(f"{name} hub: not three tiles")
+        eff, top = pg.inner_text("#bEff"), pg.inner_text("#bTop")
+        if "22%" not in top or "$7,912" not in eff or "13.2%" not in eff:
+            problems.append(f"{name} hub: bracket card shows {top!r} {eff!r} for 2026 single $60,000")
+        pg.click('.yr button[data-y="2027"]')
+        if "$7,742" not in pg.inner_text("#bEff") or pg.get_attribute('.yr button[data-y="2027"]', "aria-pressed") != "true":
+            problems.append(f"{name} hub: 2027 single $60,000 shows {pg.inner_text('#bEff')!r}")
+        pg.click('.yr button[data-y="2026"]'); pg.check('input[name="bstatus"][value="mfj"]'); pg.fill("#bInc", "250,000")
+        if "24%" not in pg.inner_text("#bTop") or "$45,196" not in pg.inner_text("#bEff") or "$32,200" not in pg.inner_text("#bNote"):
+            problems.append(f"{name} hub: 2026 married jointly $250,000 shows {pg.inner_text('#bTop')!r} {pg.inner_text('#bEff')!r}")
+        if pg.locator("#bBands li").count() != 5:
+            problems.append(f"{name} hub: 2026 married jointly $250,000 lists {pg.locator('#bBands li').count()} lines, not four bands and the next bracket")
         if name == "desktop":
-            if "$3,519" not in pg.inner_text("#mOut"): problems.append(f"{name} hub: example check shows {pg.inner_text('#mOut')!r}")
+            pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
             pg.fill("#hfind", "cp 2000"); pg.click("#hgo"); pg.wait_for_load_state("networkidle")
             if not pg.url.endswith("/irs-notices/cp2000/"): problems.append(f"{name} hub: search for 'cp 2000' went to {pg.url}")
             pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
