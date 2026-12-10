@@ -1,6 +1,6 @@
 # Liberty client tools
 
-Free client tools for Liberty Tax Advisors LLC at **tools.libertytaxcpas.com**: the IRS notice lookup and the S corporation estimator. Private repository; the principal approves every release.
+Free client tools for Liberty Tax Advisors LLC at **tools.libertytaxcpas.com**: the IRS notice lookup and the S corporation estimator. Public repository with no client data; the principal approves every release.
 
 This repository holds code and public content only. It never holds client data, SSNs, account numbers, credentials or tax documents. The pages collect nothing: no form sends data, no analytics, no cookies, no external scripts. The estimator runs entirely in the visitor's browser.
 
@@ -32,11 +32,11 @@ Nothing client facing changes from January 1 to April 15 (S6).
 
 ## Launch (target December 22, 2026; hard stop December 31, else April 16, 2027)
 
-Until launch, `launched` is `false`: every page carries `noindex`, `robots.txt` disallows everything, and the headers add `X-Robots-Tag: noindex`. Launch is one pull request that sets it to `true`, after:
+Launched Dec 10, 2026 on the principal's go (`launched` true). Before launch, `launched` was `false`: every page carries `noindex`, `robots.txt` disallows everything, and the headers add `X-Robots-Tag: noindex`. Launch is one pull request that sets it to `true`, after:
 
 1. Netlify: a new site from this repository (publish directory `site`, build command from `netlify.toml`), Git contributor access approved for libertytaxcpas.
 2. DNS: a CNAME record `tools` pointing at the Netlify site's address, at the DNS host for libertytaxcpas.com; then the custom domain and HTTPS in Netlify.
-3. The principal rereads every notice page against its IRS source and updates `reviewed` dates.
+3. The principal rereads every notice page against its IRS source. Launched before that reread on his go: until he records it in `principalReview` (config), pages say "Prepared by Liberty Tax Advisors from the cited sources", not "Reviewed by" him.
 4. Links from libertytaxcpas.com (menu, footer, Tax Prep page) to `/irs-notices/` and `/s-corporation-estimator/`.
 
 ## Rules

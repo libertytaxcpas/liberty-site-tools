@@ -1,6 +1,6 @@
 {
   "site": "https://tools.libertytaxcpas.com",
-  "launched": false,
+  "launched": true,
   "home": "https://www.libertytaxcpas.com",
   "quote": "https://quote.libertytaxcpas.com/",
   "privacy": "https://www.libertytaxcpas.com/privacy-policy",
@@ -43,5 +43,6 @@
   "pros": {
     "open": false,
     "reviewed": ""
-  }
+  },
+  "principalReview": ""
 }

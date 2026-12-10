@@ -4,7 +4,6 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
-  X-Robots-Tag: noindex, nofollow
 /pros/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: private, no-store
