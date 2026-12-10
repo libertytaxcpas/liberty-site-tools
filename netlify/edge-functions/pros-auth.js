@@ -1,7 +1,8 @@
 // Login check for the professionals section, tools.libertytaxcpas.com/pros/.
 //
-// Runs on Netlify's servers before any /pros/ page is sent, so the pages cannot be read
-// without a login. The browser shows its own sign in box (HTTP Basic over HTTPS); the site
+// Runs on Netlify's servers before any /pros/ page is sent. The page at /pros/ itself is public:
+// For tax professionals, with the Sign in button (D249 as amended Dec 10, 2026). Every other
+// address under /pros/ (/pros/tools/ and the tool pages) cannot be read without a login. The browser shows its own sign in box (HTTP Basic over HTTPS); the site
 // has no login form.
 //
 // Logins come only from the Netlify environment variable PROS_LOGINS, which the principal
@@ -69,7 +70,19 @@ export async function check(request, raw) {
   return ok;
 }
 
+// Exactly these addresses are public; anything else under /pros/ is locked, including
+// odd spellings such as /pros//, which fall through to the login check.
+export function isPublic(pathname) {
+  return pathname === "/pros" || pathname === "/pros/" || pathname === "/pros/index.html";
+}
+
 export default async (request, context) => {
+  if (isPublic(new URL(request.url).pathname)) {
+    const page = await context.next();
+    const open = new Response(page.body, page);
+    open.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return open;
+  }
   const ok = await check(request, Netlify.env.get("PROS_LOGINS"));
   if (!ok) {
     await new Promise((r) => setTimeout(r, 400)); // slows password guessing

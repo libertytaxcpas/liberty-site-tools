@@ -77,21 +77,50 @@ def stamp(date, extra="", sources="#sources"):
             f'<a href="{sources}">Sources</a></span></p>')
 
 
-def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=False):
-    canonical = CFG["site"] + path
-    robots = "" if CFG["launched"] and not pro else '<meta name="robots" content="noindex, nofollow">\n'
-    nav_items = [("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corp estimator")]
+LOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+
+
+def main_header(path, current):
+    """The libertytaxcpas.com menu on every public page (Dec 10, 2026): the same items, order and actions as
+    the main site's header, so a visitor who clicks Resources there keeps the site's menu. The tools have
+    their own row under it."""
+    cur = ' aria-current="true"'
+    home = CFG["home"]
+    main = [(home + "/", "Home"), (home + "/tax-prep", "Tax Prep"), ("/", "Resources"), (home + "/about", "About")]
+    menu = "".join(f'<a href="{E(h)}"{cur if t == "Resources" and current == "resources" else ""}>{E(t)}</a>' for h, t in main)
+    tools = [("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corp estimator")]
     if current_updates():
-        nav_items.append(("/#updates", "Tax updates"))
+        tools.append(("/#updates", "Tax updates"))
+    sub = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/#updates" else ""}>{E(t)}</a>' for h, t in tools)
+    quote = f'<a class="btn gold cta" href="{E(quote_link("nav"))}"><span class="long">Get a Quote</span><span class="shortq">Quote</span></a>'
+    portal = f'<a class="btn portal" href="{E(CFG["portal"])}" target="_blank" rel="noopener">{LOCK}Client Portal</a>'
+    return f"""<header class="top main"><div class="w">
+  <a class="brand" href="{E(home)}/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>A CPA FIRM</small></span></a>
+  <nav class="nav" aria-label="Main">{menu}</nav>
+  <div class="acts">{quote}{portal}</div>
+  <details class="mnav"><summary>Menu</summary><nav aria-label="Main menu">{menu}<a href="{E(CFG["portal"])}" target="_blank" rel="noopener">Client Portal</a></nav></details>
+</div></header>
+<nav class="sub" aria-label="Client tools"><div class="w"><span class="sl">Client tools</span>{sub}</div></nav>
+"""
+
+
+def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=False, noindex=False, current="resources"):
+    canonical = CFG["site"] + path
+    robots = "" if CFG["launched"] and not pro and not noindex else '<meta name="robots" content="noindex, nofollow">\n'
     if pro:
         nav_items = [("/pros/due-dates-2027/", "Due dates"), ("/pros/key-figures-2027/", "Key figures"), ("/", "Client tools")]
-    cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{h}"{cur if path.startswith(h) and h not in ("/#updates", "/") else ""}>{E(t)}</a>' for h, t in nav_items)
-    util = ('<span><b>For tax professionals</b><span class="free"> · Private section, by login</span></span>' if pro else
-            f'<span><span class="free">Free tools from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span>')
-    cta = ('<a class="btn g cta" href="/pros/">Professional tools</a>' if pro else
-           f'<a class="btn p cta" href="{E(quote_link("nav"))}"><span class="long">Get my upfront quote</span><span class="shortq">Quote</span></a>')
-    brand_sub = "FOR TAX PROFESSIONALS" if pro else "A CPA FIRM"
+        cur = ' aria-current="page"'
+        nav = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/" else ""}>{E(t)}</a>' for h, t in nav_items)
+        header = f"""<header class="top"><div class="w">
+  <a class="brand" href="/pros/tools/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>FOR TAX PROFESSIONALS</small></span></a>
+  <nav class="nav" aria-label="Tools">{nav}</nav>
+  <a class="btn g cta" href="/pros/tools/">Professional tools</a>
+</div></header>
+"""
+        util = '<span><b>For tax professionals</b><span class="free"> · Private section, by login</span></span>'
+    else:
+        header = main_header(path, current)
+        util = f'<span><span class="free">Free tools from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span>'
     js = "".join(f'<script type="module" src="{x}"></script>' if x.endswith((".mjs", "scorp.js", "hub.js")) else f'<script defer src="{x}"></script>' for x in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -111,12 +140,7 @@ def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=F
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="util"><div class="w">{util}</div></div>
-<header class="top"><div class="w">
-  <a class="brand" href="/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>{brand_sub}</small></span></a>
-  <nav class="nav" aria-label="Tools">{nav}</nav>
-  {cta}
-</div></header>
-{wide_head}<main id="main">
+{header}{wide_head}<main id="main">
 {body}
 </main>
 <footer><div class="w">
@@ -124,7 +148,7 @@ def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=F
     <div><b>Liberty Tax Advisors LLC</b><br>{E(CFG['address'][0])}, {E(CFG['address'][1])}<br>
     <a href="tel:{CFG['tel']}">{E(CFG['phone'])}</a> · <a href="mailto:{CFG['email']}">{E(CFG['email'])}</a><br>{E(CFG['licenses'])}<br>We serve clients in {E(CFG["languages"].replace(" · ", ", ").replace(", Shqip", " and Shqip"))}.</div></div>
   <div class="fb">General information, not advice for your situation. Using these pages does not create an engagement; an engagement begins with a signed engagement letter.<br>
-    <a href="{E(CFG['privacy'])}">Privacy policy</a> · <a href="{E(CFG['terms'])}">Terms of use</a> · <a href="{E(CFG['home'])}">libertytaxcpas.com</a></div>
+    <a href="{E(CFG['privacy'])}">Privacy policy</a> · <a href="{E(CFG['terms'])}">Terms of use</a> · <a href="{E(CFG['home'])}">libertytaxcpas.com</a> · <a href="/pros/">For tax professionals</a></div>
 </div></footer>
 {js}
 </body>
@@ -356,8 +380,10 @@ def home_page(ns):
 
 
 # ---------------------------------------------------------------- professionals section (/pros/)
-# Locked by the login check in netlify/edge-functions/pros-auth.js; never indexed; not linked from the
-# client pages until config pros.open is true (gate rule 10).
+# /pros/ is a public page, For tax professionals, with the Sign in button (D249 as amended Dec 10, 2026);
+# it carries no partner program wording until Liberty HQ approves it (config pros.partnerWording) and is
+# linked only from the footer. Everything below it (/pros/tools/ and the tool pages) is locked by the login
+# check in netlify/edge-functions/pros-auth.js. Every /pros/ page is noindex (gate rule 10).
 
 PROS = json.loads((SRC / "data" / "pros.json").read_text())
 GROUPS = {"ind": "Individuals", "ptr": "Partnerships", "scorp": "S corporations", "ccorp": "C corporations",
@@ -399,7 +425,24 @@ def pros_home():
 <section class="panel"><h2>Coming next</h2><p>The 2025 tax law by topic: what changed, when it takes effect and the IRS guidance for each provision.</p>
 <p class="fine">General reference only. Confirm each figure against the cited source before you rely on it for a client.</p></section>
 </div>"""
-    return page("/pros/", "Tools for tax professionals | Liberty Tax Advisors", "Due dates and key figures for tax professionals.", body, pro=True)
+    return page("/pros/tools/", "Tools for tax professionals | Liberty Tax Advisors", "Due dates and key figures for tax professionals.", body, pro=True)
+
+
+def pros_landing():
+    dd, fg = PROS["dueDates"], PROS["figures"]
+    body = f"""<div class="w narrow">
+<div class="ahead"><p class="crumb">Tax professionals</p><h1>For tax professionals</h1>
+<p class="lead">Reference tools for tax professionals who work with Liberty Tax Advisors, each figure tied to the IRS source it comes from.</p>
+<p class="stamp byline"><span class="av" aria-hidden="true">LT</span><span>Liberty Tax Advisors · Updated {short(CFG["pros"]["landingUpdated"])}</span></p></div>
+<section class="panel signin" aria-labelledby="inH"><h2 id="inH">Inside</h2>
+<ul><li>{dd["year"]} federal due dates for calendar year filers, by return type, with extended dates and a calendar file</li>
+<li>{fg["year"]} key figures from Rev. Proc. 2026-35, each with its section</li></ul>
+<div class="btns"><a class="btn p" href="/pros/tools/">{LOCK}Sign in</a></div>
+<p class="fine">Use the login Liberty Tax Advisors gave you; your browser asks for it. Logins are given one per person.</p></section>
+<p class="fine">Looking for help with your own taxes? See the <a href="/">client tools</a> or call <a href="tel:{CFG["tel"]}">{E(CFG["phone"])}</a>.</p>
+</div>"""
+    return page("/pros/", "For tax professionals | Liberty Tax Advisors",
+                "Reference tools for tax professionals who work with Liberty Tax Advisors. Sign in required.", body, noindex=True, current=None)
 
 
 def due_dates_page():
@@ -412,7 +455,7 @@ def due_dates_page():
         rows.append(f'<tr data-g="{" ".join(i["g"])}" data-d="{i["date"]}"><td class="dt"><b>{d.strftime("%b")} {d.day}</b><br><small>{d.strftime("%a")}</small></td>'
                     f'<td><span class="who">{E(", ".join(GROUPS[g] for g in i["g"]))}</span><br><b>{E(i["form"])}</b><br>{E(i["what"])}</td><td>{ext}</td></tr>')
     body = f"""<div class="w">
-<div class="ahead"><p class="crumb"><a href="/pros/">Tax professionals</a> › Due dates</p><h1>{dd["year"]} federal due dates</h1>
+<div class="ahead"><p class="crumb"><a href="/pros/tools/">Tax professionals</a> › Due dates</p><h1>{dd["year"]} federal due dates</h1>
 <p class="lead">Calendar year filers, as the IRS publishes them in Publication 509 for {dd["year"]}.</p>
 {pro_stamp(dd["opened"])}</div>
 <section class="panel"><fieldset class="chips" id="groups"><legend class="lbl">Show</legend>{chips}</fieldset>
@@ -456,7 +499,7 @@ def figures_page():
         foot = f'<p class="fine">{E(t["foot"])}</p>' if t.get("foot") else ""
         sec.append(f'<section class="panel fig"><h2>{E(t["title"])} <small>{E(t["cite"])}</small></h2><div class="tblwrap"><table><thead><tr><th></th>{th}</tr></thead><tbody>{rows}</tbody></table></div>{foot}</section>')
     body = f"""<div class="w">
-<div class="ahead"><p class="crumb"><a href="/pros/">Tax professionals</a> › Key figures</p><h1>{fg["year"]} key figures</h1>
+<div class="ahead"><p class="crumb"><a href="/pros/tools/">Tax professionals</a> › Key figures</p><h1>{fg["year"]} key figures</h1>
 <p class="lead">Inflation adjusted amounts for {fg["year"]} from Rev. Proc. 2026-35, with the section for each.</p>
 {pro_stamp(fg["opened"])}</div>
 <div class="figs">{"".join(sec)}</div>
@@ -505,7 +548,8 @@ def build():
              "s-corporation-estimator/index.html": scorp_page(), "404.html": not_found()}
     for n in ns:
         pages[f"irs-notices/{n['slug']}/index.html"] = notice_page(n, by_slug)
-    pages["pros/index.html"] = pros_home()
+    pages["pros/index.html"] = pros_landing()
+    pages["pros/tools/index.html"] = pros_home()
     pages["pros/due-dates-2027/index.html"] = due_dates_page()
     pages["pros/key-figures-2027/index.html"] = figures_page()
     for rel, text in pages.items():
