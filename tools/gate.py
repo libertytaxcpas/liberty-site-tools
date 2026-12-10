@@ -102,6 +102,8 @@ for u in upd["items"]:
         problems.append(f"{tag}: source {host} is not irs.gov or a Florida government site")
     if re.search(r"\bwe\b|\bour\b|call us|quote|\bfee\b", u["text"] + u["title"], re.I):
         problems.append(f"{tag}: offer or firm wording in a box item")
+if upd.get("guide") and not re.match(r"^https://www\.irs\.gov/", upd["guide"]["url"]):
+    problems.append("updates guide link: must be an irs.gov page")
 print("tax updates box rules:", "yes" if not any(p.startswith("updates") for p in problems) else "NO")
 
 # 9. A review stamp on every content page; noindex everywhere until launch.
