@@ -27,9 +27,17 @@ Passes only when:
      the review is on or after its last update and within 400 days; every source is on irs.gov or another
      official federal or Florida site; no guide is published, updated or reviewed between January 1 and
      April 15 (S6); no promise of savings or of a refund, no price; and every built guide page matches a
-     reviewed guide.
+     reviewed guide;
+ 12. the Liberty Alliance Program page (D253 as amended Dec 10, 2026): src/data/program.json holds the
+     D253 copy to the character (SHA-256 of its 20 lines); while config pros.programLive is false, no
+     program wording is served anywhere and /pros/notes/ is not built; once true, /pros/ shows exactly
+     those lines and nothing else in its main content, Request an introduction opens an email to
+     alliance@libertytaxcpas.com, Sign in goes to /pros/tools/, the switch needs the principal's review
+     date and a date on or after Apr 16, 2027; "join" and the approved lines appear on no other page;
+     partner and the other words of rule 10 still fail; pros.partnerWording stays false (D136, D253);
+     every practitioner note is reviewed and names a reviewed Tax updates item or guide.
 """
-import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
+import datetime, filecmp, hashlib, html, json, pathlib, re, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 problems = []
@@ -163,7 +171,13 @@ if not pros_cfg["open"]:
     if 'href="/pros/tools/"' not in landing:
         problems.append("pros: the For tax professionals page has no Sign in link to /pros/tools/")
     if not pros_cfg.get("partnerWording"):
-        visible = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", landing, flags=re.S))
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", landing, flags=re.S)))
+        visible = re.sub(r"\s+", " ", visible)
+        if pros_cfg.get("programLive"):
+            # Only the D253 lines themselves may say "join" (rule 12 checks they are the approved copy).
+            prog = json.loads((ROOT / "src" / "data" / "program.json").read_text())
+            for line in [prog["sections"][1]["bullets"][0], prog["sections"][1]["bullets"][3]]:
+                visible = visible.replace(line, " ")
         m = re.search(r"\bpartner|\bjoin|\bearn|commission|revenue shar|recruit|opportunit|work with us\b", visible, re.I)
         if m:
             problems.append(f"pros: partner program wording ({m.group(0)!r}) on the For tax professionals page before Liberty HQ approves it (D249)")
@@ -219,6 +233,98 @@ want = {g["slug"] for g in gd["guides"] if g.get("reviewed")}
 if built != want:
     problems.append(f"guides: built pages {sorted(built)} do not match the reviewed guides {sorted(want)}")
 print("guides follow their rules:", "yes" if not any(p.startswith("guides") for p in problems) else "NO")
+# 12. The Liberty Alliance Program page (D253 as amended Dec 10, 2026).
+D253_SHA256 = "07cb6d815f3031c7c416739c689a45a24eed10fc0b846c059c68160fea2bde0e"  # the 20 approved lines, joined by newlines, read from the Register Dec 10
+prog = json.loads((ROOT / "src" / "data" / "program.json").read_text())
+lines = [prog["title"], prog["lead"]]
+for sec in prog["sections"]:
+    lines += [sec["h"], *sec.get("bullets", [])] + ([sec["p"]] if sec.get("p") else [])
+lines += [f'[{prog["introduction"]["button"]}] {prog["introduction"]["text"]}', f'[{prog["signIn"]}]', prog["closing"]]
+if hashlib.sha256("\n".join(lines).encode()).hexdigest() != D253_SHA256 or len(lines) != 20:
+    problems.append("program: src/data/program.json differs from the copy approved in D253; change it only by a new Register entry")
+if prog["introduction"]["email"] != "alliance@libertytaxcpas.com":
+    problems.append("program: Request an introduction must open an email to alliance@libertytaxcpas.com (D253 item 3)")
+if pros_cfg.get("partnerWording"):
+    problems.append("program: pros.partnerWording must stay false; partner is an internal term (D136, D253)")
+def seen(t):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", t, flags=re.S)))).strip()
+def flat(t):
+    # Inline tags join their text without a space, so "(239) 422-6376</a>." reads as written.
+    t = re.sub(r"<svg\b.*?</svg>", "", t, flags=re.S)
+    return seen(re.sub(r"</?(a|span|b|i|em|strong)\b[^>]*>", "", t))
+MARKERS = re.compile(r"liberty alliance|alliance@libertytaxcpas|request an introduction|practitioner notes|members' area|/pros/notes", re.I)
+JOIN = re.compile(r"\bjoin(s|ed|ing)?\b", re.I)
+approved = [l for l in lines if len(l) > 30]
+live = bool(pros_cfg.get("programLive"))
+site = ROOT / "site"
+for f in site.rglob("*"):
+    if not f.is_file() or f.suffix not in (".html", ".js", ".css", ".xml", ".txt", ".json", ".ics"):
+        continue
+    rel = f.relative_to(site).as_posix()
+    raw = f.read_text(errors="ignore")
+    text = seen(raw) if f.suffix == ".html" else html.unescape(raw)
+    if not live:
+        m = MARKERS.search(text) or MARKERS.search(raw)
+        if m:
+            problems.append(f"program: {rel} serves program wording ({m.group(0)!r}) while pros.programLive is false (D253)")
+    elif rel not in ("pros/index.html", "pros/notes/index.html", "pros/tools/index.html"):
+        m = MARKERS.search(text)
+        if m:
+            problems.append(f"program: {rel} carries program wording ({m.group(0)!r}); it belongs on /pros/ only")
+    if rel != "pros/index.html" and f.suffix == ".html":
+        m = JOIN.search(text)
+        if m:
+            problems.append(f"program: {rel} says {m.group(0)!r}; only the program page may (D253)")
+        for l in approved:
+            if l in text:
+                problems.append(f"program: {rel} repeats approved program copy ({l[:40]!r}); it belongs on /pros/ only")
+if not live:
+    if (site / "pros" / "notes").exists():
+        problems.append("program: /pros/notes/ is built while pros.programLive is false")
+else:
+    r = pros_cfg.get("reviewed", "")
+    if not r or (today - datetime.date.fromisoformat(r)).days > 400 or datetime.date.fromisoformat(r) > today:
+        problems.append("program: switching it on needs the principal's review date (pros.reviewed) within 400 days (D249, D253)")
+    if today < datetime.date(2027, 4, 16):
+        problems.append("program: switching it on waits until Apr 16, 2027 (S6, D241, D253)")
+    page_html = (site / "pros" / "index.html").read_text()
+    mm = re.search(r'<main id="main">(.*)</main>', page_html, re.S)
+    main = mm.group(1) if mm else ""
+    got = []
+    for m in re.finditer(r'<(h1|h2|li|p)\b[^>]*\bdata-copy="(\d+)"[^>]*>(.*?)</\1>', main, re.S):
+        inner = m.group(3)
+        b = re.search(r'<a\b[^>]*\bdata-btn\b[^>]*>(.*?)</a>', inner, re.S)
+        if b:
+            rest = flat(inner.replace(b.group(0), "", 1))
+            got.append((f"[{flat(b.group(1))}] {rest}").strip())
+        else:
+            got.append(flat(inner))
+    if got != lines:
+        diff = next((i + 1 for i, (a, b) in enumerate(zip(got, lines)) if a != b), min(len(got), len(lines)) + 1)
+        problems.append(f"program: /pros/ does not show the D253 copy exactly (first difference at line {diff})")
+    leftover = seen(re.sub(r'<(h1|h2|li|p)\b[^>]*\bdata-copy="\d+"[^>]*>.*?</\1>', " ", main, flags=re.S))
+    if leftover:
+        problems.append(f"program: /pros/ main content has text beyond the approved copy ({leftover[:60]!r})")
+    if 'data-btn href="mailto:alliance@libertytaxcpas.com"' not in main or 'data-btn href="/pros/tools/"' not in main:
+        problems.append("program: the two buttons must be Request an introduction (mailto:alliance@libertytaxcpas.com) and Members: Sign in (/pros/tools/)")
+    if not (site / "pros" / "notes" / "index.html").exists():
+        problems.append("program: /pros/notes/ is not built")
+notes = json.loads((ROOT / "src" / "data" / "notes.json").read_text())
+ups = {u.get("id"): u for u in json.loads((ROOT / "src" / "data" / "updates.json").read_text())["items"]}
+gds = {g.get("slug"): g for g in json.loads((ROOT / "src" / "data" / "guides.json").read_text())["guides"]}
+for x in notes["notes"]:
+    tag = f"program: note {x.get('id', '?')}"
+    if any(k not in x for k in ("id", "for", "title", "body", "reviewed")):
+        problems.append(f"{tag}: needs id, for, title, body and reviewed"); continue
+    kind, _, key = x["for"].partition(":")
+    t = (ups if kind == "update" else gds if kind == "guide" else {}).get(key)
+    if not t or not t.get("reviewed"):
+        problems.append(f"{tag}: 'for' must name a reviewed Tax updates item (update:<id>) or guide (guide:<slug>)")
+    elif x["reviewed"] and x["reviewed"] < t["reviewed"]:
+        problems.append(f"{tag}: reviewed before the item it covers")
+    if x["reviewed"] and in_season(x["reviewed"]):
+        problems.append(f"{tag}: reviewed {x['reviewed']} falls between January 1 and April 15 (S6, D241)")
+print("program page dark or exactly D253:", "yes" if not any(p.startswith("program") for p in problems) else "NO")
 print("professionals section locked and unlisted:", "yes" if not any(p.startswith("pros") for p in problems) else "NO")
 print("review stamp on every page:", "yes" if not any("stamp" in p or "indexable" in p for p in problems) else "NO")
 

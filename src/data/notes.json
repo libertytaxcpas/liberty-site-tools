@@ -1,0 +1,11 @@
+{
+  "_rules": "Practitioner notes (D253 item 5): behind the login at /pros/notes/, built only while config pros.programLive is true. One short note per reviewed Tax updates item (D241) or reviewed guide (D237) on what it changes for preparers, written and reviewed with that item; 'for' names it as update:<id> or guide:<slug>. A note shows only once 'reviewed' holds the principal's review date, on or after the item's own review, and never dated January 1 to April 15 (S6: D241 covers only Tax updates items and notice source refreshes). No public version; no client data. A standalone monthly brief waits until 5 partners are enrolled.",
+  "_example": {
+    "id": "lowercase-words-joined-by-hyphens",
+    "for": "update:<id> or guide:<slug>",
+    "title": "Short title",
+    "body": ["A paragraph on what changes for preparers."],
+    "reviewed": ""
+  },
+  "notes": []
+}

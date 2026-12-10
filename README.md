@@ -67,6 +67,16 @@ Launched Dec 10, 2026 on the principal's go (`launched` true). Before launch, `l
 * Light in tone, but no promise of savings or of a refund, no client story, no price, no offer beyond the quote link. The gate checks the wording it can; the principal's review covers the rest.
 * Quote links carry `utm_content=site-tools-guide-<slug>` unless `quoteTag` names another (the Florida explainer keeps `florida-move`, already in TX111).
 
+## Liberty Alliance Program page (D253 as amended Dec 10, 2026)
+
+* `/pros/` becomes the public page of the Liberty Alliance Program, the public name of the Liberty Partner Program. Partner stays an internal term (D136): the page never uses it, and `pros.partnerWording` stays false.
+* The copy lives in `src/data/program.json`, approved word for word in D253. Gate rule 12 fails if it differs from D253 by one character (a SHA-256 of its 20 lines) or if the built page shows any other text in its main content. Change it only by a new Register entry, then update the hash in `tools/gate.py` in the same pull request.
+* Dark until switched on: while `pros.programLive` is false, `/pros/` is the For tax professionals page, `/pros/notes/` is not built, and the gate fails if any program wording is served. Switching on (one line in `src/config.json`) needs the principal's review date in `pros.reviewed` and a date on or after Apr 16, 2027; publish between Apr 16 and Apr 30, 2027 on his yes, once the alliance@libertytaxcpas.com alias reads back.
+* Request an introduction opens an email to alliance@libertytaxcpas.com; the line beside it gives the office phone. No form and no data collected on the page (D237).
+* "Join" and the approved lines may appear only on the program page.
+* Bullet 8 says the firm provides CPA representation. Rule 5 (no IRS representation offer while `representation` is false, D237) still applies, so the switch cannot go on until a representation intake is live and `representation` is set by its own Register entry, or Liberty HQ changes the copy.
+* Practitioner notes (`src/data/notes.json`, behind the login at `/pros/notes/`): one short note per reviewed Tax updates item or guide on what it changes for preparers, reviewed with that item, never dated January 1 to April 15.
+
 ## Tax updates box (D241)
 
 * Each item: two or three sentences on what changed and who it affects, one source on irs.gov or a Florida government site (opened before use), and `reviewed`, the date the principal checked it against that source. An item with no `reviewed` date does not show.
