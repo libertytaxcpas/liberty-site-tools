@@ -107,7 +107,7 @@ print("tax updates box rules:", "yes" if not any(p.startswith("updates") for p i
 # 9. A review stamp on every content page; noindex everywhere until launch.
 for page in (ROOT / "site").rglob("index.html"):
     text = page.read_text()
-    if 'class="stamp"' not in text:
+    if not re.search(r'class="[^"]*\bstamp\b', text):
         problems.append(f"{page.relative_to(ROOT)}: no review stamp")
     if not cfg["launched"] and 'content="noindex' not in text:
         problems.append(f"{page.relative_to(ROOT)}: indexable before launch")

@@ -8,7 +8,7 @@ headless Chrome at phone (390 px) and desktop (1280 px) widths, and fails on:
   the screen; not exactly one h1; an image without alt text; a form control without a
   label; an en or em dash in visible text (house style); an internal link that does not
   load; the estimator not showing the hand-checked result for case A in tools/test_scorp.mjs;
-  the notice finder not narrowing the list; the hub without three tiles or the credentials card;
+  the notice finder not narrowing the list; the hub without three tiles or the credentials card, its example check not showing case A, or its search not opening CP2000;
   the Tax updates box shown with no current item, or hidden with one.
 Needs Chrome and Playwright.
 """
@@ -101,7 +101,9 @@ with sync_playwright() as p:
         pg.goto(BASE + "/s-corporation-estimator/"); pg.wait_for_load_state("networkidle")
         pg.fill("#profit", "100,000"); pg.fill("#salary", "50000"); pg.select_option("#rate", "0.22")
         txt = pg.inner_text("#result")
-        if "$3,519 less" not in txt or "stay under $3,519" not in txt:
+        if "$3,519 less a year" not in txt.replace("\n", " "):
+            problems.append(f"{name} estimator: case A shows {txt[:160]!r}")
+        if "less than $3,519 a year" not in txt:
             problems.append(f"{name} estimator: case A shows {txt[:160]!r}")
         pg.fill("#salary", "abc")
         if pg.get_attribute("#salary", "aria-invalid") != "true":
@@ -115,7 +117,12 @@ with sync_playwright() as p:
 
         pg = ctx.new_page()
         pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
-        if pg.locator(".grid3 .tool").count() != 3: problems.append(f"{name} hub: not three tiles")
+        if pg.locator(".grid3 .tile").count() != 3: problems.append(f"{name} hub: not three tiles")
+        if name == "desktop":
+            if "$3,519" not in pg.inner_text("#mOut"): problems.append(f"{name} hub: example check shows {pg.inner_text('#mOut')!r}")
+            pg.fill("#hfind", "cp 2000"); pg.click("#hgo"); pg.wait_for_load_state("networkidle")
+            if not pg.url.endswith("/irs-notices/cp2000/"): problems.append(f"{name} hub: search for 'cp 2000' went to {pg.url}")
+            pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
         if not pg.locator("#credentials").count(): problems.append(f"{name} hub: no credentials card")
         if pg.locator("#updates").count():
             shown = pg.evaluate("() => [...document.querySelectorAll('#updates [data-expires]')].filter(li => !li.hidden).length")

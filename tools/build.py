@@ -4,6 +4,8 @@ python3 tools/build.py [out_dir]
 
 Deterministic: the same src/ always gives byte-identical output, so tools/gate.py can
 prove that site/ is the build of src/. No network, no third-party packages.
+Design (Dec 2026): consumer friendly and professional; navy with a gold accent line,
+Public Sans, the firm's shield in the header and the full logo in the footer.
 """
 import html, json, pathlib, shutil, sys, datetime
 
@@ -26,6 +28,13 @@ URGENCY = {
 }
 ORDER = ["deadline", "act", "respond", "bill", "wait"]
 
+ICON = {
+    "doc": '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
+    "mail": '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    "chart": '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>',
+    "search": '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+}
+
 
 def pretty(d):
     if not d:
@@ -34,29 +43,40 @@ def pretty(d):
     return f"{t.strftime('%B')} {t.day}, {t.year}"
 
 
+def short(d):
+    t = datetime.date.fromisoformat(d)
+    return f"{t.strftime('%b')} {t.day}, {t.year}"
+
+
 def quote_link(tag):
     return f"{CFG['quote']}?utm_content=site-tools-{tag}"
-
-
-def stamp(against, date):
-    """The review stamp on every content page (TX115 (b)): who reviewed it, against what, and when.
-    The gate fails when the date is more than 400 days old."""
-    return (f'<p class="stamp">Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a> '
-            f'against {against}, {pretty(date)}.</p>')
 
 
 def src_link(s):
     return f'<a href="{E(s["url"])}">{E(s["title"])}</a>'
 
 
-def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extra_head="", review=""):
+def current_updates():
+    return sorted([u for u in UPDATES["items"] if u.get("reviewed")], key=lambda u: u["reviewed"], reverse=True)
+
+
+def stamp(date, extra="", sources="#sources"):
+    """The review stamp on every content page (TX115 (b)): reviewer, date and a link to the sources.
+    The gate fails when the date is more than 400 days old."""
+    return (f'<p class="stamp byline"><span class="av" aria-hidden="true">ST</span>'
+            f'<span>Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a>{" · " + extra if extra else ""} · Updated {short(date)} · '
+            f'<a href="{sources}">Sources</a></span></p>')
+
+
+def page(path, title, desc, body, scripts=(), extra_head="", wide_head=""):
     canonical = CFG["site"] + path
     robots = "" if CFG["launched"] else '<meta name="robots" content="noindex, nofollow">\n'
-    nav_items = [("/", "All tools"), ("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corporation estimator")]
+    nav_items = [("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corp estimator")]
+    if current_updates():
+        nav_items.append(("/#updates", "Tax updates"))
     cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{h}"{cur if (path == h if h == "/" else path.startswith(h)) else ""}>{E(t)}</a>' for h, t in nav_items)
-    nav += f'<a class="cta" href="{E(quote_link("nav"))}">Get a quote</a>'
-    js = "".join(f'<script type="module" src="{x}"></script>' if x.endswith("scorp.js") else f'<script defer src="{x}"></script>' for x in scripts)
+    nav = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/#updates" else ""}>{E(t)}</a>' for h, t in nav_items)
+    js = "".join(f'<script type="module" src="{x}"></script>' if x.endswith((".mjs", "scorp.js", "hub.js")) else f'<script defer src="{x}"></script>' for x in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,7 +85,7 @@ def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extr
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 {robots}<link rel="canonical" href="{E(canonical)}">
-<link rel="icon" href="/assets/logo.png">
+<link rel="icon" href="/assets/shield.png">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(canonical)}">
@@ -74,24 +94,21 @@ def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extr
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
+<div class="util"><div class="w"><span><span class="free">Free tools from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span></div></div>
 <header class="top"><div class="w">
-  <a class="brand" href="{E(CFG['home'])}"><span class="logobox"><img src="/assets/logo.png" alt="Liberty Tax Advisors LLC, a CPA firm" width="47" height="46"></span>
-    <span><b>Liberty Tax Advisors</b><span>CPA firm, Naples, Florida</span></span></a>
+  <a class="brand" href="/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>A CPA FIRM</small></span></a>
   <nav class="nav" aria-label="Tools">{nav}</nav>
+  <a class="btn p cta" href="{E(quote_link("nav"))}"><span class="long">Get my upfront quote</span><span class="shortq">Quote</span></a>
 </div></header>
-<div class="head"><div class="w">
-  {f'<div class="crumb">{crumb}</div>' if crumb else ''}<h1>{head_h1}</h1>
-  {f'<p>{head_p}</p>' if head_p else ''}
-  {review}
-</div></div>
-<main id="main"><div class="w">
+{wide_head}<main id="main">
 {body}
-</div></main>
+</main>
 <footer><div class="w">
-  <div><b>Liberty Tax Advisors LLC</b><br>{E(CFG['address'][0])}<br>{E(CFG['address'][1])}<br>
-    <a href="tel:{CFG['tel']}">{E(CFG['phone'])}</a> · <a href="mailto:{CFG['email']}">{E(CFG['email'])}</a><br>{E(CFG['licenses'])}</div>
-  <div style="max-width:46ch">General information, not advice for your situation. Using these pages does not create an engagement; an engagement begins with a signed engagement letter.<br>
-    <a class="pp" href="{E(CFG['privacy'])}">Privacy policy</a></div>
+  <div class="fa"><span class="flogo"><img src="/assets/logo.png" alt="Liberty Tax Advisors, a CPA firm" width="66" height="65"></span>
+    <div><b>Liberty Tax Advisors LLC</b><br>{E(CFG['address'][0])}, {E(CFG['address'][1])}<br>
+    <a href="tel:{CFG['tel']}">{E(CFG['phone'])}</a> · <a href="mailto:{CFG['email']}">{E(CFG['email'])}</a><br>{E(CFG['licenses'])}<br>We serve clients in {E(CFG["languages"].replace(" · ", ", ").replace(", Shqip", " and Shqip"))}.</div></div>
+  <div class="fb">General information, not advice for your situation. Using these pages does not create an engagement; an engagement begins with a signed engagement letter.<br>
+    <a href="{E(CFG['privacy'])}">Privacy policy</a> · <a href="{E(CFG['terms'])}">Terms of use</a> · <a href="{E(CFG['home'])}">libertytaxcpas.com</a></div>
 </div></footer>
 {js}
 </body>
@@ -99,51 +116,63 @@ def page(path, title, desc, body, head_h1, head_p="", crumb="", scripts=(), extr
 """
 
 
+# ---------------------------------------------------------------- notice pages
+
 def cta_block(n):
     tag = n["slug"]
-    call = f'<a class="btn{" alt" if n["cta"] == "quote" else ""}" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a>'
-    quote = f'<a class="btn" href="{E(quote_link(tag))}">Get a quote</a>'
-    btns = (quote + call) if n["cta"] == "quote" else call
-    return f'<section class="card" aria-labelledby="help"><h2 id="help" style="margin-top:0">How we help</h2><p>{E(n["help"])}</p><div class="btns">{btns}</div></section>'
+    if n["cta"] == "quote":
+        btns = f'<a class="btn p" href="{E(quote_link(tag))}">Get a quote</a><a class="btn g" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a>'
+        fine = ""
+    else:
+        btns = f'<a class="btn p" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a>'
+        fine = '<p class="fine">We do not yet handle IRS notices for returns we did not prepare.</p>'
+    return (f'<section class="help" id="help" aria-labelledby="helpH"><div><h2 id="helpH">How we help</h2><p>{E(n["help"])}</p>{fine}</div>'
+            f'<div class="btns">{btns}</div></section>')
 
 
 def notice_page(n, by_slug):
     code = n["code"] + (f" or {n['alias']}" if n.get("alias") else "")
     label, _ = URGENCY[n["urgency"]]
-    h1 = f"IRS notice {E(code)}: {E(n['name'][0].lower() + n['name'][1:])}"
-    dl_cls = ' class="urgent"' if n["urgency"] in ("deadline", "act") else ""
-    parts = [f'<section class="card" aria-label="At a glance"><dl class="glance">'
-             f'<dt>How urgent</dt><dd><span class="tag {n["urgency"]}">{E(label)}</span></dd>'
-             f'<dt>Is it a bill?</dt><dd>{E(n["isBill"])}</dd>'
-             f'<dt>Deadline</dt><dd{dl_cls}>{E(n["deadline"])}</dd></dl></section>']
-    parts.append("<h2>What it means</h2>" + "".join(f"<p>{E(p)}</p>" for p in n["meaning"]))
-    parts.append('<h2>What to do</h2><ol class="steps">' + "".join(f"<li>{E(s)}</li>" for s in n["steps"]) + "</ol>")
+    toc = [("meaning", "What it means"), ("todo", "What to do")]
     if n.get("disagree"):
-        parts.append(f"<h2>If you disagree</h2><p>{E(n['disagree'])}</p>")
+        toc.append(("disagree", "If you disagree"))
+    toc += [("nothing", "If you do nothing"), ("help", "How we help"), ("sources", "Sources")]
+    glance = (f'<section class="panel glance" aria-label="At a glance"><h2 class="k">At a glance</h2><dl>'
+              f'<dt>How urgent</dt><dd><span class="tag {n["urgency"]}">{E(label)}</span></dd>'
+              f'<dt>Is it a bill?</dt><dd>{E(n["isBill"])}</dd>'
+              f'<dt>Deadline</dt><dd{" class=urgent" if n["urgency"] in ("deadline", "act") else ""}>{E(n["deadline"])}</dd></dl></section>')
+    toc_html = '<nav class="panel toc" aria-label="On this page"><h2 class="k">On this page</h2>' + "".join(f'<a href="#{a}">{E(t)}</a>' for a, t in toc) + "</nav>"
+    parts = [f'<h2 id="meaning">What it means</h2>' + "".join(f"<p>{E(p)}</p>" for p in n["meaning"])]
+    parts.append('<h2 id="todo">What to do</h2><ol class="steps">' + "".join(f"<li>{E(s)}</li>" for s in n["steps"]) + "</ol>")
+    if n.get("disagree"):
+        parts.append(f'<h2 id="disagree">If you disagree</h2><p>{E(n["disagree"])}</p>')
     if n.get("note"):
         parts.append(f'<div class="callout">{E(n["note"])}</div>')
-    parts.append(f"<h2>If you do nothing</h2><p>{E(n['ifNothing'])}</p>")
+    parts.append(f'<h2 id="nothing">If you do nothing</h2><p>{E(n["ifNothing"])}</p>')
     parts.append(cta_block(n))
     rel = [by_slug[s] for s in n.get("related", []) if s in by_slug]
     if rel:
         parts.append('<h2>Related notices</h2><ul class="nlist">' + "".join(
             f'<li><a href="/irs-notices/{r["slug"]}/"><span class="code">{E(r["code"])}</span><span class="nm">{E(r["name"])}</span></a></li>' for r in rel) + "</ul>")
-    src = "".join(f'<li><a href="{E(s["url"])}">{E(s["title"])}</a>{", updated on the source " + pretty(s["updated"]) if s.get("updated") else ""}</li>' for s in n["sources"])
-    parts.append(f'<div class="src"><b>Sources</b><ul>{src}</ul><p style="margin-top:10px">Checked against these sources by {E(NOTICES["reviewedBy"])} on {pretty(n["reviewed"])}. '
-                 'Always follow the dates and instructions on your own notice; they control if anything here differs.</p></div>')
-    crumb = '<a href="/irs-notices/">IRS notices</a> / ' + E(n["code"])
+    src = "".join(f'<li>{src_link(s)}{", updated on the source " + pretty(s["updated"]) if s.get("updated") else ""}</li>' for s in n["sources"])
+    parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{src}</ul><p>Checked against these sources by {E(CFG["reviewer"])} on {pretty(n["reviewed"])}. '
+                 'Always follow the dates and instructions on your own notice; they control if anything here differs.</p></section>')
+    head = (f'<div class="crumb"><a href="/">Tools</a> › <a href="/irs-notices/">IRS notices</a> › {E(n["code"])}</div>'
+            f'<h1>IRS notice {E(code)}: {E(n["name"][0].lower() + n["name"][1:])}</h1><p class="dek">{E(n["summary"])}</p>'
+            + stamp(n["reviewed"], "Checked against the IRS source"))
+    body = (f'<div class="w article"><div class="ahead">{head}</div><aside class="side">{glance}{toc_html}</aside>'
+            f'<div class="acontent">{"".join(parts)}</div></div>')
     return page(f"/irs-notices/{n['slug']}/", f"IRS notice {code}: what it means and what to do | Liberty Tax Advisors",
-                f"{n['code']}: {n['summary']}", "\n".join(parts), h1, E(n["summary"]), crumb,
-                review=stamp(src_link(n["sources"][0]), n["reviewed"]))
+                f"{n['code']}: {n['summary']}", body)
 
 
 def notices_index(ns):
-    parts = ['<section class="card finder"><label for="find">Type the notice or letter number</label>'
-             '<p class="fine" style="margin:0 0 8px">It is printed in the right corner of the notice, for example CP2000 or LT11.</p>'
-             '<input id="find" type="search" inputmode="text" autocomplete="off" spellcheck="false" placeholder="CP2000">'
-             '<p class="fine" id="findcount" aria-live="polite" style="margin:8px 0 0"></p></section>']
-    parts.append(f'<div id="nomatch" class="card none"><h2 style="margin-top:0">Not on our list yet</h2>'
-                 f'<p>Look it up with the IRS notice search on irs.gov (Understanding your IRS notice or letter), or call us at {E(CFG["phone"])} and we will read it with you.</p></div>')
+    parts = ['<section class="panel finder"><label for="find">Type the notice or letter number</label>'
+             '<p class="fine">It is printed in the top or bottom right corner of the notice, for example CP2000 or LT11.</p>'
+             f'<div class="search">{ICON["search"]}<input id="find" type="search" inputmode="text" autocomplete="off" spellcheck="false" placeholder="CP2000"></div>'
+             '<p class="fine" id="findcount" aria-live="polite"></p></section>']
+    parts.append(f'<div id="nomatch" class="panel none"><h2>Not on our list yet</h2>'
+                 f'<p>Look it up with the IRS notice search on irs.gov (Understanding your IRS notice or letter). If we prepared your return, call us at {E(CFG["phone"])}.</p></div>')
     for u in ORDER:
         group = [n for n in ns if n["urgency"] == u]
         if not group:
@@ -153,39 +182,46 @@ def notices_index(ns):
             f'<li data-key="{E(" ".join([n["code"], n.get("alias", ""), n["slug"]]).lower().replace("-", "").replace(" ", ""))}">'
             f'<a href="/irs-notices/{n["slug"]}/"><span class="code">{E(n["code"])}</span><span class="nm">{E(n["name"])}'
             f'{" (" + E(n["alias"]) + ")" if n.get("alias") else ""}</span><span class="sm">{E(n["summary"])}</span></a></li>' for n in group)
-        parts.append(f'<section class="group"><h2>{E(heading)}</h2><ul class="nlist">{items}</ul></section>')
-    parts.append(f'<section class="card" style="margin-top:28px"><h2 style="margin-top:0">Not sure what your letter means?</h2>'
-                 f'<p>Call us with the notice in hand.</p>'
-                 f'<div class="btns"><a class="btn" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div>'
-                 f'<p class="fine" style="margin-top:14px">Please do not email a copy of your notice or any Social Security number. If we work together, documents go through our secure client portal.</p></section>')
+        parts.append(f'<section class="group"><h2>{E(heading)} <span class="tag {u}">{E(label if u != "bill" else "Pay by the date")}</span></h2><ul class="nlist">{items}</ul></section>')
+    parts.append(f'<section class="help"><div><h2>Not sure what your letter means?</h2><p>If we prepared your return, call us with the notice in hand.</p>'
+                 f'<p class="fine">Please do not email a copy of your notice or any Social Security number. If we work together, documents go through our secure client portal.</p></div>'
+                 f'<div class="btns"><a class="btn p" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>')
+    srcs = "".join(f'<li>{src_link(n["sources"][0])}</li>' for n in ns)
+    parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{srcs}</ul></section>')
+    head = ('<div class="crumb"><a href="/">Tools</a> › IRS notices</div><h1>What does your IRS notice mean?</h1>'
+            '<p class="dek">Look up the notice by its number to see how urgent it is, what it means, and what to do next.</p>'
+            + stamp(min(n["reviewed"] for n in ns), "Each page names its IRS source"))
+    body = f'<div class="w narrow"><div class="ahead">{head}</div>{"".join(parts)}</div>'
     return page("/irs-notices/", "IRS notice lookup: what your letter means and what to do | Liberty Tax Advisors",
                 "Look up an IRS notice by its number: what it means, how urgent it is, and what to do next. From a Naples, Florida CPA firm.",
-                "\n".join(parts), "What does your IRS notice mean?",
-                "Look up the notice by its number to see how urgent it is, what it means, and what to do next.",
-                scripts=["/assets/js/notices.js"],
-                review=stamp("the IRS page named on each notice", min(n["reviewed"] for n in ns)))
+                body, scripts=["/assets/js/notices.js"])
 
+
+# ---------------------------------------------------------------- estimator
 
 def scorp_page():
     f = FIG
     options = "".join(f'<option value="{r}"{" selected" if r == f["defaultBracket"] else ""}>{round(r*100)}%</option>' for r in f["brackets"])
-    statuses = [("single", "Single"), ("mfj", "Married filing jointly"), ("mfs", "Married filing separately"), ("hoh", "Head of household")]
+    statuses = [("single", "Single"), ("mfj", "Married, jointly"), ("mfs", "Married, separately"), ("hoh", "Head of household")]
     chips = "".join(f'<label><input type="radio" name="status" value="{v}"{" checked" if v == "single" else ""}> {E(t)}</label>' for v, t in statuses)
-    def money_q(id_, label, hint, ph):
+
+    def money_q(id_, label, hint, ph, rng=None):
+        r = (f'<input class="range" type="range" id="{id_}Range" min="0" max="{rng}" step="1000" value="0" aria-label="{E(label)} slider" tabindex="-1">' if rng else "")
         return (f'<div class="q"><label for="{id_}">{E(label)}</label><p class="hint" id="{id_}Hint">{E(hint)}</p>'
                 f'<div class="money"><span aria-hidden="true">$</span><input id="{id_}" inputmode="decimal" autocomplete="off" placeholder="{ph}" aria-describedby="{id_}Hint {id_}Err"></div>'
-                f'<div class="err" id="{id_}Err" aria-live="polite"></div></div>')
-    form = (f'<form id="est" class="form card calc-in" novalidate><h2 class="calc-h">Your numbers</h2>'
+                f'{r}<div class="err" id="{id_}Err" aria-live="polite"></div></div>')
+    form = (f'<form id="est" class="panel calc-in" novalidate><h2 class="k">Your numbers</h2>'
             f'<fieldset><legend>Filing status</legend><div class="chips">{chips}</div></fieldset>'
-            + money_q("profit", "Yearly business profit", "Before paying yourself, for a full year.", "120,000")
-            + money_q("salary", "Salary you would pay yourself", "As an S corporation. See how this works below.", "60,000")
+            + money_q("profit", "Yearly business profit", "Before paying yourself, for a full year.", "120,000", 500000)
+            + money_q("salary", "Salary you would pay yourself", "What would the business pay someone else to do your job?", "60,000", 300000)
             + money_q("other", "Other W-2 wages, if any", "From another job. Leave blank if none.", "0")
-            + f'<div class="q"><label for="rate">Top federal income tax bracket</label><select id="rate">{options}</select></div>'
+            + f'<div class="q"><label for="rate">Top federal income tax bracket</label><p class="hint" id="rateHint">If you are not sure, leave 22%.</p><select id="rate" aria-describedby="rateHint">{options}</select></div>'
             f'<div class="q check"><input type="checkbox" id="above"><label for="above">Taxable income above <span id="qbiAmt">{E("$" + format(f["qbiThreshold"]["single"], ","))}</span> for {f["year"]}</label></div>'
             '</form>')
-    result = '<section class="card result" aria-labelledby="resH"><h2 id="resH" class="calc-h">Your estimate</h2><div id="result" aria-live="polite"></div>' \
-             f'<div class="btns"><a class="btn" href="{E(quote_link("scorp"))}">See our fee for an S corporation return</a>' \
-             f'<a class="btn alt" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>'
+    result = ('<section class="panel result" id="resultBox" aria-labelledby="resH"><h2 id="resH" class="k">Your estimate, ' + str(f["year"]) + '</h2><div id="result" aria-live="polite"></div>'
+              f'<div class="btns"><a class="btn w" href="{E(quote_link("scorp"))}">See our fee for an S corporation return</a>'
+              f'<a class="btn gl" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>')
+    bar = '<a class="sumbar" id="sumbar" href="#resultBox" hidden></a>'
     fields = [
         ("Filing status", f"Sets the Additional Medicare Tax threshold and the {f['year']} income level above which the qualified business income deduction can be limited."),
         ("Yearly business profit", "Income less business expenses for a full year, before anything you pay yourself. For a sole proprietor this is Schedule C net profit."),
@@ -194,12 +230,12 @@ def scorp_page():
         ("Top federal income tax bracket", "The rate on your last dollar of taxable income. The estimate applies it to the change in taxable income each choice causes; it does not compute your whole return."),
         ("Taxable income above the threshold", "Tick it if your taxable income is above this level. The estimate keeps the full 20% deduction and warns you, because the limits above it depend on facts this page does not ask for."),
     ]
-    how = '<section class="card" aria-labelledby="howH"><h2 id="howH" style="margin-top:0">How each field works</h2><dl class="fields">' + \
-          "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in fields) + "</dl></section>"
+    how = ('<section class="panel" aria-labelledby="howH"><h2 id="howH">How each field works</h2><dl class="fields">'
+           + "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in fields) + "</dl></section>")
     srcs = "".join(f'<li><a href="{E(s["url"])}">{E(s["title"])}</a>: {E(s["what"])}</li>' for s in f["sources"])
     more = f"""
-<section class="card">
-<h2 style="margin-top:0">What this estimate covers</h2>
+<section class="panel">
+<h2>What this estimate covers</h2>
 <p>It compares one year as a sole proprietor, or a single-member LLC taxed as one, with the same year as an S corporation that pays you a salary. It counts the federal taxes the choice changes: self-employment tax, or Social Security and Medicare on the salary from both sides; federal and Florida unemployment tax on the first $7,000 of salary; and income tax on the business income, including the 20% qualified business income deduction, which your salary does not count toward.</p>
 <details><summary>What it leaves out</summary>
 <ul>
@@ -212,69 +248,94 @@ def scorp_page():
 </ul></details>
 <details><summary>When an election takes effect</summary>
 <p>An S corporation election on Form 2553 applies to a year if it is filed no more than 2 months and 15 days after that year begins (March 15 for a calendar year business), or at any time during the year before. Relief for a late election may be available in some cases.</p></details>
-<details id="figures"><summary>Figures used ({f['year']}, checked {pretty(f['asOf'])})</summary>
+<details id="sources"><summary>Figures used ({f['year']}, checked {pretty(f['asOf'])})</summary>
 <ul>{srcs}</ul></details>
-<p class="fine" style="margin-top:12px">An estimate for planning, not tax advice. Whether to elect, and the right salary, are decisions to make with your CPA on your actual numbers.</p>
+<p class="fine">An estimate for planning, not tax advice. Whether to elect, and the right salary, are decisions to make with your CPA on your actual numbers.</p>
 </section>"""
-    body = f'<noscript><p>The estimate needs JavaScript. Call us at {E(CFG["phone"])} and we will run it with you.</p></noscript>' \
-           f'<div class="layout calc">{form}{result}</div>{how}{more}'
+    head = ('<div class="crumb"><a href="/">Tools</a> › S corporation estimator</div>'
+            f'<h1>Would an S corporation lower your taxes?</h1><p class="dek">Compare a year as a sole proprietor with the same year as an S corporation, using {f["year"]} federal figures. Nothing you enter leaves this page.</p>'
+            + stamp(f["asOf"], f'{f["year"]} IRS, SSA and Florida figures'))
+    body = (f'<div class="w"><div class="ahead">{head}</div><noscript><p class="panel">The estimate needs JavaScript. Call us at {E(CFG["phone"])} and we will run it with you.</p></noscript>'
+            f'<div class="layout calc">{form}{result}</div>{how}{more}</div>{bar}')
     extra = f'<script type="application/json" id="fig">{json.dumps(f, separators=(",", ":"), ensure_ascii=True)}</script>\n'
     return page("/s-corporation-estimator/", f"S corporation election estimator, {f['year']} | Liberty Tax Advisors",
                 "Estimate whether electing S corporation status would lower your federal taxes, and how much the added costs can be before it stops paying off.",
-                body, "Would an S corporation lower your taxes?",
-                f"Compare a year as a sole proprietor with the same year as an S corporation, using {f['year']} federal figures. Nothing you enter leaves this page.",
-                scripts=["/assets/js/scorp.js"], extra_head=extra,
-                review=stamp('the IRS, SSA and Florida Department of Revenue pages under <a href="#figures">Figures used</a>', f["asOf"]))
+                body, scripts=["/assets/js/scorp.js"], extra_head=extra)
 
+
+# ---------------------------------------------------------------- hub
 
 def updates_box():
     """Tax updates box (TX115 (f)). Only reviewed items; each hides itself 120 days after its review
     (updates.js), and the box hides when none is current. Nothing here depends on the build date."""
-    items = [u for u in UPDATES["items"] if u.get("reviewed")]
+    items = current_updates()
     if not items:
         return ""
     def expires(u):
         return (datetime.date.fromisoformat(u["reviewed"]) + datetime.timedelta(days=UPDATES["maxAgeDays"])).isoformat()
+    def d(u):
+        t = datetime.date.fromisoformat(u["reviewed"])
+        return f'<span class="d" aria-hidden="true">{t.strftime("%b").upper()}<br>{t.day}</span>'
     lis = "".join(
-        f'<li class="upd" data-expires="{expires(u)}"><h3>{E(u["title"])}</h3><p class="who">{E(u["who"])}</p><p>{E(u["text"])}</p>'
-        f'<p class="fine">Source: {src_link(u["source"])}. Reviewed by {E(CFG["reviewer"])}, {pretty(u["reviewed"])}.</p></li>'
-        for u in sorted(items, key=lambda u: u["reviewed"], reverse=True))
-    return (f'<section class="card updates" id="updates" aria-labelledby="updH"><h2 id="updH" style="margin-top:0">Tax updates</h2>'
+        f'<li class="upd" data-expires="{expires(u)}">{d(u)}<div><h3>{E(u["title"])}</h3><p class="who">{E(u["who"])}</p><p>{E(u["text"])}</p>'
+        f'<p class="fine">Source: {src_link(u["source"])}. Reviewed by {E(CFG["reviewer"])}, {pretty(u["reviewed"])}.</p></div></li>'
+        for u in items)
+    return (f'<section class="panel updates" id="updates" aria-labelledby="updH"><h2 id="updH">Latest tax updates</h2>'
             f'<p class="fine">Recent federal and Florida changes and who they affect, each checked against its source. General information, not advice for your situation.</p>'
             f'<ul class="ulist">{lis}</ul></section>')
 
 
 def home_page(ns):
+    idx = [[" ".join([n["code"], n.get("alias", ""), n["slug"]]).lower().replace("-", "").replace(" ", ""), n["slug"], n["code"].lower()] for n in ns]
+    pop = [n for n in ns if n["slug"] in ("cp2000", "cp14", "cp501", "lt11-letter-1058")]
+    pop.sort(key=lambda n: ["cp2000", "cp14", "cp501", "lt11-letter-1058"].index(n["slug"]))
+    hero = f"""<section class="hero"><div class="w">
+  <div class="hl">
+    <p class="byline stamp"><span class="av" aria-hidden="true">ST</span><span>Reviewed by <a href="#credentials">{E(CFG["reviewer"])}</a> · Updated {short(CFG["hubReviewed"])}</span><span class="badge">Sourced and dated</span></p>
+    <h1>Clear tax answers, from a CPA.</h1>
+    <p class="lead">Look up an IRS letter, see if an S corporation saves you money, or get your fee and document list before you engage us.</p>
+    <div class="search hsearch">{ICON["search"]}<label class="sr" for="hfind">IRS notice number</label><input id="hfind" type="search" autocomplete="off" spellcheck="false" placeholder="Notice number"><button type="button" class="btn p" id="hgo">Look up</button></div>
+    <p class="pop">Popular: {" ".join(f'<a href="/irs-notices/{n["slug"]}/">{E(n["code"])}</a>' for n in pop)}</p>
+  </div>
+  <div class="widget panel" aria-labelledby="mH">
+    <div class="wh"><h2 id="mH">S corporation check, {FIG["year"]}</h2><span class="badge">Example</span></div>
+    <label class="lbl" for="mProfit">Yearly business profit <output id="mProfitV">$100,000</output></label>
+    <input class="range" type="range" id="mProfit" min="20000" max="400000" step="5000" value="100000">
+    <label class="lbl" for="mSalary">Salary you would pay yourself <output id="mSalaryV">$50,000</output></label>
+    <input class="range" type="range" id="mSalary" min="10000" max="250000" step="5000" value="50000">
+    <div class="out" aria-live="polite"><span class="k2">Estimated federal tax difference</span><div class="n" id="mOut">$3,519 <small>less a year</small></div><small id="mNote">Worth it if payroll and the extra return cost less than that. Single filer, 22% bracket.</small></div>
+    <a class="more" id="mMore" href="/s-corporation-estimator/">See every line in the full estimator →</a>
+  </div>
+</div></section>"""
     tiles = [
-        (quote_link("hub-quote"), "Get your quote and personal document checklist",
-         "Answer a few questions to see your fee before you engage us, with a checklist of the documents your return needs.", "Start my quote"),
-        ("/irs-notices/", "Got an IRS letter?",
-         f"Look it up by its number: how urgent it is, what it means and what to do next. {len(ns)} notices covered.", "Look up a notice"),
-        ("/s-corporation-estimator/", "Is an S corp worth it?",
-         f"Estimate the federal tax difference for {FIG['year']} and the yearly cost at which the election stops paying off.", "Run the estimate"),
+        (quote_link("hub-quote"), "doc", "Your return", "Upfront quote and document checklist", "See your fee before you engage us, with the documents your return needs.", "Get my quote →"),
+        ("/irs-notices/", "mail", "IRS letters", "IRS notice lookup", f"{len(ns)} notices by urgency: what each means, the deadline and what to do.", "Look up a notice →"),
+        ("/s-corporation-estimator/", "chart", "Business owners", "S corporation estimator", f"The {FIG['year']} federal difference and your break even, line by line.", "Run the estimate →"),
     ]
-    tiles_html = '<div class="grid3">' + "".join(
-        f'<a class="card tool" href="{E(h)}"><h2>{E(t)}</h2><p>{E(d)}</p><span class="go">{E(g)}</span></a>' for h, t, d, g in tiles) + "</div>"
+    tiles_html = ('<section class="tools" aria-labelledby="toolsH"><h2 id="toolsH">Free tools</h2><div class="grid3">'
+                  + "".join(f'<a class="tile" href="{E(h)}"><span class="ic">{ICON[i]}</span><span class="cat">{E(c)}</span><h3>{E(t)}</h3><p>{E(d)}</p><span class="go">{E(g)}</span></a>'
+                            for h, i, c, t, d, g in tiles) + "</div></section>")
+    creds = " · ".join(E(c) for c in CFG["credentials"])
+    trust = (f'<section class="trust" id="credentials" aria-labelledby="crH"><span class="av big" aria-hidden="true">ST</span><div>'
+             f'<h2 id="crH">Every page is reviewed by {E(CFG["reviewer"])}</h2><p>{creds}.</p>'
+             f'<p class="fine">Each page names the IRS or Florida source it was checked against, and the date. Licenses can be confirmed on the Florida Department of Business and Professional Regulation license search.</p></div></section>')
     fl = CFG["florida"]
-    fl_src = "; ".join(src_link(x) for x in fl["sources"])
-    fl_more = '<p><a href="/florida/moving-to-florida/">Moving to Florida: your last return in the state you left</a></p>' if CFG.get("floridaExplainer") else ""
-    florida = (f'<section class="card" aria-labelledby="flH"><h2 id="flH" style="margin-top:0">Living in Florida</h2><p>{E(fl["text"])}</p>{fl_more}'
-               f'<p class="fine">Sources: {fl_src}.</p></section>')
-    creds = "".join(f"<li>{E(c)}</li>" for c in CFG["credentials"])
-    card = (f'<section class="card creds" id="credentials" aria-labelledby="crH"><h2 id="crH" style="margin-top:0">Who reviews these pages</h2>'
-            f'<p><b>{E(CFG["reviewer"])}</b>, principal of Liberty Tax Advisors LLC, Naples, Florida</p><ul>{creds}</ul>'
-            '<p class="fine">Each page shows the source it was checked against and the date. Licenses can be confirmed on the Florida Department of Business and Professional Regulation license search.</p></section>')
-    body = tiles_html + updates_box() + florida + card
+    flsrc = "; ".join(src_link(x) for x in fl["sources"])
+    florida = (f'<section class="panel" aria-labelledby="flH"><h2 id="flH">Living in Florida</h2><p>{E(fl["text"])}</p>'
+               f'<p class="fine">Sources: {flsrc}.</p></section>')
+    lower = f'<div class="lower">{updates_box()}{florida}</div>'
+    body = hero + f'<div class="w">{tiles_html}{trust}{lower}</div>'
+    extra = (f'<script type="application/json" id="fig">{json.dumps(FIG, separators=(",", ":"), ensure_ascii=True)}</script>\n'
+             f'<script type="application/json" id="nidx">{json.dumps(idx, separators=(",", ":"))}</script>\n')
     return page("/", "Client tools | Liberty Tax Advisors",
                 "Free tools from Liberty Tax Advisors, a Naples, Florida CPA firm: your upfront quote and document checklist, IRS notice lookup and S corporation estimator.",
-                body, "What do you need help with?", "Free tools from our CPA firm in Naples. Nothing you enter is sent or stored.",
-                scripts=["/assets/js/updates.js"],
-                review=stamp("the IRS and Florida sources linked on this page", CFG["hubReviewed"]))
+                body, scripts=["/assets/js/hub.js", "/assets/js/updates.js"], extra_head=extra)
 
 
 def not_found():
-    body = f'<section class="card"><p>That page is not here. Try the <a href="/irs-notices/">IRS notice lookup</a> or the <a href="/s-corporation-estimator/">S corporation estimator</a>.</p></section>'
-    return page("/404.html", "Page not found | Liberty Tax Advisors", "Page not found.", body, "Page not found")
+    body = ('<div class="w narrow"><div class="ahead"><h1>Page not found</h1></div><section class="panel"><p>That page is not here. Try the <a href="/irs-notices/">IRS notice lookup</a>, '
+            'the <a href="/s-corporation-estimator/">S corporation estimator</a> or the <a href="/">tools home</a>.</p></section></div>')
+    return page("/404.html", "Page not found | Liberty Tax Advisors", "Page not found.", body)
 
 
 AI_TRAINING = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Meta-ExternalAgent", "__usage_ai-training"]
@@ -295,8 +356,8 @@ def build():
     (OUT / "fonts").mkdir()
     for f in sorted((SRC / "assets" / "fonts").iterdir()):
         shutil.copyfile(f, OUT / "fonts" / f.name)
-    shutil.copyfile(SRC / "assets" / "site.css", OUT / "assets" / "site.css")
-    shutil.copyfile(SRC / "assets" / "logo.png", OUT / "assets" / "logo.png")
+    for name in ("site.css", "logo.png", "shield.png"):
+        shutil.copyfile(SRC / "assets" / name, OUT / "assets" / name)
     for f in sorted((SRC / "assets" / "js").iterdir()):
         shutil.copyfile(f, OUT / "assets" / "js" / f.name)
 
