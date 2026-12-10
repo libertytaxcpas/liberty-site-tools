@@ -1,0 +1,20 @@
+{
+  "_rules": "Guides (D237 as amended Dec 10, 2026). Plain English articles on a federal or Florida tax topic that stays true for a year or more; news goes in the Tax updates box instead. A guide is built, listed and linked only once 'reviewed' holds the principal's review date, given after he checked it against its sources; any later change needs a new review date ('reviewed' on or after 'updated'). Each guide needs at least one source on irs.gov, uscode.house.gov, ecfr.gov, ustaxcourt.gov, federalregister.gov or a Florida government site, opened before it is relied on. 'published', 'updated' and 'reviewed' fall outside January 1 to April 15 (S6: D241 lets only Tax updates items and notice source refreshes publish in season); removing a guide is always allowed. The gate fails a reviewed guide more than 400 days old. Tone may be light, but no promise of savings or of a refund, no client story, no price and no offer beyond the quote link; the site wide rules (no IRS representation, no consultation, no dashes) apply too. Quote links carry utm_content=site-tools-guide-<slug> unless 'quoteTag' names another (the Florida explainer keeps 'florida-move', TX111).",
+  "_example": {
+    "slug": "lowercase-words-joined-by-hyphens",
+    "title": "Title in sentence case",
+    "summary": "One or two sentences, at most 160 characters: the page description and the card text.",
+    "audience": "Who it is for, in a few words",
+    "sections": [
+      {"h": "Section heading", "p": ["A paragraph.", "Another paragraph."], "list": ["Optional bullet", "Another bullet"]}
+    ],
+    "sources": [
+      {"title": "IRS, page or publication title", "url": "https://www.irs.gov/...", "cite": "optional pinpoint, for example section 4.01"}
+    ],
+    "quoteTag": "optional; defaults to guide-<slug>",
+    "published": "YYYY-MM-DD",
+    "updated": "YYYY-MM-DD",
+    "reviewed": ""
+  },
+  "guides": []
+}
