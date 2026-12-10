@@ -37,13 +37,13 @@
       "reviewed": ""
     },
     {
-      "id": "std-deduction-2027",
-      "title": "2027 standard deduction set",
-      "who": "Everyone planning 2027 withholding or estimated payments",
-      "text": "For 2027, the standard deduction rises to $16,600 for single filers and married people filing separately, $33,200 for married couples filing jointly and $24,925 for heads of household. These amounts apply to 2027 returns filed in 2028.",
+      "id": "trump-accounts",
+      "title": "Trump Accounts: the $1,000 needs an election",
+      "who": "Parents of children born 2025 through 2028",
+      "text": "Children who are US citizens, have a valid Social Security number and were born from January 1, 2025 through December 31, 2028 can get a one time $1,000 federal deposit into a Trump Account. A parent must elect it on Form 4547, through the Trump Accounts app or website or an IRS online account, even if Treasury already opened the account. An account Treasury opened automatically must also be claimed in the app before it can be managed.",
       "source": {
-        "title": "IRS, IR-2026-133, Nov. 5, 2026 (Rev. Proc. 2026-35)",
-        "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+        "title": "IRS, Trump Accounts",
+        "url": "https://www.irs.gov/trumpaccounts"
       },
       "reviewed": ""
     },
@@ -58,5 +58,9 @@
       },
       "reviewed": ""
     }
-  ]
+  ],
+  "guide": {
+    "title": "All IRS guidance on the 2025 tax law (Working Families Tax Cuts)",
+    "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions"
+  }
 }

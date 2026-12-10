@@ -265,6 +265,13 @@ def scorp_page():
 
 # ---------------------------------------------------------------- hub
 
+def guide_link():
+    g = UPDATES.get("guide")
+    if not g:
+        return ""
+    return f'<p class="guide"><a href="{E(g["url"])}" rel="noopener">{E(g["title"])} ↗</a></p>'
+
+
 def updates_box():
     """Tax updates box (TX115 (f)). Only reviewed items; each hides itself 120 days after its review
     (updates.js), and the box hides when none is current. Nothing here depends on the build date."""
@@ -282,7 +289,7 @@ def updates_box():
         for u in items)
     return (f'<section class="panel updates" id="updates" aria-labelledby="updH"><h2 id="updH">Latest tax updates</h2>'
             f'<p class="fine">Recent federal and Florida changes and who they affect, each checked against its source. General information, not advice for your situation.</p>'
-            f'<ul class="ulist">{lis}</ul></section>')
+            f'<ul class="ulist">{lis}</ul>{guide_link()}</section>')
 
 
 def home_page(ns):
