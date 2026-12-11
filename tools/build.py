@@ -7,7 +7,7 @@ prove that site/ is the build of src/. No network, no third-party packages.
 Design (Dec 2026): consumer friendly and professional; navy with a gold accent line,
 Public Sans, the firm's shield in the header and the full logo in the footer.
 """
-import html, json, pathlib, shutil, sys, datetime
+import html, json, pathlib, shutil, sys, datetime, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -580,7 +580,7 @@ def program_live():
 
 
 def program_lines():
-    """The D253 copy as its 20 approved lines, in page order. Gate rule 12 hashes these against D253."""
+    """The D253 copy as its 19 approved lines, in page order. Gate rule 12 hashes these against D253."""
     P = PROGRAM
     lines = [P["title"], P["lead"]]
     for sec in P["sections"]:
@@ -608,7 +608,7 @@ def program_page():
             h += f'<p data-copy="{next(n)}">{E(sec["p"])}</p>'
         parts.append(h + "</section>")
     intro = P["introduction"]
-    mail = "mailto:" + intro["email"]
+    mail = "mailto:" + intro["email"] + "?subject=" + urllib.parse.quote(intro["subject"])
     text = E(intro["text"]).replace(E(intro["email"]), f'<a href="{mail}">{E(intro["email"])}</a>', 1)
     text = text.replace(E(CFG["phone"]), f'<a href="tel:{CFG["tel"]}">{E(CFG["phone"])}</a>', 1)
     parts.append(f'<section class="panel signin" aria-labelledby="pgJ">'
