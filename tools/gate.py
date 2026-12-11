@@ -28,11 +28,11 @@ Passes only when:
      official federal or Florida site; no guide is published, updated or reviewed between January 1 and
      April 15 (S6); no promise of savings or of a refund, no price; and every built guide page matches a
      reviewed guide;
- 12. the Liberty Alliance Program page (D253 as amended Dec 10, 2026): src/data/program.json holds the
-     D253 copy to the character (SHA-256 of its 20 lines); while config pros.programLive is false, no
+ 12. the Liberty Alliance Program page (D253 as amended Dec 10 and Dec 11, 2026): src/data/program.json
+     holds the D253 copy to the character (SHA-256 of its 19 lines); while config pros.programLive is false, no
      program wording is served anywhere and /pros/notes/ is not built; once true, /pros/ shows exactly
      those lines and nothing else in its main content, Request an introduction opens an email to
-     alliance@libertytaxcpas.com, Sign in goes to /pros/tools/, the switch needs the principal's review
+     info@libertytaxcpas.com with the subject Liberty Alliance Program introduction, Sign in goes to /pros/tools/, the switch needs the principal's review
      date and a date on or after Apr 16, 2027; "join" and the approved lines appear on no other page;
      partner and the other words of rule 10 still fail; pros.partnerWording stays false (D136, D253);
      every practitioner note is reviewed and names a reviewed Tax updates item or guide.
@@ -233,17 +233,19 @@ want = {g["slug"] for g in gd["guides"] if g.get("reviewed")}
 if built != want:
     problems.append(f"guides: built pages {sorted(built)} do not match the reviewed guides {sorted(want)}")
 print("guides follow their rules:", "yes" if not any(p.startswith("guides") for p in problems) else "NO")
-# 12. The Liberty Alliance Program page (D253 as amended Dec 10, 2026).
-D253_SHA256 = "07cb6d815f3031c7c416739c689a45a24eed10fc0b846c059c68160fea2bde0e"  # the 20 approved lines, joined by newlines, read from the Register Dec 10
+# 12. The Liberty Alliance Program page (D253 as amended Dec 10 and Dec 11, 2026).
+D253_SHA256 = "7ac67dfebf04c978b63f12c710542185cfe066ee86b1419a48a330970198eb79"  # the 19 approved lines, joined by newlines, read from the Register Dec 11
+D253_EMAIL, D253_SUBJECT = "info@libertytaxcpas.com", "Liberty Alliance Program introduction"  # D253 item (3) as amended Dec 11
+D253_MAILTO = "mailto:" + D253_EMAIL + "?subject=" + D253_SUBJECT.replace(" ", "%20")
 prog = json.loads((ROOT / "src" / "data" / "program.json").read_text())
 lines = [prog["title"], prog["lead"]]
 for sec in prog["sections"]:
     lines += [sec["h"], *sec.get("bullets", [])] + ([sec["p"]] if sec.get("p") else [])
 lines += [f'[{prog["introduction"]["button"]}] {prog["introduction"]["text"]}', f'[{prog["signIn"]}]', prog["closing"]]
-if hashlib.sha256("\n".join(lines).encode()).hexdigest() != D253_SHA256 or len(lines) != 20:
+if hashlib.sha256("\n".join(lines).encode()).hexdigest() != D253_SHA256 or len(lines) != 19:
     problems.append("program: src/data/program.json differs from the copy approved in D253; change it only by a new Register entry")
-if prog["introduction"]["email"] != "alliance@libertytaxcpas.com":
-    problems.append("program: Request an introduction must open an email to alliance@libertytaxcpas.com (D253 item 3)")
+if prog["introduction"]["email"] != D253_EMAIL or prog["introduction"].get("subject") != D253_SUBJECT:
+    problems.append(f"program: Request an introduction must open an email to {D253_EMAIL} with the subject {D253_SUBJECT} (D253 item 3)")
 if pros_cfg.get("partnerWording"):
     problems.append("program: pros.partnerWording must stay false; partner is an internal term (D136, D253)")
 def seen(t):
@@ -252,7 +254,7 @@ def flat(t):
     # Inline tags join their text without a space, so "(239) 422-6376</a>." reads as written.
     t = re.sub(r"<svg\b.*?</svg>", "", t, flags=re.S)
     return seen(re.sub(r"</?(a|span|b|i|em|strong)\b[^>]*>", "", t))
-MARKERS = re.compile(r"liberty alliance|alliance@libertytaxcpas|request an introduction|practitioner notes|members' area|/pros/notes", re.I)
+MARKERS = re.compile(r"liberty(%20| )alliance|request an introduction|practitioner notes|members' area|/pros/notes", re.I)
 JOIN = re.compile(r"\bjoin(s|ed|ing)?\b", re.I)
 approved = [l for l in lines if len(l) > 30]
 live = bool(pros_cfg.get("programLive"))
@@ -305,8 +307,8 @@ else:
     leftover = seen(re.sub(r'<(h1|h2|li|p)\b[^>]*\bdata-copy="\d+"[^>]*>.*?</\1>', " ", main, flags=re.S))
     if leftover:
         problems.append(f"program: /pros/ main content has text beyond the approved copy ({leftover[:60]!r})")
-    if 'data-btn href="mailto:alliance@libertytaxcpas.com"' not in main or 'data-btn href="/pros/tools/"' not in main:
-        problems.append("program: the two buttons must be Request an introduction (mailto:alliance@libertytaxcpas.com) and Members: Sign in (/pros/tools/)")
+    if f'data-btn href="{D253_MAILTO}"' not in main or 'data-btn href="/pros/tools/"' not in main:
+        problems.append(f"program: the two buttons must be Request an introduction ({D253_MAILTO}) and Members: Sign in (/pros/tools/)")
     if not (site / "pros" / "notes" / "index.html").exists():
         problems.append("program: /pros/notes/ is not built")
 notes = json.loads((ROOT / "src" / "data" / "notes.json").read_text())

@@ -90,7 +90,7 @@ with sync_playwright() as p:
             if re.search("[–—]", info["text"]): problems.append(f"{tag}: en or em dash in visible text")
             if path == "/pros/" and 'data-copy="1"' in (SITE / "pros" / "index.html").read_text():
                 # The Liberty Alliance Program page (D253): its two buttons work and nothing overlaps them.
-                if pg.locator('a.btn[href="mailto:alliance@libertytaxcpas.com"]').count() != 1 or pg.locator('a.btn[href="/pros/tools/"]').count() != 1:
+                if pg.locator('a.btn[href="mailto:info@libertytaxcpas.com?subject=Liberty%20Alliance%20Program%20introduction"]').count() != 1 or pg.locator('a.btn[href="/pros/tools/"]').count() != 1:
                     problems.append(f"{tag}: program page buttons missing")
                 if pg.inner_text("h1").strip() != "Liberty Alliance Program":
                     problems.append(f"{tag}: program page title is not Liberty Alliance Program")
