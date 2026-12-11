@@ -43,16 +43,14 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .nav{display:flex;gap:4px}
 .nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:var(--r-sm);min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover,.nav a[aria-current]{background:var(--soft);color:var(--navy)}
-.shortq{display:none}
 @media(max-width:860px){
   .util .w{font-size:12.5px}.util .lang,.util .free{display:none}
   .top .w{gap:10px}.nav{display:none}
   .brand img{height:36px}.wm{font-size:16px}.wm small{font-size:9.5px}
-  .cta .long{display:none}.cta .shortq{display:inline}
 }
 
 /* main site header (Dec 10, 2026): the libertytaxcpas.com menu and actions on every public page,
-   the same light band as the main site (#E3E8F0, light shadow), gold Get a Quote, outline Client Portal;
+   the same light band as the main site (#E3E8F0, light shadow), outline Client Portal (no Get a Quote, D254);
    the tools sit in their own row under it. Phones and narrow windows get a Menu button instead. */
 .top.main{background:#E3E8F0;border-bottom:0;box-shadow:0 1px 6px rgba(0,0,0,.15);position:relative;z-index:5}
 .top.main .w{gap:18px}
@@ -60,8 +58,6 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .top.main .nav a:hover{background:#fff}
 .top.main .nav a[aria-current]{background:#fff;box-shadow:inset 0 -3px 0 #C8A24A}
 .acts{display:flex;gap:10px;align-items:center}
-.btn.gold{background:#C8A24A;color:#27345D}
-.btn.gold:hover{background:#D4B25E}
 .btn.portal{background:transparent;color:#27345D;border:2px solid #27345D}
 .btn.portal:hover{background:#fff}
 .btn svg.i{width:18px;height:18px}
