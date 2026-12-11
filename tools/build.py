@@ -19,6 +19,8 @@ FIG = json.loads((SRC / "data" / "scorp.json").read_text())
 UPDATES = json.loads((SRC / "data" / "updates.json").read_text())
 BRACKETS = json.loads((SRC / "data" / "brackets.json").read_text())
 GUIDES = json.loads((SRC / "data" / "guides.json").read_text())
+PROGRAM = json.loads((SRC / "data" / "program.json").read_text())
+NOTES = json.loads((SRC / "data" / "notes.json").read_text())
 E = html.escape
 
 URGENCY = {
@@ -559,6 +561,8 @@ def pros_home():
         ("/irs-notices/", "IRS notice lookup", "What each common CP and LT notice means and its response window. Useful when a client forwards a letter."),
         ("/s-corporation-estimator/", "S corporation estimator", "Break even between Schedule C and an S corporation salary, line by line, for client conversations."),
     ]
+    if program_live():
+        tiles.append(("/pros/notes/", "Practitioner notes", "What each reviewed Tax updates item and guide changes for preparers."))
     cards = "".join(f'<a class="tile" href="{h}"><h2>{E(t)}</h2><p>{E(x)}</p><span class="more">Open →</span></a>' for h, t, x in tiles)
     body = f"""<div class="w">
 <div class="ahead"><p class="crumb">Tax professionals</p><h1>Tools for tax professionals</h1>
@@ -571,7 +575,86 @@ def pros_home():
     return page("/pros/tools/", "Tools for tax professionals | Liberty Tax Advisors", "Due dates and key figures for tax professionals.", body, pro=True)
 
 
+def program_live():
+    return bool(CFG["pros"].get("programLive"))
+
+
+def program_lines():
+    """The D253 copy as its 20 approved lines, in page order. Gate rule 12 hashes these against D253."""
+    P = PROGRAM
+    lines = [P["title"], P["lead"]]
+    for sec in P["sections"]:
+        lines.append(sec["h"])
+        lines += sec.get("bullets", [])
+        if sec.get("p"):
+            lines.append(sec["p"])
+    lines.append(f'[{P["introduction"]["button"]}] {P["introduction"]["text"]}')
+    lines.append(f'[{P["signIn"]}]')
+    lines.append(P["closing"])
+    return lines
+
+
+def program_page():
+    """The Liberty Alliance Program page (D253), shown at /pros/ only while pros.programLive is true. Every
+    visible line in its main content is approved copy, marked data-copy in page order; nothing else is added."""
+    P = PROGRAM
+    n = iter(range(1, 100))
+    parts = [f'<div class="ahead"><h1 data-copy="{next(n)}">{E(P["title"])}</h1><p class="lead" data-copy="{next(n)}">{E(P["lead"])}</p></div>']
+    for i, sec in enumerate(P["sections"], 1):
+        h = f'<section class="panel prog" aria-labelledby="pg{i}"><h2 id="pg{i}" data-copy="{next(n)}">{E(sec["h"])}</h2>'
+        if sec.get("bullets"):
+            h += "<ul>" + "".join(f'<li data-copy="{next(n)}">{E(b)}</li>' for b in sec["bullets"]) + "</ul>"
+        if sec.get("p"):
+            h += f'<p data-copy="{next(n)}">{E(sec["p"])}</p>'
+        parts.append(h + "</section>")
+    intro = P["introduction"]
+    mail = "mailto:" + intro["email"]
+    text = E(intro["text"]).replace(E(intro["email"]), f'<a href="{mail}">{E(intro["email"])}</a>', 1)
+    text = text.replace(E(CFG["phone"]), f'<a href="tel:{CFG["tel"]}">{E(CFG["phone"])}</a>', 1)
+    parts.append(f'<section class="panel signin" aria-labelledby="pgJ">'
+                 f'<p data-copy="{next(n)}"><a class="btn p" id="pgJ" data-btn href="{mail}">{E(intro["button"])}</a> <span>{text}</span></p>'
+                 f'<p data-copy="{next(n)}"><a class="btn g" data-btn href="/pros/tools/">{LOCK}{E(P["signIn"])}</a></p></section>')
+    parts.append(f'<p class="stamp byline fine" data-copy="{next(n)}">{E(P["closing"])}</p>')
+    body = f'<div class="w narrow">{"".join(parts)}</div>'
+    return page("/pros/", f'{P["title"]} | Liberty Tax Advisors', P["lead"], body, noindex=True, current=None)
+
+
+def current_notes():
+    """Practitioner notes the principal has reviewed (D253 item 5), newest first."""
+    return sorted([x for x in NOTES["notes"] if x.get("reviewed")], key=lambda x: (x["reviewed"], x["id"]), reverse=True)
+
+
+def note_target(ref):
+    kind, _, key = ref.partition(":")
+    if kind == "update":
+        return next((u for u in UPDATES["items"] if u.get("id") == key and u.get("reviewed")), None)
+    if kind == "guide":
+        return next((g for g in GUIDES["guides"] if g.get("slug") == key and g.get("reviewed")), None)
+    return None
+
+
+def notes_page():
+    ns = current_notes()
+    items = []
+    for x in ns:
+        t = note_target(x["for"])
+        link = (f'/guides/{t["slug"]}/' if x["for"].startswith("guide:") else "/#updates") if t else "/"
+        items.append(f'<article class="panel note" id="{E(x["id"])}"><h2>{E(x["title"])}</h2>'
+                     f'<p class="fine">For <a href="{link}">{E(t["title"] if t else x["for"])}</a> · Reviewed {short(x["reviewed"])}</p>'
+                     + "".join(f"<p>{E(b)}</p>" for b in x["body"]) + "</article>")
+    inner = "".join(items) or ('<section class="panel"><p>No notes yet. Each note covers what a reviewed Tax updates item '
+                               'or guide changes for preparers, and is reviewed with that item.</p></section>')
+    body = (f'<div class="w narrow"><div class="ahead"><p class="crumb"><a href="/pros/tools/">Tax professionals</a> › Practitioner notes</p>'
+            f'<h1>Practitioner notes</h1><p class="lead">What each reviewed Tax updates item and guide changes for preparers.</p>'
+            f'<p class="stamp byline"><span class="av" aria-hidden="true">{"ST" if ns else "LT"}</span><span>'
+            + (f'Reviewed by {E(CFG["reviewer"])} · Updated {short(ns[0]["reviewed"])}' if ns else "Liberty Tax Advisors")
+            + f'</span></p></div>{inner}</div>')
+    return page("/pros/notes/", "Practitioner notes | Liberty Tax Advisors", "Practitioner notes for tax professionals.", body, pro=True)
+
+
 def pros_landing():
+    if program_live():
+        return program_page()
     dd, fg = PROS["dueDates"], PROS["figures"]
     body = f"""<div class="w narrow">
 <div class="ahead"><p class="crumb">Tax professionals</p><h1>For tax professionals</h1>
@@ -697,6 +780,8 @@ def build():
         for g in gs:
             pages[f"guides/{g['slug']}/index.html"] = guide_page(g)
     pages["pros/index.html"] = pros_landing()
+    if program_live():
+        pages["pros/notes/index.html"] = notes_page()
     pages["pros/tools/index.html"] = pros_home()
     pages["pros/due-dates-2027/index.html"] = due_dates_page()
     pages["pros/key-figures-2027/index.html"] = figures_page()

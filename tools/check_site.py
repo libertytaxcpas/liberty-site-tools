@@ -88,6 +88,12 @@ with sync_playwright() as p:
             if info["noAlt"]: problems.append(f"{tag}: {info['noAlt']} images without alt")
             if info["unlabeled"]: problems.append(f"{tag}: unlabeled controls {info['unlabeled']}")
             if re.search("[–—]", info["text"]): problems.append(f"{tag}: en or em dash in visible text")
+            if path == "/pros/" and 'data-copy="1"' in (SITE / "pros" / "index.html").read_text():
+                # The Liberty Alliance Program page (D253): its two buttons work and nothing overlaps them.
+                if pg.locator('a.btn[href="mailto:alliance@libertytaxcpas.com"]').count() != 1 or pg.locator('a.btn[href="/pros/tools/"]').count() != 1:
+                    problems.append(f"{tag}: program page buttons missing")
+                if pg.inner_text("h1").strip() != "Liberty Alliance Program":
+                    problems.append(f"{tag}: program page title is not Liberty Alliance Program")
             if name == "desktop":
                 for l in info["links"]:
                     if l not in checked_links:

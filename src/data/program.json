@@ -1,0 +1,39 @@
+{
+  "_rules": "D253 (Liberty HQ, Dec 10, 2026, as amended Dec 10): the Liberty Alliance Program page at /pros/, copy approved word for word. Change nothing here except by a new Register entry: gate rule 12 fails if these lines differ from D253 by one character (SHA-256 of the 20 lines), and if the built page shows any other text in its main content. The page is built only while config pros.programLive is true; until then /pros/ stays the For tax professionals page. Partner stays an internal term (D136); pros.partnerWording stays false.",
+  "title": "Liberty Alliance Program",
+  "lead": "For established tax professionals who want to prepare and price their own work on a Florida CPA firm's platform.",
+  "sections": [
+    {
+      "h": "What members receive",
+      "bullets": [
+        "A complete tax platform: ProSeries, electronic signatures, a secure client portal and encrypted document storage.",
+        "Security run by the firm: a written information security plan and multifactor sign in on every account.",
+        "Billing, collections and payroll handled by the firm.",
+        "A second review from another member or the firm's CPA whenever you ask for one.",
+        "CPA representation for your clients on IRS notices, audits, collections and appeals.",
+        "Help in peak weeks from Liberty preparers.",
+        "Professional tools and practitioner notes in the members' area."
+      ]
+    },
+    {
+      "h": "How membership works",
+      "bullets": [
+        "Members join Liberty Tax Advisors LLC as employees and work from their own location.",
+        "Membership covers tax preparation only.",
+        "Clients engage the firm through its engagement letter.",
+        "There is no fee to join, and the program is not a franchise."
+      ]
+    },
+    {
+      "h": "Who it is for",
+      "p": "Tax preparers and accountants with an established practice who sign returns under their own PTIN. Membership is by invitation, at the firm's discretion, after a conversation and a review of your practice."
+    }
+  ],
+  "introduction": {
+    "button": "Request an introduction",
+    "email": "alliance@libertytaxcpas.com",
+    "text": "Email alliance@libertytaxcpas.com or call (239) 422-6376. Please describe your practice in general terms and do not send client names, documents or tax information."
+  },
+  "signIn": "Members: Sign in",
+  "closing": "Liberty Tax Advisors LLC, a Florida CPA firm led by Sabion Toska, CPA."
+}
