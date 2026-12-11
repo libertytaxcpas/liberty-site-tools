@@ -93,7 +93,8 @@ LOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11"
 def main_header(path, current):
     """The libertytaxcpas.com menu on every public page (Dec 10, 2026): the same items, order and actions as
     the main site's header, so a visitor who clicks Resources there keeps the site's menu. The tools have
-    their own row under it."""
+    their own row under it. Since D254 (Dec 10, 4:02 PM) the main header has no Get a Quote, so neither
+    does this one (Dec 11); quote links stay in the page content."""
     cur = ' aria-current="true"'
     home = CFG["home"]
     main = [(home + "/", "Home"), (home + "/tax-prep", "Tax Prep"), ("/", "Resources"), (home + "/about", "About")]
@@ -104,12 +105,11 @@ def main_header(path, current):
     if current_updates():
         tools.append(("/#updates", "Tax updates"))
     sub = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/#updates" else ""}>{E(t)}</a>' for h, t in tools)
-    quote = f'<a class="btn gold cta" href="{E(quote_link("nav"))}"><span class="long">Get a Quote</span><span class="shortq">Quote</span></a>'
     portal = f'<a class="btn portal" href="{E(CFG["portal"])}" target="_blank" rel="noopener">{LOCK}Client Portal</a>'
     return f"""<header class="top main"><div class="w">
   <a class="brand" href="{E(home)}/"><img src="/assets/shield.png" alt="" width="34" height="42"><span class="wm">Liberty Tax Advisors<small>A CPA FIRM</small></span></a>
   <nav class="nav" aria-label="Main">{menu}</nav>
-  <div class="acts">{quote}{portal}</div>
+  <div class="acts">{portal}</div>
   <details class="mnav"><summary>Menu</summary><nav aria-label="Main menu">{menu}<a href="{E(CFG["portal"])}" target="_blank" rel="noopener">Client Portal</a></nav></details>
 </div></header>
 <nav class="sub" aria-label="Resources"><div class="w"><span class="sl">Resources</span>{sub}</div></nav>
