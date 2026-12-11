@@ -1,6 +1,6 @@
-# Liberty client tools
+# Liberty Resources
 
-Free client tools for Liberty Tax Advisors LLC at **tools.libertytaxcpas.com**: the IRS notice lookup and the S corporation estimator. Public repository with no client data; the principal approves every release.
+Resources for Liberty Tax Advisors LLC clients at **tools.libertytaxcpas.com**, reached from Resources in the main site's menu: tax updates, guides and free tools (the IRS notice lookup, the tax bracket card and the S corporation estimator), plus the For tax professionals section. Public repository with no client data; the principal approves every release.
 
 This repository holds code and public content only. It never holds client data, SSNs, account numbers, credentials or tax documents. The pages collect nothing: no form sends data, no analytics, no cookies, no external scripts. The estimator runs entirely in the visitor's browser.
 
@@ -13,6 +13,7 @@ This repository holds code and public content only. It never holds client data, 
 | `src/data/notices.json` | Every IRS notice page: plain English text, urgency, sources, and the date it was last checked. |
 | `src/data/scorp.json` | Every figure the estimator uses, for one tax year, with the source of each. |
 | `src/data/updates.json` | The hub's Tax updates box: at most five items, each shown once `reviewed` is set and hidden 120 days later. |
+| `src/data/guides.json` | Guides: plain English articles, each built at `/guides/<slug>/` only once `reviewed` holds the principal's review date. Rules in the file and in gate rule 11; `_example` shows the format. |
 | `src/data/brackets.json` | The hub's tax bracket card: the 2026 rate tables and standard deductions (Rev. Proc. 2025-32), the default year, and 2027 read from `src/data/pros.json` (Rev. Proc. 2026-35). Arithmetic in `src/assets/js/brackets-calc.js`, tested by `tools/test_brackets.mjs`. |
 | `src/assets/` | Styles, logo, self hosted fonts (SIL Open Font License files included), and scripts: `scorp-calc.js` (the arithmetic), `scorp.js` (the form), `notices.js` (the finder). |
 | `tools/build.py` | Builds `site/` from `src/`. Deterministic. |
@@ -56,6 +57,15 @@ Launched Dec 10, 2026 on the principal's go (`launched` true). Before launch, `l
 * `src/data/scorp.json`: the new year, the Social Security wage base (SSA, October), the section 199A thresholds (the IRS inflation revenue procedure, October or November), and any change to the Florida reemployment tax new employer rate or FUTA. Update `asOf` and every source's `read` date. The gate fails from January 1 if the year is behind.
 * `src/data/notices.json`: reread each notice page against its source; update `reviewed`. The gate fails when any notice is more than 400 days past its check.
 * The hub's tax bracket card: add the new year's rate tables and standard deductions (the IRS inflation revenue procedure, October or November) and move `default` in `src/data/brackets.json` to the return clients file next season. The gate fails from January 1 if the newest year is behind.
+
+## Guides (D237 as amended Dec 10, 2026)
+
+* A guide covers a federal or Florida tax topic that stays true for a year or more. News goes in the Tax updates box.
+* Write it in `src/data/guides.json` as headings, paragraphs and lists (no HTML). Every source is an official federal or Florida page (irs.gov, uscode.house.gov, ecfr.gov, ustaxcourt.gov, federalregister.gov, floridarevenue.com, the Florida Legislature), opened before it is relied on.
+* It is built, listed on the hub and in the Resources row, and added to the sitemap only once `reviewed` holds the principal's review date, given after he checked it against its sources. A later change needs a new review date. Its stamp then reads "Reviewed by" him.
+* Not in season: `published`, `updated` and `reviewed` fall outside January 1 to April 15 (S6; D241 covers only Tax updates items and notice source refreshes). Taking a guide down is always allowed.
+* Light in tone, but no promise of savings or of a refund, no client story, no price, no offer beyond the quote link. The gate checks the wording it can; the principal's review covers the rest.
+* Quote links carry `utm_content=site-tools-guide-<slug>` unless `quoteTag` names another (the Florida explainer keeps `florida-move`, already in TX111).
 
 ## Tax updates box (D241)
 

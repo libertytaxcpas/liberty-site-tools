@@ -18,6 +18,7 @@ NOTICES = json.loads((SRC / "data" / "notices.json").read_text())
 FIG = json.loads((SRC / "data" / "scorp.json").read_text())
 UPDATES = json.loads((SRC / "data" / "updates.json").read_text())
 BRACKETS = json.loads((SRC / "data" / "brackets.json").read_text())
+GUIDES = json.loads((SRC / "data" / "guides.json").read_text())
 E = html.escape
 
 URGENCY = {
@@ -61,6 +62,12 @@ def current_updates():
     return sorted([u for u in UPDATES["items"] if u.get("reviewed")], key=lambda u: u["reviewed"], reverse=True)
 
 
+def current_guides():
+    """Guides the principal has reviewed (D237 as amended Dec 10, 2026), newest first. An unreviewed guide is
+    not built, listed or linked."""
+    return sorted([g for g in GUIDES["guides"] if g.get("reviewed")], key=lambda g: (g["updated"], g["slug"]), reverse=True)
+
+
 def by_line():
     """Who stands behind the pages. Until the principal records his own reread (config principalReview),
     pages name the firm and do not claim a personal CPA review (launched Dec 10, 2026 on his go)."""
@@ -90,6 +97,8 @@ def main_header(path, current):
     main = [(home + "/", "Home"), (home + "/tax-prep", "Tax Prep"), ("/", "Resources"), (home + "/about", "About")]
     menu = "".join(f'<a href="{E(h)}"{cur if t == "Resources" and current == "resources" else ""}>{E(t)}</a>' for h, t in main)
     tools = [("/irs-notices/", "IRS notices"), ("/s-corporation-estimator/", "S corp estimator")]
+    if current_guides():
+        tools.append(("/guides/", "Guides"))
     if current_updates():
         tools.append(("/#updates", "Tax updates"))
     sub = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/#updates" else ""}>{E(t)}</a>' for h, t in tools)
@@ -101,7 +110,7 @@ def main_header(path, current):
   <div class="acts">{quote}{portal}</div>
   <details class="mnav"><summary>Menu</summary><nav aria-label="Main menu">{menu}<a href="{E(CFG["portal"])}" target="_blank" rel="noopener">Client Portal</a></nav></details>
 </div></header>
-<nav class="sub" aria-label="Client tools"><div class="w"><span class="sl">Client tools</span>{sub}</div></nav>
+<nav class="sub" aria-label="Resources"><div class="w"><span class="sl">Resources</span>{sub}</div></nav>
 """
 
 
@@ -109,7 +118,7 @@ def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=F
     canonical = CFG["site"] + path
     robots = "" if CFG["launched"] and not pro and not noindex else '<meta name="robots" content="noindex, nofollow">\n'
     if pro:
-        nav_items = [("/pros/due-dates-2027/", "Due dates"), ("/pros/key-figures-2027/", "Key figures"), ("/", "Client tools")]
+        nav_items = [("/pros/due-dates-2027/", "Due dates"), ("/pros/key-figures-2027/", "Key figures"), ("/", "Resources")]
         cur = ' aria-current="page"'
         nav = "".join(f'<a href="{h}"{cur if path.startswith(h) and h != "/" else ""}>{E(t)}</a>' for h, t in nav_items)
         header = f"""<header class="top"><div class="w">
@@ -121,7 +130,7 @@ def page(path, title, desc, body, scripts=(), extra_head="", wide_head="", pro=F
         util = '<span><b>For tax professionals</b><span class="free"> · Private section, by login</span></span>'
     else:
         header = main_header(path, current)
-        util = f'<span><span class="free">Free tools from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span>'
+        util = f'<span><span class="free">Free resources from a Naples, Florida CPA firm · </span><b>Nothing you enter is sent or stored</b></span><span class="lang">{E(CFG["languages"])}</span>'
     js = "".join(f'<script type="module" src="{x}"></script>' if x.endswith((".mjs", "scorp.js", "hub.js")) else f'<script defer src="{x}"></script>' for x in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -198,7 +207,7 @@ def notice_page(n, by_slug):
     src = "".join(f'<li>{src_link(s)}{", updated on the source " + pretty(s["updated"]) if s.get("updated") else ""}</li>' for s in n["sources"])
     parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{src}</ul><p>Checked against these sources by {E(CFG["reviewer"]) if CFG.get("principalReview") else "Liberty Tax Advisors"} on {pretty(max(n["reviewed"], CFG.get("principalReview") or ""))}. '
                  'Always follow the dates and instructions on your own notice; they control if anything here differs.</p></section>')
-    head = (f'<div class="crumb"><a href="/">Tools</a> › <a href="/irs-notices/">IRS notices</a> › {E(n["code"])}</div>'
+    head = (f'<div class="crumb"><a href="/">Resources</a> › <a href="/irs-notices/">IRS notices</a> › {E(n["code"])}</div>'
             f'<h1>IRS notice {E(code)}: {E(n["name"][0].lower() + n["name"][1:])}</h1><p class="dek">{E(n["summary"])}</p>'
             + stamp(n["reviewed"], "Checked against the IRS source"))
     body = (f'<div class="w article"><div class="ahead">{head}</div><aside class="side">{glance}{toc_html}</aside>'
@@ -229,7 +238,7 @@ def notices_index(ns):
                  f'<div class="btns"><a class="btn p" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>')
     srcs = "".join(f'<li>{src_link(n["sources"][0])}</li>' for n in ns)
     parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{srcs}</ul></section>')
-    head = ('<div class="crumb"><a href="/">Tools</a> › IRS notices</div><h1>What does your IRS notice mean?</h1>'
+    head = ('<div class="crumb"><a href="/">Resources</a> › IRS notices</div><h1>What does your IRS notice mean?</h1>'
             '<p class="dek">Look up the notice by its number to see how urgent it is, what it means, and what to do next.</p>'
             + stamp(min(n["reviewed"] for n in ns), "Each page names its IRS source"))
     body = f'<div class="w narrow"><div class="ahead">{head}</div>{"".join(parts)}</div>'
@@ -293,7 +302,7 @@ def scorp_page():
 <ul>{srcs}</ul></details>
 <p class="fine">An estimate for planning, not tax advice. Whether to elect, and the right salary, are decisions to make with your CPA on your actual numbers.</p>
 </section>"""
-    head = ('<div class="crumb"><a href="/">Tools</a> › S corporation estimator</div>'
+    head = ('<div class="crumb"><a href="/">Resources</a> › S corporation estimator</div>'
             f'<h1>Would an S corporation lower your taxes?</h1><p class="dek">Compare a year as a sole proprietor with the same year as an S corporation, using {f["year"]} federal figures. Nothing you enter leaves this page.</p>'
             + stamp(f["asOf"], f'{f["year"]} IRS, SSA and Florida figures'))
     body = (f'<div class="w"><div class="ahead">{head}</div><noscript><p class="panel">The estimate needs JavaScript. Call us at {E(CFG["phone"])} and we will run it with you.</p></noscript>'
@@ -302,6 +311,71 @@ def scorp_page():
     return page("/s-corporation-estimator/", f"S corporation election estimator, {f['year']} | Liberty Tax Advisors",
                 "Estimate whether electing S corporation status would lower your federal taxes, and how much the added costs can be before it stops paying off.",
                 body, scripts=["/assets/js/scorp.js"], extra_head=extra)
+
+
+# ---------------------------------------------------------------- guides (D237 as amended Dec 10, 2026)
+# Plain English articles on a federal or Florida tax topic that stays true for a year or more. Content lives in
+# src/data/guides.json as headings, paragraphs and lists (no HTML), each guide with its official sources and the
+# principal's review date. Gate rule 11 holds the rules.
+
+def guide_tag(g):
+    return g.get("quoteTag") or "guide-" + g["slug"]
+
+
+def guide_stamp(g):
+    # A guide is built only once the principal has reviewed it against its sources, so its stamp names him.
+    return (f'<p class="stamp byline"><span class="av" aria-hidden="true">ST</span><span>Reviewed by '
+            f'<a href="/#credentials">{E(CFG["reviewer"])}</a> · Updated {short(g["updated"])} · <a href="#sources">Sources</a></span></p>')
+
+
+def guide_page(g):
+    secs = g["sections"]
+    toc = [(f"s{i}", s["h"]) for i, s in enumerate(secs, 1)] + [("help", "How we help"), ("sources", "Sources")]
+    glance = (f'<section class="panel glance" aria-label="At a glance"><h2 class="k">Who it is for</h2><p>{E(g["audience"])}</p></section>')
+    toc_html = '<nav class="panel toc" aria-label="On this page"><h2 class="k">On this page</h2>' + "".join(f'<a href="#{a}">{E(t)}</a>' for a, t in toc) + "</nav>"
+    parts = []
+    for i, s in enumerate(secs, 1):
+        h = f'<h2 id="s{i}">{E(s["h"])}</h2>' + "".join(f"<p>{E(x)}</p>" for x in s.get("p", []))
+        if s.get("list"):
+            h += '<ul class="glist">' + "".join(f"<li>{E(x)}</li>" for x in s["list"]) + "</ul>"
+        parts.append(h)
+    parts.append(f'<section class="help" id="help" aria-labelledby="helpH"><div><h2 id="helpH">How we help</h2>'
+                 f'<p>We prepare individual and business returns, with your fee and a list of the documents your return needs before you engage us.</p></div>'
+                 f'<div class="btns"><a class="btn p" href="{E(quote_link(guide_tag(g)))}">Get a quote</a><a class="btn g" href="tel:{CFG["tel"]}">Call {E(CFG["phone"])}</a></div></section>')
+    src = "".join(f'<li>{src_link(x)}{", " + E(x["cite"]) if x.get("cite") else ""}</li>' for x in g["sources"])
+    parts.append(f'<section class="src" id="sources"><h2>Sources</h2><ul>{src}</ul><p>Checked against these sources by {E(CFG["reviewer"])} on {pretty(g["reviewed"])}. '
+                 'General information, not advice for your situation; the law and IRS instructions control if anything here differs.</p></section>')
+    head = (f'<div class="crumb"><a href="/">Resources</a> › <a href="/guides/">Guides</a> › {E(g["title"])}</div>'
+            f'<h1>{E(g["title"])}</h1><p class="dek">{E(g["summary"])}</p>' + guide_stamp(g))
+    body = (f'<div class="w article"><div class="ahead">{head}</div><aside class="side">{glance}{toc_html}</aside>'
+            f'<div class="acontent">{"".join(parts)}</div></div>')
+    return page(f"/guides/{g['slug']}/", f"{g['title']} | Liberty Tax Advisors", g["summary"], body)
+
+
+def guide_card(g):
+    return (f'<a class="tile" href="/guides/{g["slug"]}/"><span class="cat">{E(g["audience"])}</span><h3>{E(g["title"])}</h3>'
+            f'<p>{E(g["summary"])}</p><span class="go">Read the guide →</span></a>')
+
+
+def guides_index():
+    gs = current_guides()
+    head = ('<div class="crumb"><a href="/">Resources</a> › Guides</div><h1>Tax guides</h1>'
+            '<p class="dek">Plain English guides to federal and Florida tax topics, each checked against the IRS or Florida source it cites.</p>'
+            + f'<p class="stamp byline"><span class="av" aria-hidden="true">ST</span><span>Reviewed by <a href="/#credentials">{E(CFG["reviewer"])}</a> · '
+              f'Updated {short(max(g["updated"] for g in gs))} · Each guide lists its sources</span></p>')
+    body = f'<div class="w"><div class="ahead">{head}</div><div class="grid3">{"".join(guide_card(g) for g in gs)}</div></div>'
+    return page("/guides/", "Tax guides | Liberty Tax Advisors",
+                "Plain English guides to federal and Florida tax topics from Liberty Tax Advisors, a Naples, Florida CPA firm.", body)
+
+
+def guides_section():
+    """The hub's Guides section: the three newest reviewed guides; hidden when there are none."""
+    gs = current_guides()
+    if not gs:
+        return ""
+    more = f'<p class="more"><a href="/guides/">All {len(gs)} guides →</a></p>' if len(gs) > 3 else ""
+    return (f'<section class="tools guides" aria-labelledby="guH"><h2 id="guH">Guides</h2><div class="grid3">'
+            + "".join(guide_card(g) for g in gs[:3]) + f"</div>{more}</section>")
 
 
 # ---------------------------------------------------------------- hub
@@ -427,7 +501,7 @@ def home_page(ns):
         ("/irs-notices/", "mail", "IRS letters", "IRS notice lookup", f"{len(ns)} notices by urgency: what each means, the deadline and what to do.", "Look up a notice →"),
         ("/s-corporation-estimator/", "chart", "Business owners", "S corporation estimator", f"The {FIG['year']} federal difference and your break even, line by line.", "Run the estimate →"),
     ]
-    tiles_html = ('<section class="tools" aria-labelledby="toolsH"><h2 id="toolsH">Free tools</h2><div class="grid3">'
+    tiles_html = ('<section class="tools" aria-labelledby="toolsH"><h2 id="toolsH">Tools</h2><div class="grid3">'
                   + "".join(f'<a class="tile" href="{E(h)}"><span class="ic">{ICON[i]}</span><span class="cat">{E(c)}</span><h3>{E(t)}</h3><p>{E(d)}</p><span class="go">{E(g)}</span></a>'
                             for h, i, c, t, d, g in tiles) + "</div></section>")
     creds = " · ".join(E(c) for c in CFG["credentials"])
@@ -439,12 +513,12 @@ def home_page(ns):
     florida = (f'<section class="panel" aria-labelledby="flH"><h2 id="flH">Living in Florida</h2><p>{E(fl["text"])}</p>'
                f'<p class="fine">Sources: {flsrc}.</p></section>')
     lower = f'<div class="lower">{updates_box()}{florida}</div>'
-    body = hero + f'<div class="w">{tiles_html}{trust}{lower}</div>'
+    body = hero + f'<div class="w">{tiles_html}{guides_section()}{trust}{lower}</div>'
     brk = {"default": str(BRACKETS["default"]), "years": bracket_years()}
     extra = (f'<script type="application/json" id="brk">{json.dumps(brk, separators=(",", ":"), ensure_ascii=True)}</script>\n'
              f'<script type="application/json" id="nidx">{json.dumps(idx, separators=(",", ":"))}</script>\n')
-    return page("/", "Client tools | Liberty Tax Advisors",
-                "Free tools from Liberty Tax Advisors, a Naples, Florida CPA firm: your upfront quote and document checklist, IRS notice lookup and S corporation estimator.",
+    return page("/", "Resources | Liberty Tax Advisors",
+                "Tax resources from Liberty Tax Advisors, a Naples, Florida CPA firm: tax updates, guides and free tools, including your upfront quote, an IRS notice lookup and a tax bracket card.",
                 body, scripts=["/assets/js/hub.js", "/assets/js/updates.js"], extra_head=extra)
 
 
@@ -508,7 +582,7 @@ def pros_landing():
 <li>{fg["year"]} key figures from Rev. Proc. 2026-35, each with its section</li></ul>
 <div class="btns"><a class="btn p" href="/pros/tools/">{LOCK}Sign in</a></div>
 <p class="fine">Use the login Liberty Tax Advisors gave you; your browser asks for it. Logins are given one per person.</p></section>
-<p class="fine">Looking for help with your own taxes? See the <a href="/">client tools</a> or call <a href="tel:{CFG["tel"]}">{E(CFG["phone"])}</a>.</p>
+<p class="fine">Looking for help with your own taxes? See our <a href="/">resources</a> or call <a href="tel:{CFG["tel"]}">{E(CFG["phone"])}</a>.</p>
 </div>"""
     return page("/pros/", "For tax professionals | Liberty Tax Advisors",
                 "Reference tools for tax professionals who work with Liberty Tax Advisors. Sign in required.", body, noindex=True, current=None)
@@ -579,7 +653,7 @@ def figures_page():
 
 def not_found():
     body = ('<div class="w narrow"><div class="ahead"><h1>Page not found</h1></div><section class="panel"><p>That page is not here. Try the <a href="/irs-notices/">IRS notice lookup</a>, '
-            'the <a href="/s-corporation-estimator/">S corporation estimator</a> or the <a href="/">tools home</a>.</p></section></div>')
+            'the <a href="/s-corporation-estimator/">S corporation estimator</a> or <a href="/">Resources</a>.</p></section></div>')
     return page("/404.html", "Page not found | Liberty Tax Advisors", "Page not found.", body)
 
 
@@ -617,6 +691,11 @@ def build():
              "s-corporation-estimator/index.html": scorp_page(), "404.html": not_found()}
     for n in ns:
         pages[f"irs-notices/{n['slug']}/index.html"] = notice_page(n, by_slug)
+    gs = current_guides()
+    if gs:
+        pages["guides/index.html"] = guides_index()
+        for g in gs:
+            pages[f"guides/{g['slug']}/index.html"] = guide_page(g)
     pages["pros/index.html"] = pros_landing()
     pages["pros/tools/index.html"] = pros_home()
     pages["pros/due-dates-2027/index.html"] = due_dates_page()
@@ -628,6 +707,8 @@ def build():
     (OUT / "pros" / "due-dates-2027" / "liberty-due-dates-2027.ics").write_bytes(ics().encode())
 
     urls = ["/", "/irs-notices/", "/s-corporation-estimator/"] + [f"/irs-notices/{n['slug']}/" for n in ns]
+    if gs:
+        urls += ["/guides/"] + [f"/guides/{g['slug']}/" for g in gs]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"  <url><loc>{CFG['site']}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     if CFG["launched"]:

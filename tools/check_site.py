@@ -8,7 +8,8 @@ headless Chrome at phone (390 px) and desktop (1280 px) widths, and fails on:
   the screen; not exactly one h1; an image without alt text; a form control without a
   label; an en or em dash in visible text (house style); an internal link that does not
   load; the estimator not showing the hand-checked result for case A in tools/test_scorp.mjs;
-  the notice finder not narrowing the list; the hub without three tiles or the credentials card, its tax bracket card not showing the hand-checked cases in
+  the notice finder not narrowing the list; the hub not named Resources, without three tool tiles or the credentials card,
+  or showing a Guides section without a built guide (or the reverse), its tax bracket card not showing the hand-checked cases in
   tools/test_brackets.mjs (2026 single $60,000; 2027 single $60,000; 2026 married jointly $250,000), or its search not opening CP2000;
   the Tax updates box shown with no current item, or hidden with one.
 Needs Chrome and Playwright.
@@ -118,7 +119,12 @@ with sync_playwright() as p:
 
         pg = ctx.new_page()
         pg.goto(BASE + "/"); pg.wait_for_load_state("networkidle")
-        if pg.locator(".grid3 .tile").count() != 3: problems.append(f"{name} hub: not three tiles")
+        if pg.locator('section[aria-labelledby="toolsH"] .tile').count() != 3: problems.append(f"{name} hub: not three tool tiles")
+        if not pg.title().startswith("Resources |") or pg.inner_text("h1").strip() == "" or pg.get_attribute("nav.sub", "aria-label") != "Resources":
+            problems.append(f"{name} hub: not named Resources (title {pg.title()!r})")
+        guides = pg.locator("#guH").count()
+        if guides != (1 if (SITE / "guides" / "index.html").exists() else 0):
+            problems.append(f"{name} hub: Guides section shown={guides} but built guides={(SITE / 'guides').exists()}")
         eff, top = pg.inner_text("#bEff"), pg.inner_text("#bTop")
         if "22%" not in top or "$7,912" not in eff or "13.2%" not in eff:
             problems.append(f"{name} hub: bracket card shows {top!r} {eff!r} for 2026 single $60,000")

@@ -22,7 +22,12 @@ Passes only when:
      the repository, every /pros/ page is noindex, robots.txt keeps crawlers out; while config
      pros.open is false a client page links only to the For tax professionals page (/pros/), and only
      from its footer (D249 as amended Dec 10, 2026); that page offers the Sign in link and carries no
-     partner program wording until config pros.partnerWording is true; opening needs a review date.
+     partner program wording until config pros.partnerWording is true; opening needs a review date;
+ 11. guides follow their rules (D237 as amended Dec 10, 2026): a guide is built only once reviewed, and
+     the review is on or after its last update and within 400 days; every source is on irs.gov or another
+     official federal or Florida site; no guide is published, updated or reviewed between January 1 and
+     April 15 (S6); no promise of savings or of a refund, no price; and every built guide page matches a
+     reviewed guide.
 """
 import datetime, filecmp, json, pathlib, re, subprocess, sys, tempfile
 
@@ -164,6 +169,56 @@ if not pros_cfg["open"]:
             problems.append(f"pros: partner program wording ({m.group(0)!r}) on the For tax professionals page before Liberty HQ approves it (D249)")
 elif not pros_cfg["reviewed"] or (today - datetime.date.fromisoformat(pros_cfg["reviewed"])).days > 400:
     problems.append("pros: opening the section needs a review date within 400 days in config pros.reviewed")
+# 11. Guides (D237 as amended Dec 10, 2026).
+gd = json.loads((ROOT / "src" / "data" / "guides.json").read_text())
+OFFICIAL = r"(^|\.)(irs\.gov|uscode\.house\.gov|ecfr\.gov|ustaxcourt\.gov|federalregister\.gov|floridarevenue\.com|leg\.state\.fl\.us|flsenate\.gov|myflorida\.com|dos\.fl\.gov|sunbiz\.org)$"
+def in_season(d):
+    t = datetime.date.fromisoformat(d)
+    return (t.month, t.day) <= (4, 15)
+slugs = set()
+for g in gd["guides"]:
+    tag = f"guides {g.get('slug', '?')}"
+    missing = [k for k in ("slug", "title", "summary", "audience", "sections", "sources", "published", "updated", "reviewed") if k not in g]
+    if missing:
+        problems.append(f"{tag}: missing {', '.join(missing)}")
+        continue
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", g["slug"]) or g["slug"] in slugs:
+        problems.append(f"{tag}: slug must be lowercase words joined by hyphens, and unique")
+    slugs.add(g["slug"])
+    if g.get("quoteTag") is not None and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", g["quoteTag"]):
+        problems.append(f"{tag}: quoteTag must be lowercase words joined by hyphens")
+    if len(g["summary"]) > 160:
+        problems.append(f"{tag}: summary is {len(g['summary'])} characters; at most 160")
+    if not g["sections"] or any(not s.get("h") or not (s.get("p") or s.get("list")) for s in g["sections"]):
+        problems.append(f"{tag}: every section needs a heading and a paragraph or a list")
+    if not g["sources"]:
+        problems.append(f"{tag}: no source")
+    for x in g["sources"]:
+        host = re.sub(r"^https://([^/]+)(/.*)?$", r"\1", x.get("url", ""))
+        if not x.get("url", "").startswith("https://") or not re.search(OFFICIAL, host):
+            problems.append(f"{tag}: source {x.get('url', '')[:60]!r} is not an official federal or Florida site")
+    if g["updated"] < g["published"]:
+        problems.append(f"{tag}: updated {g['updated']} is before published {g['published']}")
+    for k in ("published", "updated") + (("reviewed",) if g["reviewed"] else ()):
+        if in_season(g[k]):
+            problems.append(f"{tag}: {k} {g[k]} falls between January 1 and April 15; guides publish and change only outside the season (S6, D241)")
+    if g["reviewed"]:
+        if g["reviewed"] < g["updated"]:
+            problems.append(f"{tag}: reviewed {g['reviewed']} is before its last update {g['updated']}; it needs a new review")
+        age = (today - datetime.date.fromisoformat(g["reviewed"])).days
+        if age > 400:
+            problems.append(f"{tag}: reviewed {g['reviewed']}, {age} days ago; review it again or remove it")
+        if age < 0:
+            problems.append(f"{tag}: reviewed date {g['reviewed']} is in the future")
+    words = " ".join([g["title"], g["summary"], g["audience"]] + [t for s in g["sections"] for t in [s["h"], *s.get("p", []), *s.get("list", [])]])
+    m = re.search(r"guarantee|maximi[sz]e your refund|bigger refund|biggest refund|largest refund|save you|we will save|we'll save|free money|loophole|\bour fees?\b|\bprice", words, re.I)
+    if m:
+        problems.append(f"{tag}: promise or price wording ({m.group(0)!r}); guides inform, the quote tool prices")
+built = {p.parent.name for p in (ROOT / "site" / "guides").glob("*/index.html")} if (ROOT / "site" / "guides").exists() else set()
+want = {g["slug"] for g in gd["guides"] if g.get("reviewed")}
+if built != want:
+    problems.append(f"guides: built pages {sorted(built)} do not match the reviewed guides {sorted(want)}")
+print("guides follow their rules:", "yes" if not any(p.startswith("guides") for p in problems) else "NO")
 print("professionals section locked and unlisted:", "yes" if not any(p.startswith("pros") for p in problems) else "NO")
 print("review stamp on every page:", "yes" if not any("stamp" in p or "indexable" in p for p in problems) else "NO")
 
